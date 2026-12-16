@@ -1,0 +1,265 @@
+\input{common}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\begin{document}
+\reader{Graduate}{What survives a change of description?}{A guided derivation from detector probabilities to gauge spectra}
+
+\section*{1 \quad An occupation law is only the beginning}
+For a mode of energy $\hbar\omega$, put $q=\exp(-\hbar\omega/k_BT)$.
+A geometric sum $Z=(1-q)^{-1}$ gives mean occupation
+$q\,\partial_q\log Z=q/(1-q)$, whereas $Z=1+q$ gives $q/(1+q)$.
+Planck's oscillator statistics, Einstein's light quanta and Bose's counting
+of identical photons give physical context to the first expression.
+Recognizing the same functions in an optimization problem does not specify
+a Hilbert space, a detector, or a rule for composing measurements.
+
+\section*{The detector conjecture}
+The \href{\hub/releases/tag/v1.0.0}{first study} took a common random
+vector $Z$ with standard logistic projections along unit vectors, from
+Theorem B.1 of \emph{Arithmetic tensor geometry}. For normalized positive
+weights $w_i$ we hypothesized that the largest $\log w_i+x_i\cdot Z$
+selects the outcome. Zero weights are omitted. With two labels at unit
+separation the first wins with probability
+\[
+ \Pr((x_1-x_2)\cdot Z>\log(w_2/w_1))=\frac{w_1}{w_1+w_2}.
+\]
+Putting four labels on a regular tetrahedron gives the following comparison
+at the conventional CHSH settings. These are magnitudes.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Ordinary quantum ideal & $2\sqrt2=2.828427\ldots$\\
+Tetrahedral rule & $3.156852$\\
+Reanalysis of \href{https://doi.org/10.21468/SciPostPhys.10.1.017}{Meraner et al.} & $2.822780\pm0.000571$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses 24,602,439 published photon coincidences. Its counting
+error is not a bound on apparatus systematics.
+
+\section*{Check the marginal before chasing Bell violations}
+In the matched product experiment a remote basis choice changes a local
+probability by $0.041053$ under the candidate. In this class of weight rules
+the CHSH excess equals eight times the matched shift. Already the remote
+dependence rejects the universal detector interpretation. For a uniform
+permutation-equivariant weight rule with zero-weight consistency, ordinary
+remote rotations and Hilbert amplitudes, bounding remote shifts by $\epsilon$
+bounds each error from a Born probability by $4\epsilon$. Setting
+$\epsilon=0$ gives exact recovery. The physical postulate connecting
+optimization to clicks bears the failure.
+
+\clearpage
+\section*{2 \quad Construct a cone, then test its dynamics}
+The \href{\hub/releases/tag/v2.0.0}{second study} used
+\href{https://doi.org/10.1073/pnas.1304884110}{information-unit theorems}
+with limited simultaneous encoding, reversible interactions, symmetry
+and local tomography. The resulting qubit has positive unnormalized
+records $R=tI+\mathbf x\cdot\boldsymbol\sigma$. Its eigenvalues
+$t\pm|\mathbf x|$ imply a future cone. Identifying this with a causal
+cone needs calibrated additive records that exhaust possible relay
+displacements. The determinant gives the interval in units of signal
+speed one. This identification is an assumption about spacetime.
+
+\section*{A finite-exposure calculation}
+With a coherent spatial register, unitary homogeneous evolution, strict
+finite propagation and access to the fastest signals by the same modes,
+one arrives at a Weyl generator under the paper's additional regularity
+and symmetry assumptions. Consider its free form $H=v\mathbf p\cdot
+\boldsymbol\sigma$ with $\hbar=1$. Prepare the same normalized wave
+envelope $f$ and spin states along the six signed axes. Let $G_T e_j$
+be the difference of opposite packet centers after time $T$ divided by
+$2T$. In momentum space the spin rotates about $\mathbf p$ at rate
+$2v|\mathbf p|$. Integrating the rotation trace gives
+\[
+ \frac{\tr G_T}{3v}
+  =\frac13+\frac23\int|\widehat f(p)|^2
+           \operatorname{sinc}(2Tv|p|)\,d^3p .
+\]
+The sinc factor is the spherical average of $\exp(2iTv p\cdot u)$.
+By Plancherel the integral averages overlaps of $f$ with translates
+by $2Tv u$. If $f$ is supported in a radius-$R$ ball, these vanish for
+$T\ge R/v$. This is a finite-time result even for anisotropic packets.
+
+\includegraphics[width=\linewidth]{../reconstruction/exposure.png}
+{\small Left, unequal opposite-pair contributions in a simulation. Right,
+introducing a mass changes the response. These curves are numerical.}
+
+A parity partner permits a free mass. A specified canonical quantization
+then gives local fermionic fields with positive energy. The six launches
+sample both branches and cannot be replaced by a positive-energy electron
+beam without changing the calculation.
+
+\clearpage
+\section*{3 \quad Can gravitational balance fix a current?}
+The \href{\hub/releases/tag/v3.0.0}{third study} compares coherent paths.
+For relative transport $U$ and a maximally mixed $d$-component input, an
+ideal phase-referenced comparison gives
+$p=(1-\mathrm{Re}\,\tr U/d)/2$. For an infinitesimal loop along null
+$k$ and transverse unit direction $s$, the generator is
+$\epsilon^2 F(k,s)+O(\epsilon^3)$. Thus $-4\log(1-p)/\epsilon^4$
+tends to the normalized squared field component. Adding two transverse
+directions gives gauge null flux.
+\routespicture
+
+Count this contribution once with matter flux. A local equilibrium area
+law and null focusing, in the tradition of
+\href{https://doi.org/10.1103/PhysRevLett.75.1260}{Jacobson}, give
+$G-\kappa T=\phi g$. Put
+\[
+ E^\rho=g_Y^{-2}D_\mu F^{\mu\rho}-J^\rho,\qquad
+ \omega_b=\avg{F_{b\rho},E^\rho}.
+\]
+The matter exchange rule and gauge Bianchi identity give
+$\nabla^aT_{ab}=-\omega_b$. Consequently $d\phi=\kappa\omega$.
+Even $\omega=0$ does not imply $E=0$.
+
+\section*{An explicit failure and a conditional repair}
+For $r=\sqrt{x^2+y^2}>0$, $F=B\,du\wedge dr$, $J=0$ and
+$ds^2=2du\,dv+\kappa B^2r^2 du^2/(2g_Y^2)-dx^2-dy^2$, one gets
+$G_{uu}=\kappa B^2/g_Y^2$ but $E=B\partial_v/(g_Y^2 r)$.
+The metric sees the prescribed stress and misses the current mismatch.
+
+Allowing four independent transverse null perturbations per generator
+with the requisite Taylor matching tests four projections of $E$.
+If the balance survives the prescribed changes, $E=0$. Conservation
+then fixes $\phi$ to a constant. A converse for the stated local data
+shows that the response condition supplies genuine dynamical content.
+
+\section*{An extra coordinate is expensive}
+Giving phase its own circle predicts a flat free-mode mass floor about
+$1.02\times10^{21}$ electron masses at the electron charge. In the
+warped compact variant a sufficiently light charged scalar must have
+nonzero overlap with neutral excitations below $2M/\sqrt3$, subject to
+the paper's hypotheses. That scalar theorem says nothing directly about
+an electron's spinor spectrum.
+
+\clearpage
+\section*{4 \quad Arithmetic, holonomy and a hidden variable}
+A \href{https://arxiv.org/abs/2411.10248}{function-field shtuka}
+compares a bundle with its Frobenius pullback away from marked legs.
+For base $\mathbb F_{q^e}$ and a rational comparison matrix $A$,
+the return $A\sigma(A)\cdots\sigma^{e-1}(A)$ changes by conjugation
+when $A\mapsto B^{-1}A\sigma(B)$. The comparison alone gives no
+complex unitary dynamics. The \href{\hub/releases/tag/v3.1.0}{companion}
+also discusses \href{https://mathoverflow.net/a/519575}{the status of
+Alp\"oge's proposed absolute shtukas}. We did not find a public definition
+of his candidate.
+
+\section*{An empirical trap}
+Scholze describes scaling periods $\log p$ on different prime subspaces.
+The extra ansatz $W_p=\exp(iH\log p)$ for a common two-level generator
+of gap $\Delta$ gives a return loss $\sin^2(\Delta\log p/2)$. If two
+rates fit three distinct primes exactly, two of the three signs in
+$\Delta'=\pm\Delta+2\pi k_p/\log p$ agree. Unique factorization fixes
+the absolute rate. Yet the vector of distinct prime logs is rationally
+independent. The continuous torus flow is dense, so an unbounded rate
+can approximate any finite noisy list of prime-only losses.
+
+\textbf{Exercise.} Impose $|\Delta|\le\pi/\log 2$. If $P_2=0.30$,
+predict $P_5$. Inverting on the first branch gives
+$\sin^2[(\log5/\log2)\arcsin\sqrt{0.30}]\simeq0.95026$.
+Neither the bound nor an assignment of prime labels follows from physics.
+
+\section*{A single circuit}
+Use unitary links between $n$ sites and canonical vector kinetic terms.
+The adjoint shift $S$ has $S^n$ conjugate at each site to conjugation
+by the return $W$. For $M^2=\mu^2(2I-S-S^{-1})$ the first winding
+term in $\Tr(M^2)^k$ occurs at $k=n$, proportional to $|\tr W|^2$.
+This is a gauge model of \href{https://arxiv.org/abs/hep-th/0104005}{dimensional deconstruction}.
+
+Transport half of the invariant entangled reference on a $d$-level
+system and its conjugate around the circuit. Failure to project back
+has probability $P_W=1-|\tr W|^2/d^2$. At $n=3,d=2$, averaging over
+all twelve squared masses with multiplicity yields
+\[
+ P_W=4\frac{\avg{m^6}}{\avg{m^2}^3}-9,\qquad
+ \frac{\avg{m^4}}{\avg{m^2}^2}=\frac32 .
+\]
+The overall phase disappears in both observables. A path reference
+retains it, as the contrast between $W=I$ and $W=-I$ illustrates.
+
+\clearpage
+\section*{5 \quad When is there a mass gap?}
+For the \href{\hub/releases/tag/v4.0.0}{fourth study} use two triangles
+with a common vertex. Each site has a $U(2)$ frame. Each edge compares
+records by a unitary $U_{ij}$. A smooth frame-invariant quadratic cost
+$Q_d(H)$ has $Q_1(h)=ch^2$. If on direct sums we average the two costs
+in proportion to sector dimensions, diagonalization forces
+$Q_d(H)=c\,\tr(H^2)/d$. The variance cost of an entangled-state return
+violates this sector postulate. The choice of comparison matters.
+\looppicture
+
+With equal stiffness, canonical kinetic terms and no other mass mixing,
+a covariant link derivative linearized about a constant background gives
+\[
+ \avg{X,LX}=\sum_{i\to j}\|X_j-U_{ij}X_iU_{ij}^\dagger\|_F^2,
+ \qquad L=M^2/\mu^2.
+\]
+After trivializing a spanning tree the closing edges carry $A,B$.
+A zero mode propagates its initial matrix consistently around both
+circuits. The dimension of the joint Hermitian commutant is four for
+two scalar holonomies, two for a commuting nonscalar pair and one
+otherwise.
+
+\section*{Compute the determinant}
+Write $x=P_A,y=P_B,c_W=1-2P_W,S=x+y$. The Fricke trace identity gives
+$D=2c_Ac_{BA}-c_{BA^2}-c_B=\|AB-BA\|_F^2/2$. Eliminating the two
+interior sites on each triangle by a Schur complement gives
+\begin{align*}
+ \det(L-\lambda I)&=[(1-\lambda)(3-\lambda)]^4
+                  \prod_{k\in\mathcal K}[k-\lambda(3-\lambda)(5-\lambda)],\\
+ \mathcal K&=\{0,4S,2S-2\sqrt{S^2-D},2S+2\sqrt{S^2-D}\}.
+\end{align*}
+One scalar zero survives. A positive traceless gap occurs exactly for
+$D>0$. With all twenty modes present, $\sum m^2/48$ calibrates $\mu^2$.
+Thus four return settings predict a full normalized spectrum independently
+of any identification with an elementary particle.
+
+\clearpage
+\section*{6 \quad A complete spectrum can hide a whole group}
+Denote $z=P_{BA}$ and $r=P_{BA^2}$. Choose lifts of the two rotations
+with nonnegative trace. If $t$ is the dot product of their oriented axes,
+the Pauli product rule gives
+\[
+ D=4xy(1-t^2),\qquad
+ 1-z=\left(\sqrt{(1-x)(1-y)}-\sqrt{xy}\,t\right)^2.
+\]
+Four exact losses determine the ordered rotations up to common frame.
+The first equation supplies $t^2$, the second supplies its sign except
+where irrelevant. A half-turn has an unoriented axis, and an identity
+has no distinguished axis at all.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Group closure & $x$ & $y$ & $z$ & $r$ & $S$ & $D$\\
+\midrule
+Tetrahedral & .75 & .75 & .75 & 1 & 1.5 & 2\\
+$SO(3)$ & .60 & .90 & 1 & .90 & 1.5 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row uses two $120^\circ$ rotations about vertex directions
+of a tetrahedron, $t=-1/3$. The second uses $t=\sqrt{2/27}$.
+The first turn in row two has $2\cos\theta=-2/5$. It cannot have finite
+order, since a rational algebraic integer must be an integer. Its powers
+are dense on an axial circle. Conjugation by the second turn gives a
+different circle. Their Lie brackets span the rotation algebra.
+
+\includegraphics[width=\linewidth]{../two-loops/comparison.png}
+{\small Both networks give $\mathcal K=\{0,2,4,6\}$.
+A single comparison on $A$ separates them. The values are calculated.}
+
+\section*{A second test}
+Double all three left weights, holding the transport fixed. For the
+difference of $\Tr L^3$ between the two rows, only winding walks matter.
+Six oriented returns per triangle give $24(8-1)(.75-.60)=25.2$.
+The common original spectrum cannot predict this response on its own.
+
+This conditional recovery singles out accessible rotations in a given
+model. It does not fix the Standard Model gauge group, its couplings,
+or a quantum state of geometry. The research paper supplies the proofs,
+a noise bound and a test of which measurements are indispensable.
+\editionlinks
+\end{document}

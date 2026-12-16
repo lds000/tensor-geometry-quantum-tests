@@ -1,0 +1,313 @@
+\input{common}
+\begin{document}
+\reader{College}{How much can a spectrum tell us?}{From thermal light to two quantum networks with identical masses}
+
+\section*{Counting quanta}
+In 1900 Max Planck obtained the spectrum of a hot cavity by counting
+energy in steps of $h\nu$ for oscillators of frequency $\nu$. In 1905
+Albert Einstein proposed that light itself comes in packets. This
+explained a puzzle in the photoelectric effect. Once the frequency
+clears a threshold, increasing it raises the maximum kinetic energy of
+the emitted electrons. Increasing the intensity mainly supplies more
+photons.
+
+In 1924 Satyendra Nath Bose counted photon arrangements with no tags
+to distinguish one photon from another. Einstein extended the idea
+to matter. A single state illustrates how much the counting matters.
+Give occupation $n$ weight $e^{-nz}$ for a positive dimensionless
+cost $z$. Sum over all $n\ge0$ for bosons and only $n=0,1$ for
+fermions. The mean follows by differentiating the sum $Z$.
+\[
+ \langle n\rangle=-\frac{d}{dz}\log Z,\qquad
+ \begin{array}{c|cc}
+ & Z & \langle n\rangle\\ \hline
+ \text{unrestricted} & (1-e^{-z})^{-1} & (e^z-1)^{-1}\\
+ \text{at most one} & 1+e^{-z} & (e^z+1)^{-1}
+ \end{array}
+\]
+For light at temperature $T$, $z=h\nu/(k_B T)$, with Boltzmann
+constant $k_B$. Multiplying the unrestricted mean by $h\nu$ gives
+the thermal energy per mode. High-frequency modes are costly to
+populate, which suppresses the ultraviolet end of the spectrum.
+
+Related formulas appear in OpenAI's
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}
+when a construction permits repeated copies or forbids them.
+The shared formula tells us what follows from the counting rule.
+It leaves open why electrons obey one rule and photons the other.
+
+\section*{Where phase enters}
+Send a single photon through two coherent paths. Adjust the apparatus
+so that Exit 2 subtracts two equal amplitudes.
+\routespicture
+
+A relative phase $\theta$ gives Exit 2 amplitude $(1-e^{i\theta})/2$.
+The Born rule assigns probability $\sin^2(\theta/2)$ by taking its
+squared magnitude. That conversion from an amplitude into a frequency
+of clicks is a physical rule. Can the arithmetic theory supply it?
+Our studies test this idea, then ask what comparisons of several
+paths can tell us about fields and particle masses.
+
+\clearpage
+\section*{Study 1 \quad Binary agreement hides a problem}
+A result in \emph{Arithmetic tensor geometry}, Theorem B.1, supplies a
+rotationally symmetric random vector $Z$ whose projection onto every
+unit direction has tail probability $1/(1+e^t)$ above $t$. We added
+a detector hypothesis. For positive Born weights $q_i$, put labels
+$x_i$ one unit apart and select the largest $\log q_i+x_i\cdot Z$.
+Ignore zero weights. For two labels the first wins with probability
+\[
+ \Pr[(x_1-x_2)\cdot Z>\log(q_2/q_1)]
+ =\frac{1}{1+q_2/q_1}=\frac{q_1}{q_1+q_2}.
+\]
+With four labels at the vertices of a regular tetrahedron, the same
+rule can change the probability assigned to a whole group of labels.
+
+\includegraphics[width=\linewidth]{../paper/response.pdf}
+{\small\textbf{Predictions.} The left plot compares correlations
+between two binary answers. The right shows how a distant choice
+changes a local probability in a different preparation.}
+
+\section*{One list of weights, two experiments}
+For outcomes $\pm1$ with uniform marginals and correlation $c$,
+the two agreements each have weight $(1+c)/4$. Each disagreement
+has weight $(1-c)/4$. Write $F(c)$ for the new correlation.
+The rule assigns the agreements total probability $(1+F(c))/2$.
+
+Now prepare independent particles. Alice has probability
+$p=(1+c)/2$ for $+$. Bob can choose a certain result or an even split.
+The latter gives joint weights $p/2,p/2,(1-p)/2,(1-p)/2$. These are
+the same four numbers. If only the weights matter, Alice's probability
+changes by $\Delta=(F(c)-c)/2$. This violates no-signaling whenever
+$F(c)\ne c$.
+
+At $c=1/\sqrt2$, the four-setting Bell score is $4F(c)\simeq3.157$,
+above the quantum value $2\sqrt2$ by exactly $8\Delta$.
+We obtained $2.823$ from 24.6 million published
+\href{https://doi.org/10.21468/SciPostPhys.10.1.017}{photon coincidences}.
+Their sequential projections limit this comparison. The signaling
+contradiction already rules out the universal detector proposal.
+
+More generally, allow the usual quantum amplitudes and remote changes
+of measurement basis. If one rule in every dimension depends only
+on the weights, ignores zeros and respects relabeling, no-signaling
+forces the Born probabilities. This conclusion uses all those inputs.
+
+\clearpage
+\section*{Study 2 \quad Can a qubit describe a causal cone?}
+Suppose a perfectly readable bit leaves no room to store further
+distinctions at either value. Add symmetry of pure states, reversible
+interactions, a complete set of binary tests and joint states determined
+by correlations of local measurements. Under the study's composition
+assumptions, published reconstruction results give a complex qubit.
+Represent its state by a vector $n$ in the unit ball, with $|n|=1$
+for a pure state.
+
+Now assume all forward event displacements are additive records of
+such pure inputs with weights $a_i\ge0$. Relays retain just the
+aggregate readings and have no other communication channel.
+In units where the limiting speed equals one, write
+\[
+ t=\sum_i a_i,\quad x=\sum_i a_i n_i,\qquad
+ X=\begin{pmatrix}t+x_3&x_1-i x_2\\x_1+i x_2&t-x_3\end{pmatrix}.
+\]
+The eigenvalues are $t\pm|x|$. Every positive such matrix is a sum
+of weighted pure records by diagonalization. Thus $t\ge|x|$ is the
+reachable cone and $\det X=t^2-|x|^2$ gives the spacetime interval
+squared. Identifying records with all possible travel is essential.
+
+\section*{Why one third appears}
+Homogeneous, reversible quantum evolution with exact finite propagation
+and directionally attainable limiting speed leads, under further
+conditions, to a free Weyl wave. Launch the same spatial envelope
+with spin pointing in turn along $\pm x,\pm y,\pm z$. For each,
+project its center displacement onto its starting direction and
+divide by time $T$ and speed limit $v$. Average the six signed results.
+
+\includegraphics[width=\linewidth]{../reconstruction/exposure.png}
+{\small\textbf{Simulated exposures.} Three opposite-input averages
+can differ. Their mean reaches $1/3$. The right panel shows how
+adding mass changes this behavior.}
+
+In the massless model the mean is $1/3$ plus $2/3$ times the average
+overlap of the envelope with itself shifted by $2vT$ in a random
+direction. For support in a ball of radius $R$ that overlap vanishes
+at $T\ge R/v$. This preparation needs both wave branches.
+
+\clearpage
+\section*{Study 3 \quad Four ways to expose a missing current}
+Replace photons with charged waves on the two routes. A small
+electromagnetic phase shift $\theta$ gives a dark-port probability
+$p\simeq\theta^2/4$. Shrink a loop of side scale $\epsilon$. Its
+phase is of order $\epsilon^2$. Compare a lightlike direction $k$
+with each of two transverse directions. After calibration,
+$4(p_1+p_2)/\epsilon^4$ tends to the field's energy flux along $k$.
+
+Assume that horizon information scales with area and that focusing
+of light rays balances this flux plus the matter contribution.
+The energy balance can miss a violation of Maxwell's source equation.
+For example, a magnetic field exerts no magnetic force on a current
+parallel to it. The full paper constructs a curved example where
+gravity passes its check while the field demands a missing current.
+
+Write the discrepancy as charge density $a$ and current $b\in
+\mathbb R^3$. A prescribed change in the potential near a point,
+keeping the field fixed there, tests a derivative of the balance.
+Under the model's restrictions the signed response is
+$r_j=a+n_j\cdot b$. Choose the four unit directions from the
+center of a regular tetrahedron to its corners.
+
+\textbf{Recover the error.} Symmetry gives $\sum n_j=0$ and
+$\sum n_j n_j^\top=4I/3$. Multiply the readings by $1$ and then
+by $n_j$ and sum to find
+\[
+ a=\tfrac14\sum_j r_j,\qquad b=\tfrac34\sum_j n_jr_j .
+\]
+If balance survives all probes then $a=b=0$. Repeating for each
+independent internal generator gives the Yang--Mills source equation.
+Conservation then completes Einstein's equation up to a cosmological
+constant. The ability to vary the fields this way is an extra postulate.
+
+\section*{A mass prediction that fails}
+What sets electric charge? Give space an extra circular coordinate
+of radius $L$. A wave must fit an integer number $q$ of cycles around
+it. Its hidden momentum contributes to the mass $M$ we measure.
+If higher-dimensional gravity supplies the entire electromagnetic
+kinetic term, that radius fixes the coupling. In natural units
+with bare mass $m_0$ and Newton's constant $G$, a free mode obeys
+\[
+ M^2=m_0^2+q^2/L^2,\qquad e_{\rm eff}^2=16\pi G q^2/L^2.
+\]
+Eliminating $L$
+gives a minimum mass $M_*=e_{\rm eff}/\sqrt{16\pi G}$. At the
+electron's charge it exceeds the measured mass by about $10^{21}$.
+
+With variable radius, a minimally coupled spin-zero eigenmode can
+concentrate where the circle is large. Expand its normalized density
+in orthonormal neutral modes with squared masses $\lambda_j$.
+Let $b_j$ be the coefficients. On a smooth compact connected internal
+space without boundary, the study gives the following bound for
+$M<M_*$ under the stated kinetic assumptions.
+\[
+ \sum_{0<\lambda_j<4M^2/3}|b_j|^2\ \ge\ (M_*/M)^2-1 .
+\]
+At least one light mode must have nonzero overlap. In certain
+gravitational backgrounds these coefficients measure relative
+spin-two couplings. The electron has spin one-half, so the scalar
+bound cannot settle its case.
+
+\clearpage
+\section*{Study 3.1 \quad Comparisons that survive a change of basis}
+A classical \href{https://arxiv.org/abs/2411.10248}{shtuka} compares
+vector spaces over a curve while a map $\sigma$ raises base
+coefficients to their $q$th powers for a prime power $q$. Exceptions called \emph{legs}
+allow zeros and poles. Over $\mathbb F_{q^e}$, after $e$ steps
+the coefficients return. Away from all shifted legs a comparison
+matrix $C$ gives a product $C\sigma(C)\cdots\sigma^{e-1}(C)$.
+Under $C\mapsto G^{-1}C\sigma(G)$ the intermediate changes cancel.
+The return changes only by conjugation. Its trace survives.
+
+Local $p$-adic shtukas exist for a chosen prime. Levent Alp\"oge
+announced a candidate for absolute shtukas over the integers.
+\href{https://mathoverflow.net/a/519575}{Peter Scholze reports}
+that the released proofs omit that definition. We take only the
+question about closed comparisons into a complex quantum model.
+
+\looppicture
+
+\section*{First use the blue triangle alone}
+At each site let a Hermitian $2\times2$ matrix $X_j$ describe a
+field perturbation. Each directed edge $j\to k$ carries a unitary
+matrix $U_{kj}$. Assume equal kinetic normalization, equal positive
+link strengths $\mu^2$ and no other masses. The squared masses are
+the eigenvalues of the quadratic form
+\[
+ Q(X)=\mu^2\sum_{j\to k}\|X_k-U_{kj}X_jU_{kj}^\dagger\|_F^2,
+ \qquad \|Y\|_F^2=\operatorname{tr}(Y^\dagger Y).
+\]
+For the return $W$ around the triangle, carry half of
+$(|00\rangle+|11\rangle)/\sqrt2$ around and test for the original
+pair. The return amplitude is $\operatorname{tr}W/2$. The failure
+probability satisfies
+\[
+ P_W=1-\tfrac14|\operatorname{tr}W|^2
+     =4\frac{\langle m^6\rangle}{\langle m^2\rangle^3}-9 .
+\]
+The second equality averages all twelve triangle modes, including
+zeros. It comes from expanding traces of powers of the mass matrix.
+A closed walk needs at least three steps to circle the triangle.
+That is why the sixth power of mass first detects its twist.
+
+\textbf{A speculative clock.} Give different loops integer labels
+$s$ and assume $W_s=\exp(iH\log s)$ for a common Hermitian $H$.
+With eigenvalue gap $\Delta$, $P_s=\sin^2(\Delta\log s/2)$. Three
+exact readings at distinct primes fix $|\Delta|$. Yet an unrestricted
+rate can approximate any finite list of noisy prime readings, because
+prime logarithms have no integer relation. Actual products of loops
+give a stronger test. The clock predicts $W_6=W_3W_2=W_2W_3$.
+
+\clearpage
+\section*{Study 4 \quad Two loops and twenty masses}
+Restore the orange triangle. Call the returns $A$ and $B$ at their
+common site. Measure $P$ for $A,B,BA,BA^2$, with the rightmost
+operation first. Set $c_W=1-2P_W$. Two combinations suffice.
+\[
+ S=P_A+P_B,\qquad
+ D=2c_A c_{BA}-c_{BA^2}-c_B=\tfrac12\|AB-BA\|_F^2 .
+\]
+The last identity follows from the characteristic equation of a
+$2\times2$ matrix after removing overall phases. The shared clock
+for labels $2,3,6,12$ would require $D=0$.
+Passing this test leaves the proposed prime dependence unproven.
+
+\textbf{Count massless modes.} For $Q=0$ every edge must match.
+Transport around each triangle therefore fixes the common matrix
+$X_0$. Its identity component always survives. The traceless part
+is a three-dimensional real vector, rotated by conjugation. Both
+returns act trivially when $S=0$, leaving three directions. For
+$S>0$ and $D=0$ they share one axis. For $D>0$ none survives.
+
+\textbf{Compute the spectrum.} Each of the four values
+\[
+ k=0,\quad 4S,\quad 2(S+\sqrt{S^2-D}),\quad 2(S-\sqrt{S^2-D})
+\]
+contributes five squared masses in units of $\mu^2$. Take $1$, $3$
+and the three roots of $\lambda(\lambda-3)(\lambda-5)=k$, counting
+multiplicity. The roots sum to eight. Hence the mean squared mass
+is $12\mu^2/5$, which calibrates the scale.
+
+\section*{A counterexample to the inverse problem}
+Can the masses tell us which rotations the two loops generate?
+Use the following exact failure probabilities.
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Rotations & $P_A$ & $P_B$ & $P_{BA}$ & $P_{BA^2}$ & $S$ & $D$\\
+\midrule
+Tetrahedral & $.75$ & $.75$ & $.75$ & $1$ & $1.5$ & $2$\\
+Dense & $.60$ & $.90$ & $1$ & $.90$ & $1.5$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first pair rotates by $120^\circ$ around two vertex axes of a
+regular tetrahedron. Every product preserves the tetrahedron.
+In the second pair the axis dot product is $\sqrt{2/27}$. Products
+can approximate every rotation of the qubit's internal vector.
+
+\textbf{Why dense?} For a rotation through $\theta$, the two
+eigenphases differ by $\theta$, so $c=\cos\theta$. For $A$ in row
+two, $2\cos\theta=-2/5$. If $\theta/\pi$ were rational, this number
+would be a root of unity plus its inverse, hence an algebraic integer.
+Rational algebraic integers are integers. Thus powers of $A$ are
+dense among turns around its axis. Conjugation by $B$ gives a second
+axis since the axes differ and $B$ is no half turn. The two
+infinitesimal rotation generators and their commutator, corresponding
+to the cross product, span all three rotation directions.
+
+Both rows give $k=0,6,4,2$, hence the same twenty masses. One
+measurement of $P_A$ separates them. A physical link to elementary
+particles remains open.
+\editionlinks
+\end{document}

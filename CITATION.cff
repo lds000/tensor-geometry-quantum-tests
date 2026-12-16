@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the version of the preprint you use. The reading editions accompany the third research paper. For the companion paper see the citation in shtukas/README.md. Please use the earlier releases for earlier papers."
+message: "Please cite the specific study and version used. The collected volume preserves the original papers. Study 4 and the cumulative reading editions accompany this release."
 type: software
 title: "Tensor geometry and quantum tests"
 authors:
   - name: "lds000 research repository"
     website: "https://github.com/lds000"
-version: "3.1.0"
+version: "4.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/lds000/tensor-geometry-quantum-tests"
-url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.1.0"
-abstract: "Three AI-assisted studies of quantum information, measurement, wave dynamics, gravity and gauge interactions with numerical and symbolic checks. A companion note reviews absolute shtukas and studies tests of gauge spectra."
+url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v4.0.0"
+abstract: "Four AI-assisted research studies, an arithmetic companion, cumulative reading editions and numerical checks on information, quantum dynamics, gravity and gauge spectra."
 preferred-citation:
   type: report
-  title: "When does information balance imply gravity and gauge interactions?"
+  title: "Can particle masses reveal the symmetry of a quantum network?"
   authors:
     - name: "lds000 research repository"
   year: 2026
-  version: "3.0.0"
-  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0"
+  version: "4.0.0"
+  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v4.0.0"

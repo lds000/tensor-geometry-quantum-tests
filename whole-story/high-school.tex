@@ -1,0 +1,267 @@
+\input{common}
+\begin{document}
+\reader{High school}{What changes on the way back?}{A photon, a pair of detectors and a puzzle about two triangular routes}
+
+\section*{Why hot objects glow}
+Heat a strip of metal and it glows red, then orange, then nearly white.
+In 1900 Max Planck found a way to get the mix of colors right. In his
+calculation, a vibrating source exchanged energy in steps. Higher
+frequencies meant bigger steps. In 1905 Albert Einstein took a bolder
+step and proposed that light itself could carry energy in packets.
+We call those packets photons.
+
+When a photon knocks an electron out of a metal, its frequency matters.
+In the usual single-photon experiment, brighter red light can deliver
+more photons while each still has too little energy to free an electron.
+A single violet photon might do the job.
+
+\section*{One click, two ways to get there}
+Send one photon at a time through a device that splits light into two
+routes and brings them back together. With no record of which route
+the photon took, we can see interference. Set the device so Exit 2
+gets no clicks.
+\routespicture
+
+Picture each wave contribution as a clock hand. Its angle is called
+the \emph{phase}. The device takes the difference of the hands at
+Exit 2. Turn one hand and the chance of a click changes.
+\phasepicture
+
+\textbf{Make a prediction.} With a quarter turn and 200 photons,
+how many clicks should we expect at Exit 2? The middle picture gives
+$200\times 1/2=100$. Real counts fluctuate. The puzzle is how a rule
+for combining two waves can predict the pattern in so many individual
+clicks.
+
+\clearpage
+\section*{Study 1 \quad A rule that works until a friend joins in}
+In 1924 Satyendra Nath Bose counted different ways to distribute
+light quanta among available states. Swapping two identical quanta
+left his count unchanged. Einstein extended that idea to atoms.
+In a single state, many photons can pile up. For electrons the limit
+is one per complete quantum state, including spin.
+
+The same counting patterns turn up in a mathematical theory called
+\emph{arithmetic tensor geometry}. The first study borrowed another
+idea from that theory. Give each possible detector result a place
+on a diagram and a starting score. Give the whole diagram one random
+tilt. Whichever score ends up highest wins.
+
+For two places one unit apart, the proposed rule gets every ordinary
+quantum probability right. Now give Alice and Bob one photon each
+and two possible results each. Put the four pairs of results at the
+corners of a triangular pyramid with equal edges.
+
+\includegraphics[width=\linewidth]{../paper/response.png}
+{\small\textbf{Two predictions.} The left plot shows the score for
+agreement, where zero means a tie between agreement and disagreement.
+The right shows Alice's probability shift when Bob changes his device.
+The dots mark settings used for a Bell test.}
+
+\section*{A message with no messenger}
+Even with independent photons, Alice's chance of one result can
+jump from $75\%$ to $79.16\%$ in the model. Bob could switch his
+device between batches. Alice could work out which setting he used
+from her counts alone, however far away he was.
+
+That breaks the rule called \emph{no signaling}. The detector proposal
+fails. Under the study's assumptions about how we combine and relabel
+outcomes, keeping Bob's choice private leads back to the ordinary
+quantum probability rule.
+
+\textbf{What did experiments show?} A Bell test combines four
+measurements of agreement into one score. For a particular setup,
+ordinary quantum theory gives $2.828$ and the pyramid gives $3.157$.
+We got $2.823$ from 24.6 million paired detections published by
+\href{https://doi.org/10.21468/SciPostPhys.10.1.017}{Meraner and colleagues}.
+They measured the choices in sequence, so the comparison only partly
+tests a rule that picks among four outcomes all at once.
+
+\clearpage
+\section*{Study 2 \quad How far can a message travel?}
+A quantum bit, or qubit, can be a photon's polarization or an
+electron's spin. An arrow inside a ball can describe its state.
+The arrow tells us the odds for different tests. One measurement
+cannot tell us the whole arrow.
+
+Now imagine a chain of relay stations. Each step takes one second and
+adds an arrow one meter long. Send two arrows east and one west.
+Three seconds pass, and the net result is one meter east. No choice
+of three arrows gets us farther than three meters.
+
+Allow steps of any duration at that speed. If all possible signals
+work this way, the reachable region grows like a ball. Stack the balls
+along a time axis and you get a cone like the light cone of relativity.
+Identifying the arrows with actual travel is an assumption. It
+rules out, for instance, a secret extra route that gets a message
+to the far end sooner.
+
+\section*{A speed test with six launches}
+With extra rules about how waves travel and how fast signals can go,
+the study reaches a wave equation for a massless particle. In the
+ideal model, launch the same wave shape six times, aiming its internal
+arrow along each of three axes in both directions. Track how far the
+center moves along each starting direction. Count backward motion
+as negative.
+
+\includegraphics[width=\linewidth]{../reconstruction/exposure.png}
+{\small\textbf{Simulations.} On the left, the three pairs settle at
+different levels. Their mean settles at one third. On the right,
+giving the wave mass changes the result.}
+
+\textbf{Check the average.} In units of the top speed, the computer
+gave $0.2915$, $0.2219$ and $0.4866$. Their sum is $1.0000$.
+Divide by three. For a wave starting entirely inside a ball, this
+mean is exact once the fastest signal could cross the ball's radius.
+It describes the group average. Individual particles have no obligation
+to read the graph.
+
+This calculation uses a particular wave equation called the Weyl
+equation. A simulator must be able to prepare both of its wave
+branches. An ordinary beam of electrons has mass and would give us
+a different experiment.
+
+\clearpage
+\section*{Study 3 \quad Can gravity catch a missing current?}
+Return to the two paths on page one. This time send electrons.
+They carry electric charge, so a magnetic field enclosed by the two
+paths can turn one phase relative to the other. On a tiny loop, doubling
+the area roughly doubles a small phase change and quadruples the
+chance of a click at the dark exit.
+
+For two carefully oriented loops the study connects that response
+to energy carried by the field. Gravity can focus a narrow bundle
+of light rays. Suppose the focusing follows a precise rule involving
+the energy of both matter and fields. Would a field that passes
+this check always obey Maxwell's equations for electricity and
+magnetism?
+
+\textbf{A blind spot.} A magnetic field exerts no magnetic force
+on a current flowing along it. An energy and force check can therefore
+miss a current. The paper constructs a curved spacetime that passes
+the gravity check even though its field calls for a current that is
+missing.
+
+\section*{How four directions help}
+Imagine making tiny changes around a point while keeping the field
+at that point fixed. Aim the changes toward the four corners of a
+regular triangular pyramid. Each response mixes the same charge
+error with a different part of the current error.
+
+Suppose the readings are $6,6,2,2$. The four directions balance,
+so the current parts cancel in the average. The charge error is
+$(6+6+2+2)/4=4$. The unequal readings reveal a current error too.
+Under the paper's assumptions, requiring the gravity check to survive
+all four changes recovers the current law. Whether such changes can
+be made in a laboratory is open.
+
+\section*{The electron gets a vote}
+One attempt to explain charge gives space a tiny extra circle.
+Counting the waves that fit around it sets the charge and contributes
+to the mass. At the electron's charge the simplest model overshoots
+its mass by a factor of about $10^{21}$. Letting the circle vary
+can help a hypothetical spin-zero particle, but then its wave must
+overlap other light vibration patterns. An electron has spin one-half.
+That escape still leaves the electron unexplained.
+
+\includegraphics[width=\linewidth]{../interaction/overlap.png}
+{\small\textbf{Calculated example.} Three neutral waves in the shaded
+region overlap the charged wave strongly. At right, the combined
+response stays above the predicted minimum.}
+
+\clearpage
+\section*{Study 3.1 \quad What survives a round trip?}
+Imagine three friends who each label colors in a different language.
+Each keeps a dictionary for the next friend. Send a word around the
+triangle. If it comes back meaning a different color, changing how the
+middle friend spells things won't fix it. A round trip checks something
+a single dictionary cannot.
+
+In number theory, an object called a \emph{shtuka} compares mathematical
+data across steps. In a familiar version the arithmetic repeats after
+a fixed number of steps, so we can ask what comes back. Levent Alp\"oge
+has announced a candidate for an \emph{absolute} version related to
+the integers. We could not find his technical definition in the public
+material we reviewed. We borrowed the question about round trips.
+
+\section*{A triangle with a quantum test}
+Put a device at each corner. Every link applies a reversible change
+to a qubit. Prepare two qubits in a special shared state called an
+entangled pair. Carry one around the triangle. Keep the other at the
+start. Test whether the pair returns to its original state. Call the
+probability of failing this test $P$.
+
+\includegraphics[width=\linewidth]{../shtukas/spectrum.png}
+{\small\textbf{Calculated results.} Turn a control that changes the
+round trip. Left, some squared masses shift. Right, the dots calculated
+from masses agree with the probability found using the pair.}
+
+Here is the extra physics. Assume neighboring stations pay an energy
+cost when their fields disagree after translation. Each independent
+pattern of vibration is called a \emph{mode}. In this model the cost
+of exciting a pattern helps set its mass. With equal links, changing
+the round trip can leave the resting energy zero while changing the
+count of massless modes from four to two.
+
+\textbf{Could primes set the turns?} We tried labeling different
+trips with prime numbers. We set each angle by multiplying the
+logarithm of its label by a common rate. A logarithm turns multiplication
+into addition, just as turns around one axis add. With unlimited
+rates, the formula can come as close as we
+like to any finite list of noisy results at distinct primes. A
+useful test needs another restriction. One idea is to physically
+join trips so their turns must combine.
+
+\clearpage
+\section*{Study 4 \quad Two perfect failures tell different stories}
+Join two triangles at one station. Now there are five stations.
+Use identical link strengths and the same rule for comparing fields.
+The blue trip is $A$ and the orange trip is $B$.
+\looppicture
+
+Think of the qubit's internal arrow. A half turn about the vertical
+axis leaves a vertical arrow unchanged. A horizontal arrow flips.
+When a direction survives a whole trip, the field can follow it around
+the triangle without paying a mismatch cost. That gives a massless mode.
+
+\textbf{Try two setups.} Let $A$ turn the arrow halfway around the
+vertical axis. Give $B$ either the same turn or a half turn around
+a horizontal axis. The entangled pair fails the return test every
+time on either loop alone. Which setup keeps a direction?
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Axes & $A$ alone & $B$ alone & $A$ then $B$ & Directions kept\\
+\midrule
+Same & $100\%$ & $100\%$ & $0\%$ & 1\\
+Perpendicular & $100\%$ & $100\%$ & $100\%$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Solution.} Two turns about the same axis keep the vertical
+direction. Perpendicular axes share no direction. A separate pattern
+that treats both qubit components alike always survives. Counting it
+gives two massless modes in the first setup and one in the second.
+If both trips leave every arrow unchanged, all four modes survive.
+
+For general turns, add a fourth test, $A$ twice then $B$. Together
+the four probabilities predict the full list of twenty squared masses
+once we know the model's overall scale. A simulator could compare
+the predictions with independently measured vibrations.
+
+\section*{Can you work backward from the masses?}
+Here is a surprise from a different pair of setups. Both give the
+same twenty masses. In one, every turn moves a regular triangular
+pyramid onto itself. Only twelve rotations do that. In the other,
+repeating the two trips can bring the pyramid as close as we like to
+\emph{any} orientation.
+
+One test separates them. Going around $A$ alone gives a failure
+chance of $75\%$ in the first setup and $60\%$ in the second.
+Even a perfect list of masses missed that difference. These networks
+are mathematical models. We have yet to find a particle in nature
+that uses one.
+\editionlinks
+\end{document}

@@ -1,4 +1,41 @@
-# When does information balance imply gravity and gauge interactions?
+# What can shared information explain?
+
+**Study 4 · Can particle masses reveal the symmetry of a quantum network?**
+
+16 December 2026 · AI-assisted research preprints · Not peer reviewed
+
+[New research paper, 12 pages](two-loops/main.pdf) · [Collected papers, 81 pages](whole-story/collected-papers.pdf) · [All editions in one ZIP](https://github.com/lds000/tensor-geometry-quantum-tests/releases/download/v4.0.0/quantum-story-all-editions.zip) · [Release](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v4.0.0)
+
+## Two networks agree on every mass
+
+One network can turn an internal arrow in only twelve ways. The other can bring it arbitrarily close to **any** orientation. Their twenty predicted masses agree exactly. An entangled pair reveals the difference. Sending one member around the first loop gives a 75% chance of failing the return test in one network and a 60% chance in the other.
+
+![Two matching mass spectra with four different return probabilities](two-loops/comparison.png)
+
+For this five-site model, four return probabilities determine both rotations up to a common choice of frame. They also predict the entire spectrum up to a mass scale. A complete mass list alone loses information about the rotations. We prove the ambiguity, show how changing one loop can resolve it and give a test with sampling errors.
+
+The model assumes two-level unitary signals and a particular link action. No elementary particle has been matched to the calculated masses. The work leaves the physical origin of those assumptions and quantum gravity open.
+
+[Derivations and reproduction guide](two-loops/) · [Code](src/two_loops.py) · [Results](data/two_loops.json) · [Numerical and symbolic checks](tests/test_two_loops.py)
+
+## The whole project at six reading levels
+
+The [new collection](whole-story/) starts with early quantum physics and covers all four studies and the absolute-shtukas companion.
+
+| Level | Read the paper | Pages |
+| --- | --- | ---: |
+| Grade school | [Can an arrow make it home?](whole-story/grade-school.pdf) | 5 |
+| Middle school | [The mystery of the matching masses](whole-story/middle-school.pdf) | 5 |
+| High school | [What changes on the way back?](whole-story/high-school.pdf) | 6 |
+| College | [How much can a spectrum tell us?](whole-story/college.pdf) | 6 |
+| Graduate | [What survives a change of description?](whole-story/graduate.pdf) | 6 |
+| Research | [Can particle masses reveal the symmetry of a quantum network?](two-loops/main.pdf) | 12 |
+
+[All original papers with a clickable index](whole-story/collected-papers.pdf) · [Study 1](paper/main.pdf) · [Study 2](reconstruction/main.pdf) · [Study 3](interaction/main.pdf) · [Study 3.1](shtukas/main.pdf) · [Study 4](two-loops/main.pdf)
+
+---
+
+## Study 3 · When does information balance imply gravity and gauge interactions?
 
 **A local response theorem and a charge-to-mass obstruction**
 
@@ -10,7 +47,7 @@ Research preprint · Version 3.0 · 16 December 2026 · AI-assisted · Not peer 
 
 Can all local comparisons agree while a round trip changes what we observe? We review the public material on absolute shtukas and test that question in a separate gauge model. A twist changes the mass spectrum at zero local background energy. Four measurements can rule out a common generator. The companion explains what would be needed to test the proposed link to primes.
 
-## One question, six ways to read it
+### Gravity and gauge interactions at six levels
 
 Can comparing what arrives along different paths help us explain how gravity and electric forces work?
 
