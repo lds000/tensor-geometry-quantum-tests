@@ -1,0 +1,168 @@
+\section{Which records can distinguish events?}\label{sec:event}
+A direction on a sphere of states could describe a control knob in a
+laboratory of any dimension. We now specify an operational link that
+gives those directions a spacetime meaning. We also give a local
+alternative in Appendix~\ref{app:clocks} that allows curvature.
+
+\subsection{A relay model}
+A sender supplies a pure code state $P_n=\rho(n)$ with a nonnegative
+real weight $a$. The weight is a calibrated amount of relay use, such
+as a duration at fixed flux. A list of such inputs, with all labels
+erased, has expected counter readings
+\[
+ c_E=\sum_i a_i\tr(E P_{n_i}),\qquad 0\le E\le I .
+\]
+These readings describe repeated trials or ideal aggregate fluxes. No
+receiver reads a nonorthogonal state perfectly from a single specimen.
+A deterministic particle trajectory revealing $n$ would violate this
+distinction. Use the following additional assumptions.
+\begin{enumerate}
+\item Forward displacements of a homogeneous relay network form a
+commutative cancellative monoid. Thus displacements add independently
+of the starting event and path order, and a common final step can be
+cancelled. All finite lists above are allowed and generate all forward
+displacements. The empty list is zero.
+\item Lists with identical readings for every effect give the same
+displacement. Concatenating lists adds displacements. If two lists give
+the same displacement, applying any common unitary rotation to their
+codes preserves that equality.
+\item Some equal-weight pure codes give different displacements.
+Every nonzero record with vanishing net polarization gives a nonzero
+displacement.
+\item All event offsets are formal differences of these displacements,
+acting freely and transitively on events. Reachability is exactly the
+forward order.
+\end{enumerate}
+The relay retains only first moments, as in independent resampling
+from the one-body mixture. Erasing labels alone need not erase
+correlations. For example, randomly ordered orthogonal pairs in
+the $z$ or $x$ basis have the same one-body average but different
+$\sigma_z\otimes\sigma_z$ statistics.
+The second assumption is natural for these means. Two ensembles
+of the same density matrix can be prepared remotely from a purification
+\cite{hjw}. A local readout of the ensemble choice with no access to the
+labels would allow signaling. This motivates equality of operational
+readouts. Treating those means as generators of all causal translations
+is a much stronger physical hypothesis. It excludes extra coordinates,
+history-dependent delays and additional faster channels.
+
+\begin{prop}[Faithfulness of the relay records]\label{prop:faith}
+Under these assumptions the group of offsets is the real space of
+Hermitian $2\times2$ matrices, with the positive semidefinite cone as
+its forward order. No further additive identification is possible.
+\end{prop}
+\begin{proof}
+Normalize the representing matrix by
+\[
+ X=2\sum_i a_i P_{n_i}=tI+x\cdot\sigma,\qquad
+ t=\sum_i a_i,\qquad x=\sum_i a_i n_i .
+\]
+Then $c_E=\tr(EX)/2$. All effects separate matrices. Every positive
+semidefinite matrix has such a decomposition into at most two antipodal
+codes by the spectral theorem. The first two assumptions give a
+surjective additive map from the positive cone to the forward monoid.
+It extends to formal differences by subtracting images. The extension
+is well defined since $X-Y=X'-Y'$ implies $X+Y'=X'+Y$. Cancellation
+embeds the monoid in its group of differences.
+
+The kernel is an additive subgroup invariant under every spatial
+rotation of $x$. If it contained $(t,x)$ with $x\ne0$, subtracting
+a rotated copy would give a nonzero $(0,z)$ in the kernel. Its orbit
+contains a sphere of radius $|z|$. Sums of two points of that sphere
+fill the ball of radius $2|z|$. Repetition gives the entire spatial
+subspace. This would identify all equal-weight codes. A remaining
+nonzero $(t,0)$ in the kernel, after possibly changing its sign, would
+erase a positive unpolarized record. Both are excluded.
+\end{proof}
+
+\subsection{The interval and the clock convention}
+The eigenvalues $t\pm|x|$ now give
+\[
+       X\ge0\quad\Longleftrightarrow\quad t\ge |x|,\qquad
+       \tau^2=\det X=t^2-|x|^2 .
+\]
+The order also recovers a topology. For ordered distinct events $p,q$,
+write $p\ll q$ when their closed order interval is not totally ordered.
+A rank-one positive difference $X$ has only multiples of itself between
+$0$ and $X$, because each such matrix has range inside that of $X$.
+A positive definite difference admits two incomparable small orthogonal
+projectors scaled by the same positive number. Thus $\ll$ means timelike.
+Generate the topology by diamonds $\{r:p\ll r\ll q\}$. Centering at
+$(t,x)$ with endpoints $(t\pm\epsilon,x)$ gives precisely
+$|\Delta t|+|\Delta x|<\epsilon$. All diamonds are open in the ordinary
+topology and these centered ones form a basis.
+
+For two causally ordered endpoints take $\tau=\sqrt{\det X}$ as the
+inertial interval. Identifying it with ticks of an ideal clock is a
+calibration hypothesis.
+A relay following a broken path need not accumulate that much proper
+time on its own clock. Any quadratic form vanishing on all $(1,\pm n)$
+with $|n|=1$ has no mixed terms and a spatial part constant on the sphere.
+The cone therefore fixes a Lorentzian quadratic form up to a positive
+scale, with the convention that timelike vectors have positive square.
+
+Bijective additive frame changes preserving this order in both
+directions preserve diamonds, hence are continuous and real linear and preserve the null cone. They are positive
+dilations times time-orientation-preserving Lorentz transformations.
+For example, $X\mapsto SXS^\dagger$ with $S=\exp(\eta n\cdot\sigma/2)$
+preserves the determinant and mixes $t$ and $n\cdot x$ by a boost of
+rapidity $\eta$. Together with unitary rotations this yields the proper
+orthochronous group. Boosts change trace in general. Their status as
+symmetries of the physical laws in different laboratories would require
+a relativity principle. The counter convention fixes a scale and a rest
+frame for the records.
+
+\paragraph{A failure mode.}
+Remove rotation invariance of equivalence and retain just $(t,x_z)$.
+All readings still determine the displacement, there are distinguishable
+equal-weight codes, and the order is now $1+1$ dimensional. Alternatively,
+ordinary qubits can interact on a graph with arbitrary connectivity if
+one drops the relay postulates altogether.
+
+\section{Two ways to compute the interval}\label{sec:price}
+Define $D_{ij}=2p_{ij}^{\rm opt}-1$, where the receiver gets a single
+copy of one of two equally likely states and guesses its label. Optimizing
+each pair separately gives \cite{watrous}
+\[
+ D_{ij}=\max_{0\le E\le I}|\tr E(P_{n_i}-P_{n_j})|
+       =\tfrac12|n_i-n_j|
+       =\sqrt{1-|\psi_i^\dagger\psi_j|^2}.
+\]
+Indeed the two eigenvalues of the difference are
+$\pm |n_i-n_j|/2$. A positive eigenprojector achieves the maximum.
+Take $t>0$, $w_i=a_i/t$, and $\rho=X/(2t)=\rho(r)$ with $r=x/t$.
+Expanding $|x|^2$ proves the ensemble-independent identity
+\begin{equation}\label{eq:distance}
+ \frac{\tau^2}{t^2}=1-|r|^2=4\det\rho
+          =4\sum_{i<j} w_i w_j D_{ij}^2 .
+\end{equation}
+For two equal weights with angle $\theta$, the interval fraction
+$\tau/t$ is $\sin(\theta/2)$. If each squared bias has absolute error
+at most $\epsilon$, the error in the final sum including its factor
+four is at most $2\epsilon$, for exact weights.
+
+\paragraph{Tensor interpretation.}
+Place one site per code at $n_i/2$. For this Euclidean placement, the
+base-two spectral value of a rank-two shared binary tensor between
+sites $i,j$ equals their distance \cite{etg,atg}. Thus the right side
+of \eqref{eq:distance} can use squared pairwise tensor prices. This is
+a choice of placement. The value measures a distance-weighted resource,
+and the sum does not price a single multi-party tensor.
+
+A different construction in \cite[Appendix B, Eq.~(B.4)]{atg} uses two
+nonzero columns of a rank-one configuration a unit distance apart,
+with scores $0,-z$. Its limiting value in natural-log units is
+$L(z)=\ln(1+e^{-z})$. Choose the two antipodal eigenprojectors of
+$\rho$ as the sites. For $|r|<1$ choose the score gap to be the
+log ratio of the eigenvalues $\lambda_\pm=(1\pm |r|)/2$. Then
+\[
+   z=\ln(\lambda_+/\lambda_-)=2\eta,\quad
+   \eta=\operatorname{artanh}|r|,\quad
+   -L'(2\eta)=\lambda_-,\quad
+   4L''(2\eta)=4\lambda_+\lambda_-=\operatorname{sech}^2\eta=\frac{\tau^2}{t^2}.
+\]
+At the center any antipodal pair works. The pure case is the limit
+$\eta\to\infty$. This last equality also follows by elementary
+differentiation. Neither the score choice nor the relay hypothesis is
+implied by the arithmetic theorem. There is no inference of a physical
+temperature or a prime-dependent force.

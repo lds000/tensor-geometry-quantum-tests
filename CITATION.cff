@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the versioned research preprint and cite the original experimental paper separately when using its data."
+message: "Please cite the version of the preprint you use. The first paper and its experimental sources are cited separately in the v1.0.0 release."
 type: software
-title: "Binary agreement and the price of stronger Bell correlations"
+title: "Tensor geometry and quantum tests"
 authors:
   - name: "lds000 research repository"
     website: "https://github.com/lds000"
-version: "1.0.0"
+version: "2.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/lds000/tensor-geometry-quantum-tests"
-url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v1.0.0"
-abstract: "Reproducible analysis of an AI-assisted research preprint on no-signaling, Bell correlations and a detector hypothesis based on geometric scores."
+url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v2.0.0"
+abstract: "Reproducible calculations for two exploratory AI-assisted studies of quantum information, no-signaling, geometry and wave-packet dynamics."
 preferred-citation:
   type: report
-  title: "Binary agreement and the price of stronger Bell correlations"
+  title: "From shared information to a causal cone and Weyl dynamics"
   authors:
     - name: "lds000 research repository"
   year: 2026
-  version: "1.0.0"
-  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v1.0.0"
+  version: "2.0.0"
+  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v2.0.0"

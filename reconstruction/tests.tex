@@ -1,0 +1,195 @@
+\section{A test with independent readouts}\label{sec:test}
+\subsection{A packet's speed, its internal state and elapsed time}
+For the exact two-component theory in Section~\ref{sec:kinetic},
+substituting $V/v=Or$ into \eqref{eq:distance} gives
+\begin{equation}\label{eq:test}
+ \boxed{\displaystyle
+  1-\frac{|V|^2}{v^2}
+    = 4\det\rho
+    = 2(1-\tr\rho^2)
+    = 4\sum_{i<j}w_i w_jD_{ij}^2
+    = 4L''(2\eta) .}
+\end{equation}
+For a globally pure packet, the second expression equals the squared
+I-concurrence between position and the two-level system
+\cite{ic}. For a classical ensemble it describes the same local
+mixedness without establishing entanglement. In particular a stationary
+center can arise from two incoherent counterpropagating preparations.
+Neither a motionless particle nor a rest mass follows.
+
+A finite observation period avoids numerical differentiation. Use the
+endpoint displacement $\Delta Y=Y(T)-Y(0)$ and sample the internal state
+at a uniformly random time on repeated preparations. The time-averaged
+state $\bar\rho$ has Bloch vector $\bar r=T^{-1}\int_0^T r(t)\,dt$.
+By affinity, $\Delta Y/(vT)=F(\bar r)$, with the same $b,M$ throughout
+the run. Thus the bound with imperfect witnesses is exactly
+\begin{equation}\label{eq:finite}
+ \left|1-\frac{|\Delta Y|^2}{v^2 T^2}-4\det\bar\rho\right|
+      \le \min\{1,6\delta-3\delta^2\}.
+\end{equation}
+In the exact case, multiplying the first deficit by $T^2$ gives the
+squared Minkowski interval of the centroid endpoints. Averaging
+instantaneous determinants instead misses a positive term,
+\[
+   4\det\bar\rho =
+   \frac1T\int_0^T 4\det\rho(t)\,dt
+      +\frac1T\int_0^T |r(t)-\bar r|^2\,dt .
+\]
+Direction changes alone can lower the speed measured over a long
+interval. This is why the determinant must be taken after time averaging.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{speeds.png}
+ \caption{Analytic curves. Left, for an equal mixture of two pure
+ internal states, the instantaneous speed fraction is
+ $\sqrt{1-(2p^{\rm opt}-1)^2}$ with exact witnesses. Right, six tests
+ constrain the least speed over pure inputs, even when the slowest
+ direction lies between the tested axes. At a shortfall of
+ $1-\sqrt{2/3}$ the guaranteed minimum reaches zero.}
+ \label{fig:speeds}
+\end{figure}
+
+\subsection{An experimental protocol}
+A controllable two-band simulator near a Weyl point is a candidate for
+the following test. The protocol probes its effective equations over
+a calibrated range. A lattice, finite bandwidth and leakage into other
+bands can all invalidate the exact continuum premises.
+\begin{enumerate}
+\item Independently calibrate spatial axes, time, the reference bound
+$v$ and uncertainties. Check for leakage and compare several envelopes
+and momentum widths. A finite number of laboratory measurements cannot
+establish the exact support hypothesis for all possible inputs.
+\item Find six preparations on separate calibration runs. Use lower
+confidence bounds on their signed velocity projections divided by $v$
+to set $1-\delta$. Mean velocities over finite windows also qualify as
+witnesses because $F(\bar r)$ belongs to the same ball image. Fix this
+tolerance before testing other preparations.
+\item On fresh trials, measure centroid endpoints, then estimate
+$\bar\rho$ by internal tomography at randomized times on independent
+copies. Keep the same ensemble weights for both readouts. For the
+instantaneous two-code test one may instead calibrate pair discrimination.
+A suboptimal receiver gives only a lower bound on the optimal bias.
+\item Compare the measured residual in \eqref{eq:finite} with the
+bound, allowing for uncertainty in both readouts, drift and reference
+calibration. For example $\delta=0.01$ permits an absolute residual
+of $0.0597$ and guarantees a speed of at least $0.96969v$ for any
+instantaneously pure internal input. A residual interval wholly above
+the allowed bound rejects the joint hypotheses. Equation~\eqref{eq:pairs}
+also bounds the difference of velocities for two preparations without
+needing to align the spin axes with the laboratory axes.
+\end{enumerate}
+
+\subsection{Numerical checks and a deliberately failing control}
+We used a periodic cube $[-8,8)^3$ with $48^3$ samples in units $v=1$.
+The initial envelope was $g=\exp(-|y|^2/2+i(0.8y_1-0.5y_2+0.4y_3))$.
+The product and entangled inputs were proportional respectively to
+$g(\sqrt3,(1+i)/\sqrt2)^{\mathsf T}$ and $g(2,\sqrt2 y_1)^{\mathsf T}$.
+The code evolves each Fourier mode by the exact matrix exponential and
+computes the centroid from position densities. It uses centered time
+steps $0.005$ and $0.0025$ with Richardson extrapolation. Internal
+purity is computed separately by tracing out the spatial grid.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input & Time & $z$ coefficient & $1-|V|^2$ & $4\det\rho$\\
+\midrule
+Product & 0 & 1 & 0.000000 & 0.000000\\
+Entangled & 0 & 1 & 0.640000 & 0.640000\\
+Entangled & 0.4 & 1 & 0.974495 & 0.974495\\
+Entangled control & 0 & 0.8 & 0.769600 & 0.640000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the isotropic cases the mismatch was below $3.3\times10^{-10}$.
+Refining the third case to $64^3$ changed the velocity by less than
+$10^{-10}$. For the anisotropic control $r_z=0.6$ and $V_z=0.48$.
+The mismatch $0.1296$ violates the exact identity, as intended.
+The control fails the premise of exact saturation, so it does not
+contradict the bound with its own calibration. Periodic Gaussians do
+not test exact support. Separate checks of 256 random six-code records
+give agreement of the interval formulas to within $10^{-13}$.
+Sources, tolerances and examples accompany the release.
+
+\subsection{Independent checks of the exposure law}
+For a deliberately asymmetric test use laboratory coordinates $(x,y,z)$,
+$R=2.5$, $s_0=(x^2+y^2+z^2)/R^2$ and, inside the ball,
+\[
+ f\propto\exp\!\left[-\frac{4s_0}{1-s_0}
+      +0.7x-1.2x^2-0.25y^2+i(0.4y+1.6z)\right].
+\]
+Set $f=0$ outside. The code evolves the two independent spin columns
+and forms six output densities. It uses their measured first moments,
+without imposing the trace formula in the evolution. The results below
+are signed opposite-input pair means on a $96^3$ grid of side 12.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrccccc@{}}
+\toprule
+$T$ & $v_z$ & $x$ pair & $y$ pair & $z$ pair & Raw mean & $S(T)$\\
+\midrule
+2.500 & 1.0 & 0.291500 & 0.221859 & 0.486641 & 0.333333 & 0.333333\\
+2.750 & 1.0 & 0.291500 & 0.221859 & 0.486641 & 0.333333 & 0.333333\\
+3.125 & 0.8 & 0.330120 & 0.253550 & 0.333064 & 0.305578 & 0.333333\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The unrounded error in $S(R)$ decreases from $3.5\times10^{-11}$
+or less at $64^3$ to below $10^{-13}$ at $96^3$. The third case uses
+$G_0=\operatorname{diag}(1,1,0.8)$, so the scaled mean divides the
+last component by $0.8$. Agreement after calibration shows that the
+one-third law alone does not establish isotropy. The code also checks
+\eqref{eq:freeze} outside the diagonal. In the first two runs the
+symmetric $yz$ entry is $0.073714$ and the antisymmetric $xy$ entry
+times $T$ is $-0.136744$.
+
+For the massive check we use $g\propto e^{-|y|^2/2}$. Spherical
+symmetry makes a single positive $z$ preparation sufficient. At
+$T=1.25$ direct evolution in a box of side 16 with $48^3$ grid points
+gives $0.47307426$ for $\mu=0$ and $0.10839422$ for $\mu=1$.
+Integration of \eqref{eq:mass} with radial density
+$4K^2e^{-K^2}/\sqrt\pi$ agrees within $10^{-11}$. At this finite time
+the massive value is below its asymptote, so one cannot infer the
+asymptote from a single short exposure.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{exposure.png}
+\caption{Left, numerical displacements for the asymmetric compact
+envelope on a $48^3$ grid. The three pair means differ but become
+constant by $T=R$ in the continuum. Right, analytic Gaussian predictions
+for $s=v=1$, with independent grid calculations marked at $T=1.25$.
+Dashed lines give asymptotes. All values are calculated.}
+\end{figure}
+
+\section{Conclusion}
+A common two-level record can account for complex probabilities, a
+Lorentzian order and free Weyl motion under distinct operational
+assumptions. The decisive extra condition for motion is that these
+modes can transmit the fastest available signals. The six-direction
+bound measures what remains of this conclusion when that condition
+is imperfect. A second copy with parity permits mass, whose magnitude
+is still free.
+
+The strongest obstacle is physical. A full, positive-energy theory
+cannot keep the exact packet assumptions and nontrivial propagation
+simultaneously. Adding a canonical free field recovers causal local
+observables and a stable vacuum together. In the particular energy
+split studied here only the fermionic assignment passes the locality
+test. We have no derivation of interactions or of the assumed mode algebra. The local construction in
+Appendix~\ref{app:clocks} links curved cones to a local wave equation. Conservation still allows
+inequivalent phase connections and supplies no evolution law for
+the geometry. Neither a new subatomic particle prediction beyond standard
+quantum theory nor a unified theory of the fundamental interactions
+has been established.
+
+\paragraph{Disclosure.}
+OpenAI Codex generated this exploratory manuscript and its programs at
+the repository owner's request, using multiple AI agents for the
+derivations and checks. They report no new laboratory measurements.
+There has been no independent peer review or formal proof verification.
+The cited mathematical manuscripts are separate works. The release
+includes the TeX source and offline numerical tests.

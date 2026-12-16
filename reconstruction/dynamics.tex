@@ -1,0 +1,234 @@
+\paragraph{Why the pairwise sum matters.}
+Consider two preparations of $I/2$. Use equal weights on antipodes, or
+equal weights on three coplanar directions $120^\circ$ apart. The full
+shared-label tensor on the respective sets of sites has different
+base-two prices, $1$ and $3\sqrt3/4$. The normalized planar mean width
+is half the perimeter \cite{etg}, and each edge of the second set has
+length $\sqrt3/2$. This rules out the full shared-label price as a
+function of the unlabelled state. Equation~\eqref{eq:distance} gives
+one in both cases.
+
+\section{From a speed limit to a kinetic law}\label{sec:kinetic}
+\subsection{The continuum assumptions}
+Model a packet by a coherent address and one internal unit. At finite
+resolution take orthogonal cell addresses, with all superpositions
+available by Section~\ref{sec:bits}. A finite list can be embedded in
+a register of sufficiently many qubits. Assume that refining a cubic
+cell $C$ to its eight equal children sends
+$|C\rangle\mapsto 8^{-1/2}\sum_{C'\subset C}|C'\rangle$ with a common
+phase convention. This extra coherence assumption permits destructive
+interference between cells. The functions
+$\mathbf1_C/\sqrt{\operatorname{vol} C}$ realize these embeddings.
+Finite dyadic step functions over expanding regions are dense in
+$L^2(\R^3)$, so completion with the two internal components gives
+$L^2(\R^3,\mathbb C^2)$. We assume ordinary spatial volume in this
+frame and no extra propagating components.
+
+Take a strongly continuous, translation-commuting unitary group on this
+space. Assume compact inputs stay inside their initial support enlarged
+by the relay radius $v|t|$ in laboratory coordinates $y$. This is a
+constraint on the whole amplitude. Appendix~\ref{app:prop} proves,
+without postulating a first-order field equation, that in the wave
+vector $p$ the generator must obey
+\begin{equation}\label{eq:generator}
+ H(p)=B+\sum_{i=1}^3 A_i p_i,\qquad
+ B=B^\dagger,\quad A_i=A_i^\dagger,\qquad
+ \|A(u)\|\le v,\qquad A(u)=\sum_i u_i A_i,\quad |u|=1.
+\end{equation}
+For close prior results see \cite{causal,cas}. The converse holds as
+well. Causality of observable signals in a general quantum field theory
+does not require such a packet representation.
+
+\subsection{Measured velocities}
+For a normalized, sufficiently regular localized spinor define the
+reduced internal state and centroid by
+\[
+ \rho(r)=\int\psi(y)\psi(y)^\dagger\,d^3y,\qquad
+ Y=\int y\,\psi(y)^\dagger\psi(y)\,d^3y .
+\]
+Smooth compact initial data suffice. The Schrödinger equation for
+\eqref{eq:generator} has a continuity equation with current components
+$\psi^\dagger A_i\psi$. Integrating by parts gives
+\begin{equation}\label{eq:affine}
+  V_i=\dot Y_i=\tr(A_i\rho),\qquad
+  A_i/v=b_i I+\sum_j M_{ij}\sigma_j,\qquad
+  F(r):=V/v=b+Mr .
+\end{equation}
+Here $b,M$ are real. Each pure $r$ occurs with a scalar envelope.
+Mixtures give the closed ball. The speed bound is equivalent to
+\[
+ \sup_{|r|\le1}|F(r)|\le1
+ \quad\Longleftrightarrow\quad
+ |u\cdot b|+|M^{\mathsf T}u|\le1\quad (|u|=1).
+\]
+This step uses the same internal unit in both descriptions. It need
+not point along the spatial velocity in the chosen coordinates.
+
+\begin{theorem}[Six directional witnesses]\label{thm:six}
+Assume \eqref{eq:affine} maps the unit ball into itself. In each of the
+six signed coordinate directions $u=\pm e_i$ suppose there exists a
+preparation, possibly different for each $u$, with $u\cdot F(r)\ge s$
+where $s=1-\delta$ and $0\le\delta\le1$. Set
+\[
+     q=\sqrt{\max(0,3s^2-2)} .
+\]
+Then for all $r,r'$ in the ball
+\begin{align}
+ q|r-r'|&\le|F(r)-F(r')|\le |r-r'|,\label{eq:pairs}\\
+ \big|\,|F(r)|^2-|r|^2\,\big|&\le 1-q^2 .\label{eq:error}
+\end{align}
+For $s\ge\sqrt{2/3}$ there is a single orthogonal $O$ with
+\begin{equation}\label{eq:orth}
+ \sup_{|r|\le1}|F(r)-Or|\le1-q,\qquad
+ \|H(p)-B-v(O^{\mathsf T}p)\cdot\sigma\|\le v(1-q)|p|.
+\end{equation}
+The constants are sharp over this class of maps.
+\end{theorem}
+\begin{proof}
+The two signs for each axis require
+$|M^{\mathsf T}e_i|\ge s+|b_i|$. Containment gives $\|M\|\le1$.
+Let $h$ be the smallest singular value. Summing the squared row
+bounds and subtracting the two largest squared singular values gives
+\[
+ h^2\ge3s^2-2+2s\sum_i |b_i|+|b|^2 .
+\]
+In particular $h\ge q$, proving \eqref{eq:pairs}. For $3s^2\ge2$,
+we have $s\ge q$ and $h\ge q+|b|$. Choose an orthogonal polar factor
+$O$, completing orthonormal bases if $M$ is singular. Then
+$|b|+\|M-O\|=|b|+1-h\le1-q$. Taking expectations in pure spinors
+gives the Hermitian operator bound in \eqref{eq:orth}. The two radii
+$|F(r)|,|r|$ lie in $[0,1]$ and differ by at most $1-q$, so their
+squares differ by at most $1-q^2$. For $3s^2<2$ the latter bound is
+automatic.
+
+For sharpness take $a=(1,1,1)^{\mathsf T}/\sqrt3$, $b=0$ and
+\[
+ M=I-(1-q)aa^{\mathsf T}.
+\]
+Each row has length $\sqrt{(2+q^2)/3}\ge s$. Choosing inputs parallel
+or antiparallel to the rows provides the witnesses. The direction $a$
+has speed $q$, attaining the squared bound, and antipodes along $a$
+attain the lower pair bound. Transverse vectors attain the upper one.
+No orthogonal map can approximate $Ma$ to better than $1-q$. Testing
+the corresponding expectation in its error direction gives the same
+optimal operator constant. These maps define admissible generators
+by the converse in Appendix~\ref{app:prop}.
+\end{proof}
+
+\subsection{What exact saturation forces}
+At $\delta=0$ we have $b=0$ and $M=O$. Write $\chi=\det O=\pm1$.
+Since $\chi O$ is a rotation, a fixed change of spin basis brings the
+kinetic part to $\chi v\,\sigma\cdot p$. An arbitrary Hermitian
+$B=\omega I+d\cdot\sigma$ shifts the energy and momentum origins.
+In that basis put $k=\chi d/v$ and write
+$\psi(t,y)=e^{-i\omega t-ik\cdot y}\phi(t,y)$. Then
+\begin{equation}\label{eq:weyl}
+ i\partial_t\phi=-i\chi v\,\sigma\cdot\nabla\phi,\qquad
+ E_\pm(p)=\pm v|p| .
+\end{equation}
+This is the free Weyl equation. A momentum shift on all of $\R^3$ is
+harmless here. Boundary conditions, relative phases between species or
+couplings can make such offsets significant. The speed test cannot
+choose chirality or the relative orientation of the two frames.
+There is no mass gap for this pair of components. Squaring the operator
+gives the wave equation with the same cone as the relays.
+
+The six measurements express that the given modes can use the full
+relay speed. This premise is essential. For instance
+$H=v(\sigma_x p_x+\sigma_y p_y+0.8\sigma_z p_z)$ is homogeneous and
+unitary, with support inside the very same cone. A spin-up packet along
+$z$ has $|V|/v=0.8$ and a squared-speed discrepancy of $0.36$. Finite
+propagation permits that example. The six exact witnesses rule it out.
+
+\subsection{Can one derive saturation from how information travels?}
+There is a stronger way to link the two constructions. Suppose the only
+ways to transmit a disturbance are forward free segments of this field
+with additive nonnegative durations, local changes of internal state
+or readout, waiting, and relaying with no spatial jumps. A disturbance
+means a difference between packets initially agreeing off the source.
+Local operations preserve agreement wherever the input fields agree.
+There is no conditioning on remote outcomes. Suppose that these processes generate the whole calibrated
+relay cone, allowing limits. This is a \emph{completeness assumption}
+about the available carriers. It eliminates the need to postulate six
+extremal centroid speeds separately.
+
+\begin{prop}[Complete transmission by one field]\label{prop:complete}
+Under this assumption and \eqref{eq:generator}, the signed directional
+maximum of centroid velocity is $v$ in every unit direction. In
+particular the kinetic term is Weyl.
+\end{prop}
+\begin{proof}
+Fix $u$ and put $c=\lambda_{\max}(A(u))$. The local density
+$f=\psi^\dagger\psi$ and current $j$ obey $u\cdot j\le cf$.
+If initial support lies in $u\cdot y\le a$, the integral of $f$ over
+$u\cdot y>a+ct$ has derivative equal to the boundary integral of
+$u\cdot j-cf\le0$. It starts at zero and remains zero. One can first
+use smooth compact data and then take limits. The same calculation
+applies to differences of inputs. Local relays concatenate this
+one-sided bound, with speed at most $\max(0,c)$ if waiting is allowed.
+To generate displacements reaching the plane $u\cdot y=vt$ from the
+origin requires $c\ge v$. The cone bound gives $c\le v$. A scalar
+envelope times an eigenvector for $c$ has initial projected centroid
+speed $c$.
+\end{proof}
+This is the point at which an information constraint selects a kinetic
+law. If a faster field carries the timing signal, the conclusion need
+not apply to the slower one. If the same field defines the rods and
+clocks by fiat, a nonsingular velocity ellipsoid can be turned into a
+ball by changing coordinates. Testing isotropy requires specifying how
+the frame and reference speed are fixed independently of the velocities
+being tested.
+
+\section{What changes when a particle has mass?}\label{sec:mass}
+A single Weyl spinor cannot acquire a gap through a constant Hermitian
+term. Take two equivalent spin representations, whose kinetic
+chiralities need not agree, and impose additional symmetries. Rotations
+act as the same spin-$1/2$ representation on both. Spatial inversion
+exchanges the copies by $P=\tau_x\otimes I$, where the $\tau_i$ are
+Pauli matrices on the copy index.
+
+By \eqref{eq:generator}, now with four components, rotational scalars
+are $C\otimes I$ and the three coefficients of momentum must be
+$D\otimes\sigma_i$ with one common Hermitian $D$. Indeed $I$ and the
+three $\sigma_i$ span respectively the scalar and vector representations
+under spin conjugation. Parity requires
+$[C,\tau_x]=0$ and $\{D,\tau_x\}=0$.
+Hence $C$ combines $I,\tau_x$, while $D$ combines $\tau_y,\tau_z$.
+A change of copy basis about $\tau_x$ makes $D$ proportional to
+$\tau_z$. If the maximum instantaneous speed on the full space is $v$,
+dropping a scalar offset
+gives the free Dirac form
+\[
+ H=v\,\tau_z\otimes(\sigma\cdot p)+\mu\,\tau_x\otimes I,
+ \qquad E_\pm=\pm\sqrt{v^2|p|^2+\mu^2},\qquad |\mu|=m v^2 .
+\]
+This step supplies neither a value for $m$ nor a reason to have two
+copies in the first place.
+
+\paragraph{A different velocity budget.}
+Let $a_j=\langle\tau_j\otimes I\rangle$ for $j=x,y$.
+For a normalized pure internal spinor with two blocks $(u,w)$,
+$V/v=u^\dagger\sigma u-w^\dagger\sigma w$ and
+$a_x^2+a_y^2=4|u^\dagger w|^2$. The Pauli identity
+$(u^\dagger\sigma u)\cdot(w^\dagger\sigma w)
+=2|u^\dagger w|^2-\|u\|^2\|w\|^2$ gives
+\[
+             |V|^2/v^2+a_x^2+a_y^2=1 .
+\]
+For an internal mixture the left side is at most one by convexity.
+Thus even a pure internal state can move below the limiting speed by
+maintaining coherence between the two copies. In a positive-energy
+mode with $E>0$, take velocity to mean the internal velocity expectation
+in a box-normalized plane wave. Anticommuting $H$ with the velocity
+and copy matrices gives $V=v^2p/E$, $a_x=\mu/E$, $a_y=0$. The deficit
+is $(m v^2/E)^2$. This is standard relativistic kinematics expressed
+in internal observables.
+
+\paragraph{The obstruction to a particle theory.}
+The full space of compactly localizable packets in
+Appendix~\ref{app:prop} admits no nontrivial motion if the generator
+must also be bounded below. A positive-frequency restriction removes
+part of that space. Quantized fields can instead impose locality on
+observables. The packet argument by itself supplies no vacuum,
+exchange statistics or particle spectrum. In
+particular the two-level Weyl model is not a model of photon polarization.

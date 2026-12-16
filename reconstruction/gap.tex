@@ -1,0 +1,90 @@
+\subsection{Which directions stop changing?}
+Equation~\eqref{eq:third} hides an additional constraint. Consider the
+matrix $C_T=G_0^{-1}G_T$. Change variables to $k=G_0^{\mathsf T}p$,
+write $n=k/|k|$ away from the measure-zero origin, and use angle brackets
+for expectation in the transformed momentum distribution of $g$.
+With $[k]_\times r=k\times r$, the full result for compact envelopes is
+\begin{equation}\label{eq:freeze}
+ C_T=\langle nn^{\mathsf T}\rangle+
+       \frac{1}{2T}\left\langle\frac{[k]_\times}{|k|^2}\right\rangle,
+ \qquad T\ge R/\sigma_{\min}(G_0).
+\end{equation}
+Thus every signed diagonal projection in calibrated coordinates is
+constant after the threshold. The antisymmetric part decays as $1/T$.
+The symmetric part is positive semidefinite with trace one.
+
+\begin{proof}
+Put $a=2T$. Averaging Rodrigues' rotation formula in time gives
+\[
+  C_T=\left\langle nn^{\mathsf T}
+       +\operatorname{sinc}(a|k|)(I-nn^{\mathsf T})
+       +\frac{1-\cos(a|k|)}{a|k|^2}[k]_\times\right\rangle .
+\]
+In coordinates dual to $k$, the spatial envelope is supported in
+radius $R/\sigma_{\min}(G_0)$, so its autocorrelation is supported
+in twice that radius. First take strict inequality in the threshold
+and smooth compact data. As a convolution kernel with Fourier multiplier
+$\operatorname{sinc}(a|k|)/|k|^2$, the Newton potential of a normalized
+spherical shell has the form
+\[
+  \int_{S^2}\frac{1}{4\pi|x-au|}\frac{d\Omega(u)}{4\pi}
+      =\frac{1}{4\pi\max\{|x|,a\}} .
+\]
+The equality follows by integrating over the polar cosine. The kernel
+is constant on the autocorrelation support. Its negative Hessian,
+with multiplier $nn^{\mathsf T}\operatorname{sinc}(a|k|)$, vanishes
+there. Differentiating $a$ times the kernel with respect to $a$ gives
+the kernel for $\cos(a|k|)/|k|^2$, also zero there. Taking its spatial
+derivative still gives zero. Pairing with the autocorrelation and using
+the scalar result proves \eqref{eq:freeze}. The extension follows by
+$L^2$ approximation within the ball and continuity in $T$. Near $k=0$
+the transformed Fourier amplitudes are uniformly bounded by compact
+support and Cauchy--Schwarz, so the $1/|k|$ singularity is integrable.
+\end{proof}
+
+This cancellation is related to the special propagation of massless
+waves in three spatial dimensions \cite{huygens}. The observable here
+is a centroid in the fixed two-branch representation. Changing the
+position observable or projecting onto one energy sign changes the
+measurement problem \cite{zitter}.
+
+\subsection{How a mass gap changes the test}\label{sec:gap}
+Use the Dirac model of Section~\ref{sec:mass} and the same six spin
+preparations, all initially in the $\tau_z=+1$ copy. Then $G_0=vI$.
+Let $K=v|p|$, $E=\sqrt{K^2+\mu^2}$ and take expectations in the
+common initial momentum distribution. The predicted statistic is
+\begin{equation}\label{eq:mass}
+ S_\mu(T)=\frac13\left\langle
+ \frac{K^2}{E^2}+
+ \left(3-\frac{K^2}{E^2}\right)\operatorname{sinc}(2ET)
+ \right\rangle .
+\end{equation}
+To see this put $\Gamma_j=\tau_z\otimes\sigma_j$ and
+$\Gamma_4=\tau_x\otimes I$. These four matrices anticommute in pairs
+and square to $I$. Thus $\widehat H=H/E$ is an involution. Conjugating
+$\Gamma_j$ by the time evolution in the Heisenberg picture gives
+\[
+ \Gamma_j(t)=\Gamma_j\cos(2Et)
+   +(vp_j/E)\widehat H\,[1-\cos(2Et)]
+   +\tfrac{i}{2}[\widehat H,\Gamma_j]\sin(2Et).
+\]
+For a spin eigenstate along $\pm e_j$ in the first copy the last
+expectation vanishes. The first two have coefficients $\pm1$ and
+$\pm(vp_j/E)^2$. Taking signed means, summing over the axes and
+integrating in time yields \eqref{eq:mass}.
+
+For $\mu\ne0$ the asymptote and a finite-time error bound are
+\[
+ S_\mu(\infty)=\frac13\left\langle\frac{K^2}{K^2+\mu^2}\right\rangle
+       <\frac13,\qquad
+ |S_\mu(T)-S_\mu(\infty)|\le\frac{1}{2|\mu|T}.
+\]
+The estimate uses $|\sin x|\le1$ and $E\ge|\mu|$. For a known
+normalizable envelope the asymptote decreases strictly with $|\mu|$,
+so within the model it identifies the gap magnitude. The sign remains
+undetermined. For a normalized Gaussian with $s=v=1$, setting
+$|\mu|=1$ gives $S_\mu(\infty)\simeq0.172$.
+This is a gap diagnostic for a specified Hamiltonian. Finite bandwidth,
+extra modes or decoherence could also lower the measured average.
+Both energy branches participate. A positive-energy electron prepared
+in a beam is a different initial condition.

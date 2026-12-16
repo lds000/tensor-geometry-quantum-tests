@@ -1,0 +1,51 @@
+{
+  "seed": 1208,
+  "ensembles": 256,
+  "max_record_spread": 7.771561172376096e-16,
+  "max_boost_det_change": 1.3365541954856691e-15,
+  "max_pure_dirac_budget_error": 8.881784197001252e-16,
+  "sharp_examples": [
+    {
+      "delta": 0.0,
+      "q": 1.0,
+      "min_signed_axis_max": 1.0,
+      "hidden_axis_speed": 1.0,
+      "max_squared_error": 0.0
+    },
+    {
+      "delta": 0.001,
+      "q": 0.996996990968378,
+      "min_signed_axis_max": 0.9990000000000001,
+      "hidden_axis_speed": 0.9969969909683782,
+      "max_squared_error": 0.005997000000000001
+    },
+    {
+      "delta": 0.01,
+      "q": 0.9696906723280367,
+      "min_signed_axis_max": 0.99,
+      "hidden_axis_speed": 0.969690672328037,
+      "max_squared_error": 0.059699999999999996
+    },
+    {
+      "delta": 0.05,
+      "q": 0.8411301920630361,
+      "min_signed_axis_max": 0.95,
+      "hidden_axis_speed": 0.8411301920630363,
+      "max_squared_error": 0.29250000000000004
+    },
+    {
+      "delta": 0.18350341907227397,
+      "q": 0.0,
+      "min_signed_axis_max": 0.816496580927726,
+      "hidden_axis_speed": 3.6743405336222965e-16,
+      "max_squared_error": 1.0
+    },
+    {
+      "delta": 0.2,
+      "q": 0.0,
+      "min_signed_axis_max": 0.816496580927726,
+      "hidden_axis_speed": 3.6743405336222965e-16,
+      "max_squared_error": 1.0
+    }
+  ]
+}

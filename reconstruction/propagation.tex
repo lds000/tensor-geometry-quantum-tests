@@ -1,0 +1,101 @@
+\section{Finite propagation forces an affine generator}\label{app:prop}
+
+We use $\hbar=1$ and the Fourier phase $e^{-ip\cdot x}$, with $p$ the wave
+vector. The hypothesis concerns the support of the entire wave packet,
+including all its internal components.
+
+\begin{prop}\label{prop:cone-affine}
+Let $U(t)$ be a strongly continuous unitary group on
+$L^2(\mathbb R^3,\mathbb C^d)$, $d<\infty$, commuting with all spatial
+translations. Suppose for every compactly supported $\psi$ and real $t$,
+\[
+ \operatorname{supp} U(t)\psi
+ \subseteq \operatorname{supp}\psi+\overline B(0,v|t|)
+\]
+for some finite $v\geq 0$. Then in Fourier space $U(t)$ multiplies by
+$e^{-itH(p)}$, where
+\[
+ H(p)=B+\sum_{j=1}^3 p_j A_j,\qquad
+ B=B^*,\quad A_j=A_j^*,\qquad
+ \left\|\sum_j n_jA_j\right\|\leq v\quad (|n|=1).
+\]
+Conversely, these matrix conditions imply the stated propagation bound.
+\end{prop}
+
+\begin{proof}
+\emph{From support to derivative bounds.}
+In Fourier space translations act by scalar characters. Commuting with
+all of them implies commuting with their joint spectral projections,
+the multipliers by indicators of measurable sets. Thus $U(t)$ is a matrix
+multiplier $M_t(p)$. Indeed, apply the operator to each constant basis
+vector restricted to expanding balls. The outputs agree on overlaps and
+give the columns there. Restricting to smaller sets gives the action on
+simple functions, and unitarity makes the matrices unitary almost
+everywhere.
+
+The inverse Fourier transform $K_t$ of $M_t$ is a matrix of tempered
+distributions. Convolving each column with a smooth approximate identity
+supported in a ball of radius $\epsilon$ gives an evolved packet supported
+in the ball of radius $v|t|+\epsilon$. Passing to the distributional limit
+gives $\operatorname{supp}K_t\subseteq\overline B(0,v|t|)$.
+By the Paley--Wiener--Schwartz theorem \cite[Sec.~7.3]{hormander},
+$M_t$ has an entire representative with
+\[
+ \|M_t(z)\|\leq C_t(1+|z|)^{N_t}\exp(v|t|\,|\operatorname{Im}z|).
+\]
+For each fixed $t$ this representative is unitary at every real $p$
+by continuity. For each pair $s,t$ the same argument gives
+$M_{s+t}(p)=M_s(p)M_t(p)$ everywhere on the real domain.
+
+For real $p$, a real unit vector $n$, and unit vectors $a,b\in\mathbb C^d$,
+the function $z\mapsto a^*M_t(p+zn)b$ has exponential type at most $v|t|$
+and modulus at most one on the real axis. Bernstein's inequality for
+bounded entire functions of exponential type \cite[Sec.~2.2]{pesenson},
+followed by a supremum over $a,b$, gives the operator norm bounds
+\[
+ \|\partial_n^k M_t(p)\|\leq (v|t|)^k,\qquad k=1,2 .
+\]
+
+\emph{The time generator at each wave vector.}
+Strong continuity gives $M_t\to I$ in local matrix $L^2$ as $t\to0$,
+by applying the Fourier multipliers to basis vectors restricted to balls.
+On a unit ball about any fixed $p$, the first derivative bound limits the
+distance from $M_t(p)$ to the average matrix by $v|t|$. The average tends
+to $I$, so the group at each $p$ is continuous. The finite-dimensional
+unitary group theorem now gives $M_t(p)=e^{-itH(p)}$ for a Hermitian
+matrix $H(p)$.
+
+Integrating the derivative bounds along a line gives
+\begin{align*}
+ \|M_t(p+hn)-M_t(p)\| &\leq v|t|\,|h|,\\
+ \|M_t(p+hn)-2M_t(p)+M_t(p-hn)\| &\leq v^2t^2h^2 .
+\end{align*}
+Divide by $|t|$ and let $t\to0$ at these three fixed points. The first
+inequality makes $H$ Lipschitz with constant at most $v$. The second
+gives $H(p+hn)+H(p-hn)=2H(p)$. A continuous midpoint-preserving map
+is affine, first by dyadic interpolation and then by continuity. This
+proves the stated form and norm bound without assuming any momentum
+derivatives of the generator.
+
+\emph{Converse.}
+For $z=p+iq$ the matrix $-iH(z)$ has Hermitian part $\sum_j q_j A_j$
+of norm at most $v|q|$. Differentiating $\|e^{-itH(z)}a\|^2$ and bounding
+its absolute derivative by $2v|q|$ times itself gives
+$\|e^{-itH(z)}\|\leq e^{v|q|\,|t|}$. The converse Paley--Wiener--Schwartz
+theorem puts the kernel inside the stated ball. Convolution gives the
+support inclusion.
+\end{proof}
+
+\paragraph{Physical scope.}
+Exact compact support is stronger than bounded group velocity or decay
+of distant tails. For example, the scalar dispersion
+$\sqrt{m^2+|p|^2}$ with $m>0$ has bounded velocity but is not affine.
+Moreover, if any $\sum_j n_jA_j$ is nonzero, its expectation in some
+vector is nonzero. Sending $p$ far along the appropriate ray then makes
+the energy expectation arbitrarily negative. A lower energy bound on
+this full packet space therefore precludes motion under these assumptions.
+The two energy branches of the free Dirac equation are relevant here.
+Projection onto positive energies changes the state space and need not
+preserve compact support \cite{hegerfeldt}. The proposition concerns
+evolution of field amplitudes, not the locality of observables in a
+quantized field theory.

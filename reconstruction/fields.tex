@@ -1,0 +1,82 @@
+\section{Positive energy and local information in a free field}\label{sec:field}
+Can a model with two energy signs describe something stable? For the
+free theories above there is a standard way to do so. We give the
+construction because it changes the interpretation of the packet
+tests, and because locality distinguishes two possible ways of combining
+excitations. We use canonical Fock quantization as additional input
+\cite{tong,car}. Neither Fock space nor this choice of field follows
+from the relay assumptions.
+
+\subsection{An energy split and two choices of statistics}
+Write $\mathcal H$ for the full packet space and set $U(t)=e^{-itH}$,
+with $H$ the centered Weyl or Dirac generator. Let $P_\pm$ project onto
+its positive and negative spectral parts. The zero set has momentum
+measure zero. Use the single-excitation space
+\[
+ \mathcal K=P_+\mathcal H\oplus\overline{P_-\mathcal H},\qquad
+ h=H|_+\oplus\overline{(-H)|_-}.
+\]
+The bar denotes the conjugate Hilbert space and operator. Both blocks
+of $h$ are nonnegative. On either exterior or symmetric Fock space
+over $\mathcal K$, let the Hamiltonian be $d\Gamma(h)$, the sum of
+$h$ over occupied slots, with zero on the vacuum. This Hamiltonian
+is nonnegative. The second block is interpreted as antiparticles.
+
+Take inner products linear in the second argument. With $a,b$ the
+annihilators for the two summands define the smeared field
+\[
+ \Psi_t(f)=a(P_+U(-t)f)
+        +b^\dagger\!\left(\overline{P_-U(-t)f}\right).
+\]
+The time dependence is the Heisenberg evolution under $d\Gamma(h)$.
+In the exterior case the canonical anticommutation relations give
+\begin{align}
+ \{\Psi_t(f),\Psi_s(g)^\dagger\}
+   &=\langle f,U(t-s)g\rangle I,\label{eq:kernel}\\
+ \{\Psi_t(f),\Psi_s(g)\}&=0 .\nonumber
+\end{align}
+In fact the annihilation term contributes the positive projector and
+the creation term contributes the negative projector with the same
+sign. Their sum is the identity. When the distance between test supports
+exceeds $v|t-s|$, the right side vanishes by finite propagation.
+Even polynomials of the fields in the two regions therefore commute,
+since exchanging two even products gives an even number of minus signs.
+Local unitary operations built from self-adjoint even observables
+cannot change remote expectation values. This is a direct return to
+a no-signaling condition.
+
+\subsection{What fails if copies are unrestricted?}
+With the same smearing and energy split, bosonic canonical commutation
+relations would give instead
+\[
+ [\Psi_t(f),\Psi_s(g)^\dagger]
+  =\langle f,J U(t-s)g\rangle I,\qquad J=P_+-P_- .
+\]
+The antiparticle term subtracts. The multiplier of $J$ is $H(p)/\sqrt{v^2|p|^2+\mu^2}$, with $\mu=0$ in
+the Weyl case. It is bounded and nonconstant. Were the kernel supported
+at zero, its multiplier would be polynomial, since distributions
+supported at a point are finite sums of delta derivatives \cite{hormander}.
+A bounded polynomial is constant. Consequently some disjoint smooth
+compact smearings $f,g$ have $c=\langle f,Jg\rangle\ne0$.
+
+This matters even for neutral observables. At a common time write
+$F=\Psi(f)$, $G=\Psi(g)$. On the finite-particle domain,
+\[
+       [F^\dagger F,G^\dagger G]=c F^\dagger G-\bar c G^\dagger F .
+\]
+The right side is nonzero. Since $J$ is invertible and $f,g$ independent,
+choose a test $h'$ with $\langle h',Jg\rangle=0$ and
+$\langle h',Jf\rangle=1$. Commuting $\Psi(h')$ through the displayed
+right side gives $cG\ne0$. This rules out the symmetric construction
+under the stated assignment of local observables. The comparison
+uses a specific spinor field, inner product and canonical mode algebra.
+It proves no general spin-statistics theorem and says nothing against
+bosonic scalar or electromagnetic fields.
+
+\paragraph{What the packet calculation means here.}
+The right side of \eqref{eq:kernel} recovers every matrix element
+of the full propagation kernel. Thus the packet laws can be formulated
+as tests of a reconstructed field response, or directly in a coherent
+wave simulator. Its intensity need not equal a one-particle
+detection probability. Exterior powers in arithmetic tensor geometry
+alone do not establish matter statistics.

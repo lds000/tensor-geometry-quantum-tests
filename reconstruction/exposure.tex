@@ -1,0 +1,100 @@
+\section{A one-third rule for finite exposures}\label{sec:third}
+Section~\ref{sec:test} uses tomography over a time window. Can one test
+the generator with endpoint positions alone after initial calibration?
+Here the distinction between local velocity and accumulated displacement
+gives an exact prediction. No radial symmetry is required.
+
+\begin{theorem}[Six preparations with a common envelope]\label{thm:third}
+Use the two-component generator \eqref{eq:generator} with invertible
+initial velocity matrix $G_0=vM$. Prepare the same normalized scalar
+envelope $f$ times six constant spinors with Bloch vectors $\pm e_j$,
+where the $e_j$ now form an orthonormal basis in \emph{spin} coordinates.
+Write $Y_{\pm j}$ for the packet centers and let $G_T$ have columns
+\[
+       G_T e_j=\frac{Y_{+j}(T)-Y_{-j}(T)}{2T},\qquad T>0 .
+\]
+Then $\lim_{T\downarrow0}G_T=G_0$. If $f$ is supported in a ball of
+radius $R$, the following statistic is independent of the envelope
+shape and of any constant term in the generator:
+\begin{equation}\label{eq:third}
+    S(T)=\tfrac13\tr(G_0^{-1}G_T)=\tfrac13
+    \qquad\text{whenever}\qquad T\ge\frac{R}{\sigma_{\min}(G_0)} .
+\end{equation}
+In the exact Weyl case this is the average signed projection of the
+six endpoint velocities along the corresponding initial velocities,
+in units of $v$. It starts at one in the short-time limit.
+\end{theorem}
+\begin{proof}
+At each wave vector the traceless Hamiltonian is
+$(G_0^{\mathsf T}p+d)\cdot\sigma$. Absorb $d$ by translating the
+momentum origin. This multiplies $f$ by a phase of unit modulus and
+preserves its support. Denote the resulting envelope by $g$. Scalar
+energy and drift terms do not rotate the spin, and the common drift
+cancels in the column differences.
+
+At momentum $p$ the Bloch vector rotates by angle
+$2|G_0^{\mathsf T}p|t$ about the corresponding axis. Let $R_p(t)$
+be that real rotation matrix. Tracing out position averages these
+rotations against $|\widehat g(p)|^2\,d^3p$ in the unitary Fourier
+convention. By \eqref{eq:affine}, integrating the centroid velocity
+makes $G_0^{-1}G_T$ exactly the average of $R_p(t)$ over momentum and
+uniform time in $[0,T]$. This proves the short-time assertion. Using
+$\tr R=1+2\cos(\text{angle})$ gives
+\begin{equation}\label{eq:sinc}
+ S(T)=\frac13+\frac23\int |\widehat g(p)|^2
+             \operatorname{sinc}(2T|G_0^{\mathsf T}p|)\,d^3p ,
+ \qquad \operatorname{sinc} z=\frac{\sin z}{z}
+\end{equation}
+with value one for the sinc at zero. The integral is real. Averaging
+$e^{2iT p\cdot G_0 u}$ over a uniform unit vector $u$ gives this sinc
+by a one-dimensional integral over the polar cosine. By Plancherel
+the integral in \eqref{eq:sinc} is therefore the spherical average of
+\[
+        \int_{\R^3}\overline{g(y)}g(y+2T G_0 u)\,d^3y .
+\]
+At the stated times every translation has length at least $2R$. The
+two copies have disjoint support up to sets of volume zero.
+\end{proof}
+
+\paragraph{Finite tails and experimental meaning.}
+If the probability outside the ball is at most $\epsilon$, split the
+overlap integral into the inside and outside of the first ball. Inside,
+the translated envelope has norm at most $\sqrt\epsilon$. Outside,
+the first envelope has norm at most $\sqrt\epsilon$. Cauchy--Schwarz
+therefore gives
+\[
+        |S(T)-1/3|\le\tfrac43\sqrt\epsilon
+        \quad\text{for}\quad T\ge R/\sigma_{\min}(G_0).
+\]
+This requires well-defined centroids. In the centered Weyl convention
+a Gaussian $g(y)\propto e^{-|y|^2/(2s^2)}$ gives instead the exact curve
+$S(T)=(1+2e^{-(vT/s)^2})/3$ from the same overlap. A compact envelope
+can have quite different projections on different axes. It is the
+trace average, with signs retained, that obeys the universal rule.
+No centroid speed is being maximized in this test.
+
+For an explicit tolerance on calibration, suppose the measured matrices
+$\widetilde G_0,\widetilde G_T$ have operator norm errors at most
+$e_0,e_T$, and put $l=\sigma_{\min}(\widetilde G_0)>e_0$. Use the
+conservative threshold $T\ge R/(l-e_0)$. The statistic computed from
+the measured matrices has additional absolute error at most
+$(e_T+e_0)/l$. Indeed $G_0^{-1}G_T$ is an average of rotations of
+norm one. Subtract the two matrix ratios by left multiplying their
+difference by $\widetilde G_0$ and apply the triangle inequality.
+An ill-conditioned calibration weakens the test.
+
+\paragraph{Why there is no single-shot velocity meter.}
+A measurement on a single unknown qubit returning a vector $u$ of
+length at most one has effects
+$dE(u)=(I+c(u)\cdot\sigma)\,d\mu(u)$, where
+$d\mu=\tr(dE)/2$ is a probability measure and $|c|\le1$ by positivity.
+The mean is affine in $r$ with linear part $K=\int u c^{\mathsf T}d\mu$.
+For any orthogonal $O$ we have
+$\tr(O^{\mathsf T}K)\le\int |u||c|d\mu\le1$. Isotropic gain
+$K=\alpha O$ therefore requires $\alpha\le1/3$. Randomly choosing a
+Pauli axis and reporting its signed unit vector attains $1/3$ for
+$O=I$. This bound and Theorem~\ref{thm:third} have different proofs.
+A centroid derivative uses many measurements. For finite $T$ a
+position measured from the initial center and divided by $vT$ can
+have length as large as $1+R/(vT)$. The relay record cannot be
+interpreted as a bounded one-shot readout of the unknown direction.

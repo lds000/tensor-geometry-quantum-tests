@@ -1,0 +1,69 @@
+\subsection*{What dynamics can a local clock field determine?}
+We can connect this local geometry to a wave equation without assuming
+spatial translation symmetry. Work on a smooth patch with a chosen
+positive volume density $w$ and clock frame $e_a$ dual to the components
+of $X$. In other words $X(e_0)=I$ and $X(e_i)=\sigma_i$. Choose local
+time so $dx^0$ is strictly positive on nonzero future vectors. Put
+\[
+ \sigma^a=(I,\sigma_1,\sigma_2,\sigma_3),\qquad
+ A^\mu=w e_a^\mu\sigma^a .
+\]
+Repeated frame and coordinate indices are summed here. The matrices
+$A^\mu$ form a real basis of Hermitian matrices and $A^0>0$. An extra
+physical hypothesis is needed. In this frame a two-component field
+carries the vector density $j^\mu=\psi^\dagger A^\mu\psi$ and obeys
+$\partial_\mu j^\mu=0$ pointwise. This identifies pure local spin
+directions with extremal current directions. An opposite choice of
+handedness would reverse the spatial Pauli triple.
+
+\begin{prop}[Local freedom left by current conservation]
+Suppose the instantaneous time derivative of the field is a complex
+linear function of arbitrary smooth compact initial data on each
+time slice, with smooth outputs. Under the current hypothesis it must
+have the form
+\begin{equation}\label{eq:local}
+ i\left(A^\mu\partial_\mu+\tfrac12\partial_\mu A^\mu\right)\psi
+       = A^\mu a_\mu\,\psi
+\end{equation}
+for real functions $a_\mu$ in the fixed frame. Conversely each such
+choice conserves the stated current.
+\end{prop}
+\begin{proof}
+Let $L$ denote the operator inside parentheses, evaluating the time
+derivative by the given evolution. Conservation is
+$2\operatorname{Re}\psi^\dagger L\psi=0$. At one point take any data
+$\phi$ vanishing there. Apply the identity to $\psi+z\phi$ for all
+complex $z$. Its dependence on $z$ forces
+$\psi^\dagger L\phi=0$ for every value of $\psi$, so $L\phi=0$ there.
+Hence $L\psi$ at a point depends only on the field value there, even
+if the trial evolution law had allowed nonlocal dependence. It is
+matrix multiplication, skew-Hermitian by the same identity. Local
+test sections constant near the point show that the matrix is smooth.
+Expanding $iL$ in the Hermitian basis gives \eqref{eq:local}.
+The converse is immediate by taking the real part in reverse.
+\end{proof}
+
+The principal determinant is
+$\det(A^\mu \xi_\mu)=w^2[(e_0^\mu\xi_\mu)^2-
+\sum_{i=1}^3(e_i^\mu\xi_\mu)^2]$. It has the clock cone's dual null
+directions. The factor $1/2$ on the divergence is fixed by conservation
+in this representation. With constant frame, $w=1$ and $a=0$, this
+recovers the Weyl equation in units $v=1$.
+
+\paragraph{An explicit limit on unification.}
+In a fixed clock frame, writing the equation with
+$\partial_\mu+i a_\mu$ exhibits a phase freedom.
+The replacements $\psi\mapsto e^{-i\lambda}\psi$ and
+$a\mapsto a+d\lambda$ preserve the equation and all currents.
+For two choices of $a$ the difference is a real one-form. An exact
+difference can be removed by phase convention. A difference such as
+$\kappa x^1 dx^2$ with $\kappa\ne0$ cannot, because its exterior
+derivative is $\kappa\,dx^1\wedge dx^2$. Its circulation around a
+coordinate rectangle is $\kappa$ times the signed area. The same
+cone and current law therefore allow inequivalent phase connections.
+
+A varying spin frame requires corresponding connection terms. The
+argument is local and chooses a frame throughout. It supplies no global
+spin structure, electromagnetic field equation, charge quantization
+or backreaction law for the metric. Even demanding exact local current
+conservation leaves real physical choices open.

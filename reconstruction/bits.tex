@@ -1,0 +1,158 @@
+\section{From information units to complex amplitudes}\label{sec:bits}
+
+Consider a device that can store a perfectly readable bit. How much else
+can it store while keeping that bit readable? A restriction on this extra
+information constrains the shape of its state space. The decisive further
+question is whether two copies can interact reversibly. We follow
+\cite{infounit,blochball,localqt} for finite registers of identical units.
+We do not assume that every physical system can be encoded in such a register.
+
+\subsection{Operational assumptions}
+Identify preparations that give identical probabilities for all tests.
+Allow random mixtures. Normalized states form a finite-dimensional compact
+convex set, pure states are its extreme points, and outcome probabilities
+are affine functions called effects. Transformations respect mixtures.
+We impose the following conditions.
+\begin{enumerate}
+\item The unit is nontrivial. Every affine function to $[0,1]$ on its
+state space is available as a binary test with its complement. If one
+test reads a bit perfectly, no further distinction can be encoded within
+either bit value. Precisely, whenever an effect attains both zero and one,
+each of those two level sets is a singleton.
+\item Use compact groups of reversible operations on all registers and
+consider their identity components. On a single unit this connected
+group acts transitively on pure states.
+\item Independent preparations and tests compose, with product probabilities
+on product states. Local choices cannot signal. Joint probabilities of local
+tests are bilinear in the effects and determine the state of a register
+completely (local tomography). Operations compose in sequence and in
+parallel. A gate on any ordered selection of identical units can be used
+with all other units idle. We can append prepared units and discard them.
+\item On two units the connected reversible group contains an interaction,
+meaning a transformation that cannot be written as a product of two local
+maps.
+\end{enumerate}
+The last condition could be witnessed by a continuous reversible gate
+that records a distinguishable input bit in a second, initially fixed unit
+while retaining the first bit. This requires copying only two specified
+states. A shared random seed by itself supplies no such gate.
+
+\subsection{Why a ball, and why three dimensions?}
+\begin{lemma}[Single-unit geometry {\cite[Appendix D]{infounit}}]
+Under the first two conditions the normalized state space is affinely
+equivalent to the unit ball in $\mathbb R^d$ for some $d\ge 2$.
+\end{lemma}
+\begin{proof}
+Work in the affine hull. At any boundary point, normalize a nonconstant
+supporting functional to have minimum zero and maximum one. If the point
+were a proper mixture of distinct states, both would attain the maximum,
+contradicting the first condition. Thus the entire boundary is pure.
+Average an interior point over the compact group to get an invariant
+interior origin. Average an inner product in the same way. Transitivity
+gives all boundary points the same norm. Every ray from the origin reaches
+the boundary, so rescaling gives the ball. A connected group cannot
+exchange the endpoints of an interval.
+\end{proof}
+
+Write $\widehat r=(1,r)^{\mathsf T}$ for the column of normalized
+coordinates. A test with extrema zero and one has the form
+$e_x(r)=(1+x\cdot r)/2$ for a unit vector $x$. The tensor product
+at this stage is real. Local tomography identifies joint states with
+arrays of local expectations and correlations, since products of bases
+of the local effect spaces suffice. Independent product preparations
+span the resulting $(d+1)^2$-dimensional linear space for two units.
+
+Let $H\leq SO(d)$ be the connected group on the ball and
+$\widehat H=\{\operatorname{diag}(1,h):h\in H\}$. The connected two-unit
+group $G$ contains $\widehat H\otimes\widehat H$. Preparing a product,
+applying $g\in G$ and testing both outputs requires
+\[
+  0\leq \tfrac14(\widehat x\otimes\widehat y)^{\mathsf T}
+       g(\widehat a\otimes\widehat b)\leq 1
+  \qquad (\|a\|=\|b\|=\|x\|=\|y\|=1).
+\]
+These bounds constrain even infinitesimal dynamics. For $g=\exp(tX)$
+and $x=-a$, the expression vanishes at $t=0$, so its first derivative
+vanishes and its second derivative is nonnegative.
+
+The essential classification is a published result
+\cite[Theorems 1 and 2]{blochball}. For compact connected $H$ transitive
+on the sphere and compact connected $G$ as above, if $d\ne3$ every
+element of $G$ is a product of rotations. This includes proper transitive
+subgroups of $SO(d)$. The interaction therefore forces $d=3$, where
+transitivity forces $H=SO(3)$. The dimension counts independent state
+coordinates, with no assertion about the dimension of space.
+
+\subsection{Where the complex numbers enter}
+Use the three Pauli matrices $\sigma_x,\sigma_y,\sigma_z$ to write
+\[
+ \rho(r)=\frac{I+r\cdot\sigma}{2}
+ =\frac12\begin{pmatrix}1+r_z&r_x-i r_y\\ r_x+i r_y&1-r_z\end{pmatrix}.
+\]
+Its eigenvalues $(1\pm\|r\|)/2$ identify the ball exactly with the complex
+two-level density matrices. An affine effect $\alpha+b\cdot r$ becomes
+$E=\alpha I+b\cdot\sigma$, since its range condition is precisely
+$0\le E\le I$ and its value is $\operatorname{tr}(\rho E)$.
+For a pure state at polar angles $(\theta,\phi)$ this gives
+\[
+ \psi=\begin{pmatrix}\cos(\theta/2)\\ e^{i\phi}\sin(\theta/2)\end{pmatrix},
+ \qquad \rho=\psi\psi^\dagger,\qquad
+ e_x(r)=\frac{1+x\cdot r}{2}=|\psi_x^\dagger\psi|^2,
+\]
+where $\psi_x$ represents the unit direction $x$. The relative phase
+records the azimuth, while a common phase cancels. A rotation by $\gamma$
+about $x$ acts by conjugation with $\exp(-i\gamma x\cdot\sigma/2)$.
+Thus complex amplitudes represent the operational probabilities. The
+real ball description remains equivalent.
+
+\subsection{Why the representation composes}
+Tensoring the coordinate map identifies a register with trace-one
+Hermitian matrices. Positivity on product tests alone does not imply
+matrix positivity. In these coordinates the two-unit classification
+allows, besides local rotations, the conjugations
+$\operatorname{Ad}_U(\rho)=U\rho U^\dagger$ for $U\in SU(4)$, or this
+whole group conjugated by partial transpose $T_1$ on the first unit.
+For an isolated pair the latter is a change of local coordinates.
+
+Identical units resolve that ambiguity \cite[Theorem 2]{localqt}.
+Suppose the transposed gates were available on every ordered pair.
+On pairs $12$ and $13$ they have the same outside factors $T_1$,
+which cancel between successive gates. A gate on $13$ between two
+swaps of $12$, all in this transposed convention, gives
+$T_1\operatorname{Ad}_{U_{23}}T_1=\operatorname{Ad}_{U_{23}}$.
+An overall phase puts the swap in $SU(4)$.
+But the transposed convention on $23$ can prepare from $|00\rangle$
+the partial transpose of the projector onto
+$(|00\rangle+|11\rangle)/\sqrt2$. Its eigenvalue $-1/2$ could then be
+read by rotating that eigenvector to $|00\rangle$ and testing locally.
+This violates positivity.
+
+Ordinary two-unit gates are therefore available on every pair. They
+generate all register unitaries up to phase. For example, commutators
+of Pauli strings overlapping on one site with distinct Pauli factors
+extend a string by one site, generating the full traceless skew-Hermitian
+Lie algebra. Rotations of product preparations and mixtures now give
+every density matrix. Rotations of product tests detect any negative
+eigenvalue, excluding all others. Every affine effect on this space
+has a trace representative bounded between $0$ and $I$.
+For a finite measurement with effects $E_j$ summing
+to $I$, the isometry $\psi\mapsto\sum_j\sqrt{E_j}\psi\otimes|j\rangle$
+extends to a unitary with an initialized ancillary register, so all such
+measurements are available.
+
+Every deterministic gate must preserve trace and remain positive alongside
+arbitrary idle registers, hence is completely positive. If it has a physical
+inverse, let $A_i$ and $B_j$ be their respective Kraus operators. Each
+$B_j A_i$ must preserve every ray or annihilate it, since their channel is
+the identity. Thus all these products are scalar matrices. Some product
+is nonzero, so the corresponding $B_j$ is invertible and all $A_i$ are
+proportional. Trace preservation then gives unitary conjugation. A
+continuous one-parameter group therefore acts by $e^{-itK}$ up to phase,
+with $K$ Hermitian. These finite-register arguments do not specify $K$
+or imply a continuum limit.
+
+To see the role of interaction, in any $d\ge2$ one may take the
+convex hull of product ball states, allow local tests and rotations,
+and omit reversible interactions. All the single-unit reasoning survives.
+Even information that can be shared classically does not by itself
+select the complex qubit.
