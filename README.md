@@ -1,4 +1,68 @@
-# From shared information to a causal cone and Weyl dynamics
+# When does information balance imply gravity and gauge interactions?
+
+**A local response theorem and a charge-to-mass obstruction**
+
+Research preprint · Version 3.0 · 16 December 2026 · AI-assisted · Not peer reviewed
+
+[Full paper, 23 pages](interaction/main.pdf) · [Choose your reading level](reading-levels/) · [Download all six PDFs](https://github.com/lds000/tensor-geometry-quantum-tests/releases/download/v3.0.0/gravity-reading-editions.zip) · [Release notes](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0)
+
+## One question, six ways to read it
+
+Can comparing what arrives along different paths help us explain how gravity and electric forces work?
+
+| Edition | Pages | What you’ll find |
+| --- | ---: | --- |
+| [Grade school](reading-levels/grade-school.pdf) | 2 | Two paths for light and a pencil experiment with wave phases |
+| [Middle school](reading-levels/middle-school.pdf) | 3 | A missing-current mystery and a puzzle about four clues |
+| [High school](reading-levels/high-school.pdf) | 3 | Interference, charge, and why an extra circle gives the wrong electron mass |
+| [College](reading-levels/college.pdf) | 4 | How to reconstruct a current mismatch and derive a bound on neutral modes |
+| [Graduate](reading-levels/graduate.pdf) | 4 | Field equations, local Taylor data and the spectral argument |
+| [Research paper](interaction/main.pdf) | 23 | Detailed assumptions, proofs, counterexamples, computations and primary sources |
+
+## What we found
+
+**A field can pass the gravity check while failing the current check.** We exhibit a curved spacetime in which the field carries exactly the energy the geometry demands, even though Maxwell’s equation requires an electric current that the model lacks.
+
+**Four controlled changes per generator expose the difference.** We connect the probability of a signal appearing at a normally dark detector to the energy carried by a gauge field. We assume this contribution enters a local horizon balance. Requiring that balance to survive four prescribed changes in each independent internal direction gives the sourced gauge equation. Together these conditions recover Einstein’s equation with a free cosmological constant. Under the stated classical assumptions the converse also holds for the derivatives studied. This shows how much extra information the response condition supplies. No-signaling alone leaves the dynamics open.
+
+**A geometric model makes a wrong numerical prediction.** Giving phase its own circular direction links the gauge coupling to Newton’s constant. Its simplest free charged mode would be at least about a billion trillion times as massive as the electron at the electron’s charge. That mechanism fails the comparison.
+
+**An attempted escape has a measurable consequence within the model.** If a charged spin-zero wave beats the simple bound by concentrating in regions with larger circles, it must overlap with a group of light neutral modes. Under additional conditions these are spin-two gravitational excitations. The calculation concerns a hypothetical scalar. It does not predict a new particle in the electron spectrum.
+
+![Left, different neutral modes have different overlap with a charged scalar density. Right, the computed neutral response stays above its required minimum.](interaction/overlap.png)
+
+This is a conditional reconstruction. It leaves the gauge group, particle spectrum, coupling constants and quantum dynamics of geometry unresolved. The calculations are theoretical and numerical. No new laboratory measurements are reported.
+
+## Read the argument and reproduce it
+
+- [Coherent paths](interaction/gauge.tex) · [Local gravity](interaction/gravity.tex) · [Cost of comparing routes](interaction/ledger.tex)
+- [Counterexample and four probes](interaction/probes.tex) · [Converse construction](interaction/lift.tex) · [Two charged bodies](interaction/example.tex)
+- [Circle geometry](interaction/circle.tex) · [Localization](interaction/localization.tex) · [Light neutral modes](interaction/spectrum.tex) · [Numerical benchmark](interaction/benchmark.tex)
+- [Saved calculations](data/interaction.json) · [References](interaction/references.tex) · [Reading edition sources](reading-levels/)
+
+Use Python 3.11 in an isolated environment. Run these commands from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+python src/curvature_check.py
+python src/jet_check.py
+python src/interaction.py
+python -m unittest discover -s tests -v
+```
+
+The checks run offline after installation. The symbolic calculations test explicit metrics and an example of the local response. They do not formally verify the paper. To refresh the report and figure and typeset the manuscript with [Tectonic](https://tectonic-typesetting.github.io/), run
+
+```sh
+python src/interaction.py --save data/interaction.json --figure interaction/overlap.png
+cd interaction
+tectonic -X compile main.tex
+```
+
+## Research archive
+
+[Study 2, version 2.0.0](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v2.0.0) · [Study 1, version 1.0.0](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v1.0.0)
+
+## Second study · From shared information to a causal cone and Weyl dynamics
 
 **A conditional reconstruction and a sharp six-direction speed test**
 
@@ -126,6 +190,6 @@ The first typesetting run may download LaTeX dependencies. The PDF was built wit
 
 ## Status and citation
 
-This repository presents two exploratory mathematical studies. OpenAI Codex generated the manuscripts and calculations at the repository owner’s request, with multiple AI agents contributing to the second paper. The work has no journal acceptance, institutional endorsement or claim of research priority. The cited OpenAI manuscripts are separate works. The public mathematical inputs are used as stated. Their Lean proofs were not rebuilt here.
+This repository presents three exploratory mathematical studies. OpenAI Codex generated the manuscripts and calculations at the repository owner’s request, with multiple AI agents contributing to the second and third papers. The work has no journal acceptance, institutional endorsement or claim of research priority. The cited OpenAI manuscripts are separate works. The public mathematical inputs are used as stated. Their Lean proofs were not rebuilt here.
 
-Use [CITATION.cff](CITATION.cff) for the second study or the [archived citation](https://github.com/lds000/tensor-geometry-quantum-tests/blob/v1.0.0/CITATION.cff) for the first study. Each paper includes primary references. The data directory documents the source of every experimental count in the first paper.
+Use [CITATION.cff](CITATION.cff) for the third study, the [second study citation](https://github.com/lds000/tensor-geometry-quantum-tests/blob/v2.0.0/CITATION.cff) or the [first study citation](https://github.com/lds000/tensor-geometry-quantum-tests/blob/v1.0.0/CITATION.cff). Each paper includes primary references. The data directory documents the source of every experimental count in the first paper.

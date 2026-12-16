@@ -1,0 +1,150 @@
+\section{Comparing coherent records along different paths}\label{sec:gauge}
+
+Two laboratories may agree on the meaning of a preparation without
+using identical coordinates for its amplitudes. What extra data let
+them compare two routes between the same endpoints? We separate the
+internal frame from the spacetime and spin frames. In this section
+$\nabla$ contains any prescribed spacetime and spin connections.
+
+\subsection{What a link must preserve}
+Suppose a laboratory has an amplitude space
+$\mathbb C^s\otimes\mathbb C^N$. The laboratories have agreed on the
+observables $X\otimes I_N$ for every $s$-by-$s$ matrix $X$, by linear
+extension from Hermitian observables. The $N$-dimensional factor labels
+coherently accessible copies of this same record. Their relative frames
+have yet to be compared.
+
+Assume reversible links preserve complex inner products, including
+relative phases measured against a coherent reference. Such a link
+is unitary. The images of an orthonormal basis form a basis, and
+preservation of overlaps fixes all expansion coefficients. After the
+agreed frames have been aligned the link must commute with every
+$X\otimes I_N$. Commutation with the diagonal matrix units forces a
+block diagonal matrix. The off-diagonal units force its blocks to be
+equal. Thus the remaining link has the form $I_s\otimes L$ with
+$L\in U(N)$. Additional agreed observables can reduce this freedom.
+This argument gives a possible group of comparisons. It does not show
+that all its elements are physically realized.
+
+Access to phase is an extra resource. On an isolated density matrix the
+links $L$ and $e^{i\theta}L$ implement identical channels. Controlling an
+unknown channel coherently on just one arm of an interferometer requires
+more information about its implementation \cite{araujo}. We assume
+available coherent routes with calibrated reference phases, no residual
+path record and the usual probability rule for their recombination.
+
+\subsection{From short comparisons to a connection}
+Work in a coordinate patch. Let $L(y,x)$ compare internal coordinates
+from $x$ to $y$ on a specified short straight segment. Assume smooth
+dependence near the diagonal, $L(x,x)=I$, and reversal by the adjoint.
+Assume that comparison along a piecewise smooth path is the refinement
+limit of ordered products on its short chords. A reversed comparison
+is a mathematical inverse. Its use need not send a signal backwards in
+time. These are local transport assumptions, related to the general
+transport correspondence of \cite[Prop.~4.7 and Thm.~5.4]{schreiber}.
+
+\begin{prop}\label{prop:internal-connection}
+The comparisons determine a Hermitian matrix one-form $\mathcal A$
+in each internal frame. If $\psi'=g\psi$ for a smooth $g(x)\in U(N)$,
+then
+\[
+ \mathcal A'=g\mathcal A g^{-1}+i(dg)g^{-1},\qquad
+ D=\nabla+i\mathcal A,\qquad D'\psi'=gD\psi .
+\]
+\end{prop}
+\begin{proof}
+Differentiate $L^\dagger L=I$ at coincident endpoints. The derivative
+is anti-Hermitian, so for small $h$ there is a unique expansion
+\[
+ L(x+h,x)=I-i\mathcal A_\mu(x)h^\mu+O(|h|^2).
+\]
+Along $\gamma$ these products converge to the solution of
+$\dot U=-i\mathcal A_\mu(\gamma)\dot\gamma^\mu U$ with initial value
+$I$. On a smooth segment the local error is quadratic in the step,
+and unitarity bounds the total error by the sum of the local errors.
+The rule $L'(y,x)=g(y)L(y,x)g(x)^{-1}$ gives the displayed transformation.
+Transporting $\psi(x+h)$ back to $x$ before subtracting $\psi(x)$
+gives $D_\mu\psi$ to first order, with the prescribed spin transport
+included separately.
+\end{proof}
+
+Composition here means concatenation along a chosen route. Requiring
+$L(z,y)L(y,x)=L(z,x)$ for \emph{every} intermediate point with a unique
+link per endpoint pair would instead give $L(y,x)=V(y)V(x)^{-1}$ by
+choosing a fixed origin. This model preserves all the same records
+and has identity transport on every loop. Local changes of coordinates
+alone cannot produce a force.
+
+For two routes with transports $U_1,U_2$ and a normalized internal input
+$a$, the probability at one balanced output with relative phase $\theta$
+is
+\[
+ P_+(\theta)=\tfrac12\left[1+\operatorname{Re}
+ \big(e^{i\theta}a^\dagger U_1^\dagger U_2 a\big)\right].
+\]
+The loop matrix $U_1^\dagger U_2$ transforms by conjugation at the
+source. The measured probability is invariant when the preparation is
+transformed as well. Expanding transport around a square of side
+$\epsilon$ oriented first along $\mu$ then $\nu$ gives
+\[
+ U_{\mathrm{loop}}=I-i\epsilon^2\mathcal F_{\mu\nu}+O(\epsilon^3),\qquad
+ \mathcal F_{\mu\nu}=\partial_\mu\mathcal A_\nu-\partial_\nu\mathcal A_\mu
+                      +i[\mathcal A_\mu,\mathcal A_\nu].
+\]
+Equivalently $[D_\mu,D_\nu]-[\nabla_\mu,\nabla_\nu]=i\mathcal F_{\mu\nu}$
+in a coordinate frame. The commutator is the additional term in the
+non-Abelian case \cite{yangmills}. In a charge-$q$ sector set
+$\mathcal A=qA$ with real $A$. Then $g=e^{-iq\lambda}$ gives
+$A'=A+d\lambda$, $\mathcal F=qF$ and $F=dA$. The loop phase is
+$-q\oint A$ modulo $2\pi$. It may be nontrivial even when $F$ vanishes
+on a multiply connected accessible region \cite{bohm}. A change of
+encoding leaves all these tests unchanged. A physical symmetry acting
+on a state relative to fixed apparatus is a separate operation.
+
+If a \emph{common compact} $U(1)$ acts on several species with parameter
+period $2\pi/q_0$, single-valuedness of $e^{-iq\lambda}$ implies
+$q/q_0\in\mathbb Z$. Tensor products add the charges because the phases
+multiply. Neither this choice of common group nor the scale $q_0$ follows
+from comparing a single species.
+
+\subsection{When the comparison produces the Lorentz force}
+Take a free Dirac multiplet of common mass $m$. Assume that
+at a point where the internal comparison has zero first derivative,
+the matter equation there is the free one, even when nearby loops
+detect curvature. This excludes independent local response to curvature.
+One can always make $\mathcal A(x)=0$ at a chosen point by taking
+$g(x)=I$ and $\partial_\mu g(x)=i\mathcal A_\mu(x)$. Covariance then
+fixes the equation in any frame,
+\begin{equation}\label{eq:transport-dirac}
+ (i\gamma^\mu D_\mu-m)\psi=0 .
+\end{equation}
+Indeed, in that frame the derivative of $g\psi$ at the point is precisely
+$D\psi$ in the original frame. No condition has been put on the field
+equation for $\mathcal A$.
+
+In flat spacetime write $\alpha^j=\gamma^0\gamma^j$, $\beta=\gamma^0$,
+$\pi_j=-i\partial_j+\mathcal A_j$ and
+$H=\alpha^j\pi_j+\beta m+\mathcal A_0$. For smooth localized solutions
+in a prescribed smooth background, the expectation identity
+$d\langle O\rangle/dt=\langle\partial_t O+i[H,O]\rangle$ gives
+\[
+ \frac{d}{dt}\langle x^j\rangle=\langle\alpha^j\rangle,\qquad
+ \frac{d}{dt}\langle\pi_j\rangle=
+ \left\langle\mathcal F_{0j}+\alpha^i\mathcal F_{ij}\right\rangle .
+\]
+Here $[\pi_i,\pi_j]=-i\mathcal F_{ij}$ and
+$\partial_t\pi_j+i[\mathcal A_0,\pi_j]=\mathcal F_{0j}$.
+With $A_\mu=(\phi,-\mathbf A)$ and signature $+---$, the Abelian
+right side is $q\langle\mathbf E+\vec\alpha\times\mathbf B\rangle_j$.
+For spatially uniform fields this is the Lorentz force at the centroid
+velocity. For varying fields the expectation retains position and
+internal correlations.
+
+The extra local rule matters. Adding
+$\zeta\,\sigma^{\mu\nu}\mathcal F_{\mu\nu}\psi$ to the left side of
+\eqref{eq:transport-dirac}, with real $\zeta$ and
+$\sigma^{\mu\nu}=i[\gamma^\mu,\gamma^\nu]/2$, preserves covariance and
+the free principal symbol while changing the magnetic response. Thus
+coherent sharing constrains comparison, yet leaves the choice of
+sector, charges, nonminimal couplings and dynamics of the connection
+open.

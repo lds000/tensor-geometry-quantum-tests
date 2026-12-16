@@ -1,0 +1,123 @@
+\section{What else must couple to the charged mode?}\label{sec:spectrum}
+A light eigenvalue on its own leaves a loophole. It might describe a
+mode with zero overlap with the object being studied. Here the same
+energy calculation forces a quantitative amount of overlap into a
+specified part of the spectrum. This section requires a true scalar
+eigenmode in \eqref{eq:mode-energy}, not an arbitrary trial profile.
+
+Let $f_n$ be a real orthonormal eigenbasis on the circle-invariant
+subspace for the neutral massless operator
+\[
+ \mathcal L=-e^{-2\omega}\operatorname{div}_h(e^{4\omega}\nabla_h),
+ \qquad \mathcal L f_n=\lambda_n f_n,\qquad
+ c_n=\int_Y p f_n\,d\mu .
+\]
+Then $f_0=1$, $\lambda_0=0$, $c_0=1$. The operator commutes with the
+circle action. Since $p$ is invariant, this basis suffices for its
+expansion. Sums within each degenerate eigenspace are independent of
+the basis chosen there. Write $A_*=\mathcal R^2-1$ and consider
+$\mathcal R>1$.
+
+\begin{theorem}[Light neutral overlap]\label{thm:light}
+For $\lambda_*=4M^2/3$,
+\begin{equation}\label{eq:light}
+ \boxed{\displaystyle
+ \sum_{0<\lambda_n<\lambda_*}
+       \left(1-\frac{\lambda_n}{\lambda_*}\right)|c_n|^2
+       \ \ge\ \mathcal R^2-1 .}
+\end{equation}
+In particular nonconstant modes below the cutoff cannot all be invisible
+to the charged density.
+\end{theorem}
+\begin{proof}
+Test the weak scalar eigenvalue equation with $p\psi$ and take the
+real part. The kinetic integrand becomes
+$p|\nabla_h\psi|^2+\tfrac12|\nabla_h p|^2$ because
+$\operatorname{Re}(\bar\psi\nabla_h\psi)=\nabla_h p/2$. Keeping
+the vertical phase derivative and the full modulus derivative yields
+\begin{align*}
+ M^2\int p^2\,d\mu
+ &\ge \tfrac34\int e^{2\omega}|\nabla_h p|^2\,d\mu
+          +q^2\int\frac{p^2}{L^2}\,d\mu\\
+ &\ge \tfrac34\sum_n\lambda_n |c_n|^2+q^2/I .
+\end{align*}
+In the last line use Cauchy--Schwarz on $\int p\,d\mu=1$ with
+factors $p/L,L$. Parseval on the left, followed by division by $M^2$,
+gives the signed sum over all modes bounded below by $\mathcal R^2$.
+Remove the zero mode and discard the nonpositive tail. This proves
+\eqref{eq:light}.
+\end{proof}
+
+The spectral weight $4M^2-3\lambda_n$ occurs already in
+\cite[Eq.~(2.48)]{bonif}. In the real unwarped massless scalar case,
+integration against the cube of the mode gives a vanishing signed
+sum including the zero mode. Here the charged phase gradient gives
+a positive lower bound on the right. This changes the constraint
+on the light sector. The gap argument in Section~\ref{sec:localization}
+gives some $\lambda_n<M^2$. That specific eigenfunction need not
+have nonzero overlap. The coupled modes in \eqref{eq:light} are
+guaranteed only below $4M^2/3$ in squared mass.
+
+\subsection{Response at a finite momentum}
+The overlap also bounds the response across measurement scales.
+For squared spacelike momentum $s>0$ define the dimensionless ratio
+of the excited spectral kernel to the zero-mode kernel by
+\[
+ \mathcal S(s)=\sum_{n>0}\frac{s |c_n|^2}{s+\lambda_n}.
+\]
+The following bound controls the full positive sum, including modes
+above the previous cutoff,
+\begin{equation}\label{eq:response}
+  \mathcal S(s)\ \ge\ A_*
+  \begin{cases}
+   4sM^2/(M^2+s)^2,&0<s\le M^2,\\
+   1,&s\ge M^2 .
+  \end{cases}
+\end{equation}
+To prove it use $u-a$ as a test function, where $u=|\psi|$.
+The overlap with $p$ is $\int u^3\,d\mu-a\ge1/a-a$, since
+$1=(\int u^2d\mu)^2\le a\int u^3d\mu$. Weighted Cauchy--Schwarz
+in the neutral eigenbasis and \eqref{eq:localization} give
+\[
+ \mathcal S(s)\ge
+ \frac{s(1/a-a)^2}{M^2(1-\mathcal R^2 a^2)+s(1-a^2)}
+ =\frac{s y^2}{(s+M^2)y-M^2 A_*},\qquad y=a^{-2}-1\ge A_*.
+\]
+The last expression is minimized on this half-line at
+$\max\{A_*,2M^2 A_* /(s+M^2)\}$. This gives \eqref{eq:response}.
+The denominator is positive in the stated regime.
+
+\subsection{When this is a gravitational coupling bound}
+For a physical interpretation assume a solution of two-derivative
+Einstein gravity with four-dimensional Minkowski symmetry and a
+background preserving the circle action. Assume no mixing of the
+external transverse traceless metric perturbations with other
+fluctuations. In the class described by Bachas and Estes
+\cite[Eqs.~(2.20), (2.25)--(2.28)]{bach}, these spin-two modes
+have precisely the mass-squared operator $\mathcal L$ and the norm
+above. Require the gauge kinetic normalization of
+Section~\ref{sec:localization}, positive kinetic terms, and an
+unmixed probe scalar of zero background expectation. There is no
+assumption that a particular stabilizing sector realizes all these
+conditions.
+
+For a mode with external perturbation proportional to
+$e^{2\omega}H^{(n)}_{\mu\nu}(x)f_n(y)$, tracelessness removes the
+linear variation of the volume element. The variation of the scalar
+kinetic term then contains one factor of $f_n$ and two scalar profiles
+with the weight $e^{2\omega}d{\rm vol}_h/V$. Its coefficient relative
+to the massless graviton is $c_n$. For related overlap calculations
+and geometric sum rules see \cite{chivt,bonif}. Thus, writing
+$e_{\rm eff}=|q|g_Y$ and stripping off the common tensor structure,
+\begin{equation}\label{eq:vertex}
+ \kappa M^2\sum_{0<\lambda_n<4M^2/3}|c_n|^2
+       \ \ge\ \tfrac12 e_{\rm eff}^2-\kappa M^2 .
+\end{equation}
+The sum constrains the relative couplings of the whole light sector.
+It cannot be assigned to one particular resonance without more
+spectral data. The threshold mass $2M/\sqrt3$ is below pair production
+at $2M$. This test concerns vertices and virtual exchange. An analysis
+of a scattering experiment would also require polarization numerators,
+other fields, contact terms and a domain of validity for the effective
+theory. Equation~\eqref{eq:response} by itself describes a positive
+spectral kernel, not a measured net force.

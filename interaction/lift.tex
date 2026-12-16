@@ -1,0 +1,131 @@
+\section{Is the response condition circular?}\label{sec:lift}
+Demanding an entire neighborhood of perturbed solutions could quietly
+presuppose the dynamics one wants to derive. We can instead formulate
+a question about finite Taylor data. Hold the metric and its first two derivatives fixed at the center. Change a link comparison. Can the next two orders
+of the metric adjust to preserve balance?
+
+\begin{theorem}[Finite local equivalence]\label{thm:equiv}
+Consider a smooth background near $p$ with
+$\mathcal B=O(|x|^3)$ in background normal coordinates. Take vacuum or
+a classical minimally coupled Dirac multiplet obeying
+\eqref{eq:transport-dirac} on this background. Use its symmetric
+on-shell stress and current. The following are equivalent.
+\begin{enumerate}
+ \item The sourced gauge equation $E(p)=0$ holds at the center.
+ \item For each of four spanning null covectors per internal generator,
+ a probe of the form \eqref{eq:probe-jets} can be balanced through
+ quadratic order, $\mathcal B'=O(|x|^3)$, with Dirac matter evolved
+ from unchanged local spinor data on $x^0=0$.
+\end{enumerate}
+For the forward implication every such null and transverse pair works.
+For the reverse implication one transverse polarization and one
+nonzero strength per direction suffice.
+\end{theorem}
+
+\begin{proof}
+The reverse direction follows from Proposition~\ref{prop:probe-response}.
+The two derivatives in $\mathcal C$ only need the Taylor coefficients
+through order two. We prove the forward direction constructively.
+
+Use the exact quadratic change of potential near the origin. Seek
+$g'=g+h_3+h_4$, with $h_j$ homogeneous symmetric polynomials of degree
+$j$. The chart is normal for the background. We do not impose a radial
+coordinate condition on the perturbed metric. The metric stays
+Lorentzian on a sufficiently small patch.
+
+\emph{Order of the matter response.}
+At each stage choose aligned orthonormal frames smoothly and algebraically
+from the metrics. A metric change starting in degree three changes the
+Dirac matrices in degree three and the spin connection in degree two.
+For prescribed smooth local coefficients the Dirac equation determines
+the spinor from a spacelike initial slice. For the Taylor calculation
+alone, invertibility of $\gamma^0$ gives the recursion for all time
+derivatives. With identical initial components, the potential and
+spin connection changes start at degree two, so the spinor change
+starts at degree three. In particular
+\[
+ \delta J=O(|x|^3),\qquad \delta T^{\rm m}=O(|x|^2).
+\]
+Here $\delta$ denotes a finite difference. The current is algebraic
+and the minimally coupled symmetric stress uses at most one covariant
+derivative of the spinor. A correction $h_4$ first affects the stress
+in degree three. A polynomial recursion through spinor degree three
+suffices, because its Dirac residual starts at order three and the
+exchange identity differentiates it at most once.
+
+\emph{Compatibility of the source.}
+The calculation preceding \eqref{eq:probe-readout} gives
+$\delta E=O(|x|^2)$. Since $E(p)=0$ and $\delta\mathcal F=O(|x|)$,
+we have $\delta\omega=O(|x|^2)$. The change of Levi-Civita connection
+also starts at degree two. It follows from the exchange identity that
+\[
+ S=\kappa\,\delta T=S_1+S_2+O(|x|^3),\qquad
+ \partial^a(S_j)_{ab}=0\quad(j=1,2)
+\]
+for homogeneous $S_j$, raising indices with the flat metric $\eta$ at
+the origin. Indeed the flat divergence of the difference agrees with
+$-\kappa\,\delta\omega$ up to order two, since the original connection
+is $O(|x|)$ and $\delta T=O(|x|)$. This argument applies separately
+at each stage of the construction.
+
+\emph{The metric response.}
+In these coordinates $g=\eta+O(|x|^2)$. Through degree two the change
+of the Einstein tensor is precisely the flat linearized operator
+$G_{\rm lin}(h_3+h_4)$. Background curvature times $h_3$, background
+first derivatives times $\partial h_3$, and the change of trace
+projection all start at degree three or higher. First compute $S_1$
+with no metric correction and solve $G_{\rm lin}(h_3)=S_1$ using
+Lemma~\ref{lem:poly}. Recompute the matter data with $h_3$ included
+and solve $G_{\rm lin}(h_4)=S_2$ for the resulting quadratic part.
+The first equation is unchanged by $h_3$ and the second source is
+unchanged by $h_4$. Thus $\delta(G-\kappa T)=O(|x|^3)$, which suffices
+even before taking its trace-free part.
+\end{proof}
+
+\begin{lemma}[Polynomial lifting]\label{lem:poly}
+Every homogeneous symmetric polynomial $S_{ab}$ of degree $d\ge0$
+with $\partial^aS_{ab}=0$ in flat spacetime is the linearized Einstein
+tensor of a homogeneous polynomial of degree $d+2$.
+\end{lemma}
+\begin{proof}
+Use trace reversal $\bar h=h-\eta\,\operatorname{tr}_\eta(h)/2$.
+Writing $t=x^0$, solve
+$(\partial_t^2-\Delta_3)\bar h=-2S$. On $t=0$ prescribe
+\[
+ \bar h_{ij}=\bar h_{0i}=0,\quad
+ \bar h_{00}=2\Delta_3^{-1} S_{00},\quad
+ \dot{\bar h}_{0a}=0,\quad
+ \dot{\bar h}_{ij}=-2\delta_{ij}\int_0^{x^j}
+ S_{0j}(0,x^1,\ldots,s,\ldots,x^3)\,ds ,
+\]
+with no sum on $j$. Here $\Delta_3^{-1}$ denotes any homogeneous
+polynomial right inverse. For instance let $I$ integrate twice in $x^1$
+from zero and $\Delta_\perp=\partial_2^2+\partial_3^2$.
+Then $I\sum_{r\ge0}(-\Delta_\perp I)^r$ works by telescoping and the
+sum terminates. Recursion in $t$ keeps total degree $d+2$ and terminates
+because each application of $\Delta_3$ lowers spatial degree by two.
+
+The gauge constraint $C_b=\partial^a\bar h_{ab}$ has zero initial value.
+Its initial time derivative has components
+$\Delta_3\bar h_{00}-2S_{00}=0$ and
+$-2S_{0j}-\partial_i\dot{\bar h}_{ij}=0$.
+It solves the homogeneous wave equation by the divergence constraint.
+Thus $C_b=0$ and $G_{\rm lin}(h)=-\Box\bar h/2=S$.
+\end{proof}
+
+\paragraph{What the equivalence means.}
+On a patch satisfying the original null balance, allowing these finite
+responses at \emph{each} point is equivalent to the gauge equation
+everywhere. Total conservation then supplies the same constant
+$\Lambda$ on each connected component. Neither the probe definition
+nor the metric construction assigns a value to the unperturbed gauge
+divergence. The equivalence also tells us the price of the derivation.
+The extra freedom to make those changes carries as much local dynamical
+content as the missing equation. It does not follow from no-signaling.
+
+This theorem is a statement about compatible derivatives. It gives
+no apparatus capable of controlling them, no nonlinear extension of
+the primed solution to all orders and no boundary data for a universe.
+The construction can fail for nonminimal curvature terms or nonlocal
+quantum expectation values. Classical vacuum is included by setting
+the matter multiplet to zero.

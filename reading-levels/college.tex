@@ -1,0 +1,196 @@
+\input{common}
+\begin{document}
+\reader{College}{Can interference reveal a missing force law?}{A rule for how light bends can still miss an electric current.}
+
+\section*{Start with a detector that should stay dark}
+
+Split a coherent wave into two equal parts. Send them along different
+routes and subtract their amplitudes at one output. If the routes
+agree, the detector there stays dark. A relative phase $\theta$ changes
+the amplitude at this port to $(1-e^{i\theta})/2$. The click probability is
+\[
+ p=\left|\frac{1-e^{i\theta}}{2}\right|^2
+   =\sin^2(\theta/2)\simeq\theta^2/4 .
+\]
+There is a geometric picture. Mark the two phases on a unit circle.
+Half their chord length, squared, equals $p$. In the arithmetic tensor
+geometry convention used in the earlier study, placing the marks on
+a circle of radius $1/2$ makes their distance the price of sharing
+one binary label between them. The price is a mathematical measure.
+Its connection to energy needs a physical hypothesis.
+
+For independent tests the probabilities of staying dark multiply.
+Taking minus their logarithm gives an additive cost. For small $p$,
+$-\log(1-p)\simeq p$. Now shrink a loop made by the two routes. A smooth
+electromagnetic field produces a phase proportional to the product of
+the side lengths. Halving both sides cuts the leading click probability
+by a factor of sixteen.
+
+Choose a direction $k$ along a light ray and two perpendicular directions
+across it. Use each transverse direction with $k$ to define a small
+loop of coordinate scale $\epsilon$. The comparison can be reconstructed
+from local field measurements. Nobody needs to travel sideways faster
+than light. The limiting response
+\[
+ C(k)=\lim_{\epsilon\to0}\frac{4(p_1+p_2)}{\epsilon^4}
+\]
+equals the field's contribution to energy flux along $k$ up to calibration.
+The study assumes that inaccessible information scales with horizon
+area and that this response gravitates alongside the matter flux. In
+units with light speed and $\hbar$ equal to one, the proposed balance is
+\[
+ R_{kk}=8\pi G\left(T^{\rm matter}_{kk}+C(k)/g_Y^2\right).
+\]
+Here $R_{kk}$ measures the curvature that focuses a narrow beam,
+$G$ is Newton's constant and $g_Y$ sets the field calibration. Running
+the detector more often does not increase the curvature.
+
+\clearpage
+\section*{Four directions can expose a missing current}
+
+Maxwell's source equation relates changes in the electromagnetic field $F$
+to a charge density and a current. Combine those four source components
+into a vector. Call the discrepancy between the source inferred
+from the field and the actual source $E=(a,b)$, with $b$ a three-vector.
+The target is $E=0$.
+
+Why can the balance miss $E$? Energy and momentum exchange involve the
+product $FE$. A matrix can annihilate a nonzero vector. For example,
+a magnetic field exerts zero magnetic force on a current parallel to
+it. The full study gives an exact curved spacetime where the gravity
+equation holds despite a missing current. In fact, balance in lightlike
+directions alone says only that $FE$ is a gradient. Its curl vanishes.
+
+\textbf{An extra physical test.} Change the phase field near one point
+without changing the field strength there. In local coordinates use a
+quadratic change of potential proportional to
+$(t+n\cdot x)^2m$, where $n$ and $m$ are perpendicular unit vectors.
+The time and spatial second derivatives cancel in the wave operator.
+Under the study's restrictions on changes in matter and geometry, this
+keeps $E$ and its first derivatives fixed at the center. Taking a
+component of the change in the curl of $FE$ and dividing by the probe
+strength gives a signed response $r(n)=a+n\cdot b$.
+
+\textbf{Work it out.} Choose the tetrahedral directions
+\[
+ n_j\in\{(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)\}/\sqrt3 .
+\]
+Adding their components gives zero. Their outer products sum to
+$4I/3$ because the cross terms cancel. Writing $r_j=r(n_j)$, multiply
+each reading by $1$ and then by $n_j$ and sum to obtain
+\[
+ a=\tfrac14\sum_j r_j,\qquad b=\tfrac34\sum_j n_j r_j .
+\]
+All four readings vanish if the balance survives every probe. Thus
+Maxwell's source equation follows. Total energy and momentum are
+then conserved, completing Einstein's gravity equation up to an
+unknown cosmological constant. For fields that rotate several internal
+components, repeating the test for each independent rotation gives
+the Yang--Mills equation.
+
+With classical Dirac matter coupled only through the usual phase
+transport, the converse holds through quadratic order in a local
+Taylor expansion. This does not guarantee a laboratory procedure or
+a global solution.
+
+\textbf{Check.} If $|r_j|\leq\delta$, expand
+$\sum_j r_j^2/4=a^2+|b|^2/3$. The residual length is at most
+$\sqrt3\,\delta$. Taking $a=0$ and $b=(\sqrt3\,\delta,0,0)$ attains it.
+
+\clearpage
+\section*{Could a hidden circle set the charge?}
+
+The balance law leaves the coupling $g_Y$ free. A separate model tries
+to calculate it. Suppose the phase angle $y$ is a real spatial
+coordinate that wraps around a circle of radius $L$. A wave
+$e^{-iqy}$ must return to itself after one turn. Thus $q$ is an
+integer. A wave with $|q|$ cycles around a circumference $2\pi L$
+has momentum magnitude $|q|/L$ along the circle.
+
+In the simplest Kaluza--Klein model, that momentum contributes to
+the mass $M$ seen in four dimensions. Reducing the higher-dimensional
+gravity equation fixes the coupling using the same radius. For a
+free mode of bare mass $m_0$, with $\kappa=8\pi G$,
+\[
+ M^2=m_0^2+q^2/L^2,\qquad
+ g_Y^2=2\kappa/L^2,\qquad e_{\rm eff}=|q|g_Y .
+\]
+Eliminate $L$ and use $m_0^2\geq0$. The predicted floor is
+$M\geq e_{\rm eff}/\sqrt{2\kappa}$. At the electron's charge this
+is $5.22\times10^{17}$ GeV. The electron's measured mass is about
+$5.11\times10^{-4}$ GeV. The model misses by a factor of $10^{21}$.
+Changing the radius cannot repair a formula from which the radius
+has just canceled.
+
+\textbf{Try a variable radius.} A charged wave could concentrate where
+the circle is long. Let $d\mu$ be the normalized internal volume measure
+including the warp factor, $L$ the local effective radius and
+$I=\int L^2\,d\mu$. For a minimally coupled scalar with normalized
+profile $\psi$, set
+\[
+ p=|\psi|^2,\qquad \int p\,d\mu=1,\qquad
+ \mathcal R=\frac{|q|}{M\sqrt I}.
+\]
+If gravity supplies the entire gauge kinetic term without mixing,
+the coupling formula now uses $I$ in place of $L^2$. Thus
+$\mathcal R$ is the old mass floor divided by the actual mass.
+The phase gradient alone costs at least $q^2\int p/L^2\,d\mu$ in
+mass squared. Consequently $\int pI/L^2\,d\mu\leq\mathcal R^{-2}$.
+The probability of finding the particle outside the region
+$L^2\geq 0.1\,I\mathcal R^2$ is at most $0.1$. The region itself occupies at most
+$10/\mathcal R^2$ of the weighted volume, since the average of $L^2$
+is $I$. At $\mathcal R=10^{21}$, ninety percent of the wave must
+fit into at most $10^{-41}$ of that volume.
+
+\clearpage
+\section*{A concentrated wave must overlap other modes}
+
+A vibrating string has harmonics. A smooth compact internal space
+without boundary has its own orthonormal modes. Assume it is connected
+and the circle action preserves the geometry. Expand the charged
+scalar's density in real neutral modes $f_n$ unchanged by the circle
+rotation. Their eigenvalues $\lambda_n$ measure gradient energy.
+The constant mode is $f_0=1$ with $\lambda_0=0$. Write
+\[
+ c_n=\int p f_n\,d\mu,\qquad
+ \int p^2\,d\mu=\sum_n |c_n|^2,\qquad c_0=1.
+\]
+The middle equality is the Pythagorean theorem for an orthonormal
+expansion. For a true scalar mass eigenmode, multiply its wave
+equation by $p\bar\psi$, integrate by parts and take the real part.
+The product rule contributes $\tfrac12|\nabla p|^2$ and the change
+of the amplitude contributes another $\tfrac14|\nabla p|^2$.
+Keeping the circle momentum and dropping other nonnegative terms gives
+\[
+ M^2\sum_n|c_n|^2\geq
+ \tfrac34\sum_n\lambda_n|c_n|^2+q^2\int p^2/L^2\,d\mu .
+\]
+Cauchy--Schwarz applied to $1=\int(p/L)L\,d\mu$ bounds the last
+integral below by $1/I$. Divide by $M^2$, subtract the constant
+mode and drop terms with nonpositive coefficients. For $\mathcal R>1$,
+\[
+ \boxed{\displaystyle
+ \sum_{0<\lambda_n<4M^2/3}
+  \left(1-\frac{3\lambda_n}{4M^2}\right)|c_n|^2
+  \ \geq\ \mathcal R^2-1 .}
+\]
+In a numerical torus example with variable radius, the required lower
+bound was $0.356$ and the computed sum was $0.880$. This tests the
+inequality on a chosen geometry. Whether gravity can sustain that
+geometry is a separate question.
+
+In certain solutions of higher-dimensional Einstein gravity with flat
+four-dimensional spacetime, independent spin-two gravitational waves
+have exactly these squared masses $\lambda_n$. For an unmixed probe
+scalar the $c_n$ then measure their couplings relative to the massless
+graviton. The bound concerns the group of modes below $2M/\sqrt3$.
+It predicts neither a particular resonance nor a measured net force.
+The electron has spin one-half, so the scalar bound cannot be applied
+directly to it.
+
+\smallskip
+{\small\textbf{Further reading.} Jacobson, arXiv:gr-qc/9504004, on
+horizon balance. Bachas and Estes, arXiv:1103.2800, on spin-two modes.
+See the full third study for the assumptions and proofs.}
+\editionlinks
+\end{document}

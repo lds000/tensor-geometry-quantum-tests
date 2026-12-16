@@ -1,0 +1,117 @@
+\section{One balance for focusing and route errors}\label{sec:cost}
+
+Section~\ref{sec:gravity} left $T_{kk}$ as an input. We now ask how
+a comparison between paths could contribute to exactly that quantity.
+The connection has no assumed field equation. We specify an observable,
+derive its tensor structure, then state the hypothesis needed to put it
+on the same scale as energy.
+
+\subsection{An additive measure of failure}
+Recombine the two paths of Section~\ref{sec:gauge} so that the reference
+comparison has a bright port with probability one. Use an initially
+unpolarized internal state $I_N/N$ in a faithful unitary representation.
+For relative transport $U$, the probability of a dark click is
+\[
+ p(U)=\frac{1-\operatorname{Re}\operatorname{tr}U/N}{2}
+      =\frac{\operatorname{tr}[(I-U)^\dagger(I-U)]}{4N}.
+\]
+For independent repetitions the probabilities $P=1-p$ of passing
+every test multiply. A continuous cost $c(P)$ additive under these
+products is proportional to $-\log P$ for $0<P\le1$. Indeed
+$x\mapsto c(e^{-x})$ is continuous and additive on the positive ray.
+Calibrate $c(e^{-1})=1$. This is the classical relative entropy of the
+ideal distribution $(1,0)$ with respect to the measured $(P,1-P)$.
+Correlated trials require a different treatment.
+
+For a null direction $k$, choose a null complement $l$ with $k\cdot l=1$
+and two unit spacelike vectors $s_1,s_2$ orthogonal to both and to each
+other. Consider two small loops with side vectors $\epsilon k,\epsilon s_i$.
+Here $\epsilon^2$ is a coordinate parallelogram parameter. The induced
+metric area of a null parallelogram is zero. These are infinitesimal
+transport comparisons, which can be reconstructed from local curvature
+data. A spacelike side is not a physical superluminal path. In a local
+frame one may instead use timelike sides and reconstruct the bilinear
+curvature by linear combinations before taking its square.
+
+\begin{prop}[Route cost per squared loop parameter]\label{prop:cost}
+Let $\langle X,Y\rangle=\operatorname{tr}(XY)/N$ on the represented
+Hermitian generators. For independent comparisons of the two loops,
+\begin{align}
+ C(k)&=\lim_{\epsilon\to0}
+  \frac{-4}{\epsilon^4}\log\prod_{i=1}^2 [1-p(U_i)]
+   =\sum_{i=1}^2\|\mathcal F(k,s_i)\|^2
+   =t_{ab}k^ak^b ,\label{eq:routecost}\\
+ t_{ab}&=-\langle\mathcal F_{ac},\mathcal F_b{}^c\rangle
+     +\tfrac14 g_{ab}\langle\mathcal F_{cd},\mathcal F^{cd}\rangle .
+ \label{eq:stress}
+\end{align}
+The result is independent of the screen basis and null complement.
+\end{prop}
+\begin{proof}
+Since $I-U_i=i\epsilon^2\mathcal F(k,s_i)+O(\epsilon^3)$, the
+norm formula gives $4p(U_i)=\epsilon^4\|\mathcal F(k,s_i)\|^2+
+O(\epsilon^5)$. Replacing $p$ by $-\log(1-p)$ leaves the limit
+unchanged. In the inverse metric
+$k\otimes l+l\otimes k-\sum_i s_i\otimes s_i$, the first two terms
+make no contribution to the norm of $\mathcal F(k,\cdot)$ by
+antisymmetry. The sum is therefore intrinsic. The displayed tensor
+is the unique traceless symmetric representative in four dimensions
+with these null contractions, by Section~\ref{sec:gravity}.
+\end{proof}
+
+\paragraph{The arithmetic tensor interpretation.}
+In an eigenbasis with eigenvalues $e^{i\theta_j}$ the port error is
+$N^{-1}\sum_j\sin^2(\theta_j/2)$. Conditional on eigenlabel $j$,
+the balanced path qubit has rotated around its equator by $\theta_j$.
+The distance of its old and new Bloch vectors divided by two is
+$|\sin(\theta_j/2)|$. In the Euclidean placement of our second study
+\cite{second,etg,atg}, this is exactly the base-two price of a binary
+wire between the two sites. Thus the leading cost uses a mean of
+squared pair prices. The decomposition here uses eigenphases of the
+specified transport. No choice of an inaccessible decomposition of an
+unknown mixed state is required. The arithmetic formula alone supplies
+neither a physical rate nor a gravitational law.
+
+\subsection{The shared postulate}
+We postulate that, for every local horizon pencil and in the presence
+of the perturbations specified below, the leading reversible balance is
+\begin{equation}\label{eq:master}
+ \boxed{\displaystyle
+    \frac{\alpha}{2\pi}R_{kk}
+       = T^{\rm m}_{kk}+\frac{1}{g_Y^2}C(k) .}
+\end{equation}
+Here $T^{\rm m}$ is the matter stress with the interaction included
+through covariant derivatives. $g_Y>0$ converts the normalized route
+cost to its contribution to the flux. Both terms have dimension
+length$^{-4}$ for dimensionless frame vectors. The route term enters
+once. Adding a separate gauge stress on top would double count it.
+The choice of linear addition, a constant conversion, absence of other
+fluxes and area entropy are physical assumptions. An observer can
+perform a different number of comparisons without changing gravity.
+It is the intrinsic response coefficient of the links, rather than
+the number of clicks in an actual apparatus, that this law couples.
+
+For the following argument use $T=T^{\rm m}+t/g_Y^2$. The representative
+in \eqref{eq:stress} is a convention for isolating the trace ambiguity.
+Every other representative differs by a metric multiple, absorbed
+into $\phi$ in \eqref{eq:null-residual}. A direct sum of simple sectors
+can have a different calibration for each one. More general positive
+invariant forms allow mixing of Abelian factors. This construction
+predicts no numerical values for those calibrations.
+
+\paragraph{Force exchange.}
+We require $\nabla^a T^{\rm m}_{ab}=\langle\mathcal F_{bc},J^c\rangle$.
+For minimally coupled matter this is the usual local work identity.
+For example let the on-shell matter action vary as
+\[
+ \delta S_{\rm m}=\int\sqrt{|g|}\left[
+ \tfrac12 T^{\rm m}_{ab}\delta g^{ab}
+   -\langle J^a,\delta\mathcal A_a\rangle\right]d^4x .
+\]
+Local frame invariance gives $D_aJ^a=0$ by integration by parts.
+A compactly supported infinitesimal diffeomorphism generated by $X$
+gives $\delta g^{ab}=-2\nabla^{(a}X^{b)}$ and
+$\delta\mathcal A_a=X^b\mathcal F_{ba}+D_a(X^b\mathcal A_b)$.
+Integrating again yields the work identity, without varying a gauge
+action to impose its field equation. The argument assumes no anomaly.
+Only consistent matter representations can satisfy it quantum mechanically.

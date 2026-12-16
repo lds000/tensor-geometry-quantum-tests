@@ -1,0 +1,188 @@
+\input{common}
+\begin{document}
+\reader{Graduate}{Gauge dynamics as a compatibility condition}{What would an information balance have to know about the current?}
+
+\section*{1 \quad Operational input and the null projection}
+These notes assume familiarity with connections and stress tensors.
+They condense the third paper into two local arguments and one spectral
+test. Use $+---$, $c=\hbar=k_B=1$, $\kappa=8\pi G$ and a Hermitian
+connection with curvature $F=dA+iA\wedge A$. Inner products on the
+internal algebra are invariant, positive and normalized by
+$\langle X,Y\rangle=\operatorname{tr}(XY)/N$.
+
+Start with a coherent comparison of two routes. Preserving agreed
+observables $X\otimes I_N$ leaves a unitary acting on the multiplicity
+space. Smooth comparison along infinitesimal segments defines $A$.
+Only a specified coherent implementation allows an interferometer to
+detect the central phase. With the internal state $I_N/N$, the
+probability of the nominally dark port for relative holonomy $U$ is
+\[
+ p(U)=\frac{\operatorname{tr}\big[(I-U)^\dagger(I-U)\big]}{4N}
+       =\frac{1-\operatorname{Re}\operatorname{tr}U/N}{2}.
+\]
+Here the first trace covers the full product. For independent
+comparisons the cost of passing all tests is additive in
+$-\log(1-p)$. For a null vector $k$ and orthogonal spacelike screen
+vectors $s_i$, infinitesimal loops with sides $\epsilon k,\epsilon s_i$
+have $U_i=I-i\epsilon^2 F(k,s_i)+O(\epsilon^3)$. Hence
+\[
+ \lim_{\epsilon\to0}-4\epsilon^{-4}\sum_i\log(1-p(U_i))
+ =\sum_i\|F(k,s_i)\|^2=t_{kk},\quad
+ t_{ab}=-\langle F_{ac},F_b{}^c\rangle+
+ \tfrac14g_{ab}\langle F_{cd},F^{cd}\rangle.
+\]
+The equality uses antisymmetry of $F$. In an eigenbasis, $p$ averages
+$\sin^2(\theta_j/2)$ for eigenphases $\theta_j$. These are squared
+binary wire prices at the half-Bloch-vector placement of Study 2.
+
+\textbf{The physical step.} Adopt a local horizon balance with area
+entropy density $\alpha$, reversible boost heat and the above cost
+weighted by $g_Y^{-2}$. At a cut of zero expansion and shear the
+Raychaudhuri equation gives an area deficit $\ell^2R_{kk}/2$ per area
+for a past interval $\ell$. The boost heat divided by temperature
+and area is $\pi\ell^2 T_{kk}$ to this order.
+Thus $R_{kk}=\kappa T_{kk}$, $\kappa=2\pi/\alpha$,
+$T=T^{\rm m}+t/g_Y^2$. This is an extra equilibrium law. It is not
+an identity of quantum channels.
+
+\clearpage
+\section*{2 \quad Why a current can escape the Einstein equation}
+Every null contraction determines only the trace-free part
+$\mathcal B=(G-\kappa T)_{\rm tf}$. In four dimensions use the six
+signed axes and the three positive pair diagonals as spatial directions
+of $k=(1,n)$. These nine readings recover a symmetric tensor modulo $g$.
+
+Assume minimally coupled matter with the local exchange law
+$\nabla^aT^{\rm m}_{ab}=\langle F_{bc},J^c\rangle$. The differential
+Bianchi identity for $F$ gives
+\[
+ E^c=g_Y^{-2}D_a F^{ac}-J^c,\quad
+ \omega_b=\langle F_{bc},E^c\rangle,\quad
+ \nabla^aT_{ab}=-\omega_b,\quad
+ \mathcal C=d\operatorname{div}\mathcal B=\kappa\,d\omega .
+\]
+The last identity follows because the contracted Bianchi identity
+kills the divergence of $G$ and taking $d$ annihilates gradients.
+The balance implies $d\omega=0$. Even $\omega=0$ does not guarantee
+$E=0$.
+
+\textbf{Exact counterexample.} Put $r^2=x^2+y^2>0$ and take an Abelian
+field with zero specified current,
+\[
+ ds^2=2du\,dv+\frac{\kappa B^2 r^2}{2g_Y^2}du^2-dx^2-dy^2,\qquad
+ F=B\,du\wedge dr .
+\]
+The only nonzero Einstein component is $G_{uu}=\kappa B^2/g_Y^2$,
+which matches the gauge stress. But $E=B\partial_v/(g_Y^2r)$ lies in
+the kernel of $F$. Total conservation cannot see it.
+
+\section*{3 \quad A finite response that reads the residual}
+In an inertial chart with $A(p)=0$, choose a null covector $k=(1,n)$,
+a transverse $e=(0,m)$ with $|n|=|m|=1$, $n\cdot m=0$, and an
+internal unit generator $Z$. Prescribe
+\[
+ \delta A=\tfrac h2(k\cdot x)^2eZ+O(|x|^4),\qquad
+ \delta g=O(|x|^3),\qquad \delta J=O(|x|^2).
+\]
+Here $k\cdot x$ is covector evaluation. The leading curvature change
+is $h(k\cdot x)k\wedge e\,Z$. Its flat divergence vanishes and
+$\delta E=O(|x|^2)$. Differentiating $\delta\omega$ at the origin gives
+\[
+ -\frac{\delta\mathcal C((1,0),(0,m))}{\kappa h}
+    =\langle Z,k_\rho E^\rho\rangle .
+\]
+If the balance survives through quadratic order, the reading vanishes.
+Four spanning null covectors per generator then give $E(p)=0$.
+Repeating at each point yields $\nabla^aT_{ab}=0$ and
+$G+\Lambda g=\kappa T$ with constant $\Lambda$.
+
+\clearpage
+\section*{4 \quad The converse and what it costs}
+Is it legitimate to assume such changes are possible? For finite
+Taylor data, one can characterize that assumption exactly. Suppose
+$\mathcal B=O(|x|^3)$ and $E(p)=0$ with vacuum or classical minimally
+coupled Dirac matter. Prescribe the potential variation from page two.
+Seek a change of metric $h_3+h_4$ in homogeneous degrees three and four.
+
+With aligned spin frames and identical data on the spacelike initial
+slice, the spin connection and the potential change first in degree
+two. The Dirac recursion then gives $\delta\psi=O(|x|^3)$. Matter
+stress first changes in degree two. Only $h_3$ can influence that term.
+The work identity implies that the linear and quadratic parts of
+$S=\kappa\delta T$ are separately flat-divergence-free, since
+$\delta\omega=O(|x|^2)$ and $\delta\Gamma=O(|x|^2)$.
+
+For a homogeneous divergence-free source of degree $d$, solve
+$\Box\bar h=-2S$ in trace-reversed variables. Initially take only
+$\bar h_{00}=2\Delta_3^{-1} S_{00}$ nonzero, with the spatial
+Laplacian inverted on polynomials. Set the only nonzero initial
+time derivatives to $\partial_t\bar h_{jj}=-2\int_0^{x^j}S_{0j}\,dx^j$
+with no sum. The harmonic constraint and its time derivative vanish
+initially. The constraint solves the free wave equation. Thus the
+degree $d+2$ polynomial solves $G_{\rm lin}(h)=S$.
+
+Apply this construction first to $S_1$, then recompute the Dirac
+response before solving for $S_2$. Nonlinear metric corrections start
+beyond the needed orders. The result has $\mathcal B'=O(|x|^3)$.
+This proves local equivalence. It supplies no global solution family.
+The freedom to change transport while maintaining the balance carries
+the missing dynamical content.
+
+\section*{Problem \quad Four optimized directions}
+Take $n_j=(\pm1,\pm1,\pm1)/\sqrt3$ with positive sign product. For
+$R_j=a+n_j\cdot b$, find a sharp Euclidean error bound for $(a,b)$
+if each reading has error at most $\delta$.
+
+\textbf{Solution.} The four vertices sum to zero and the second
+moment is $I/3$. Thus $\sum R_j^2/4=a^2+|b|^2/3$. Applying this
+identity to the errors gives $\sqrt3\,\delta$. A purely spatial error
+$\sqrt3\,\delta$ along one axis attains it. This assumes control of
+the differentiated balance, a stronger requirement than small
+pointwise area errors.
+\clearpage
+\section*{5 \quad What if phase is a physical direction?}
+A separate five-dimensional model imposes the same horizon balance
+on all null lifts using
+$d\hat s^2=g-L^2(dy+A)^2$, $y\sim y+2\pi$. Subtracting the tests
+on $u\pm e_5$ for each timelike unit $u$ isolates the mixed Ricci
+component $(L/2)\nabla^bF_{ba}$. Reduction gives
+$g_Y^2=2\kappa/L^2$. The vertical Einstein equation is independent.
+At fixed radius in vacuum with zero cosmological constant it forces
+$F_{ab}F^{ab}=0$, excluding a purely electric exterior.
+
+A free momentum mode of charge $q$ has $M^2\ge q^2/L^2$. For
+$|q|g_Y=e$, the floor is $\sqrt{\alpha_{\rm em}}M_{\rm Pl}/2$,
+about $10^{21}m_e$. Varying the orbit scale leads to a different
+spectral question. For a scalar on a compact warped internal space,
+let $d\mu\propto e^{2\omega}d{\rm vol}_h$ be normalized,
+$L=e^{-\omega}|K|$ for a Killing circle generator $K$,
+$I=\int L^2d\mu$, and $\mathcal R^2=q^2/(IM^2)$. Assume the gauge
+kinetic term comes only from Einstein gravity.
+
+For a normalized scalar eigenmode with $K\psi=-iq\psi$, bare mass
+squared nonnegative and $p=|\psi|^2$, expand $p=\sum c_n f_n$ in
+orthonormal invariant eigenfunctions of
+$-e^{-2\omega}\operatorname{div}_h(e^{4\omega}\nabla_h)$,
+with eigenvalues $\lambda_n$ and $c_0=1$. Testing the charged
+equation against $p\psi$ and using the vertical phase derivative gives
+\[
+ M^2\sum_n|c_n|^2\ge\tfrac34\sum_n\lambda_n|c_n|^2
+ +q^2\int p^2/L^2\,d\mu\ge\tfrac34\sum_n\lambda_n|c_n|^2+q^2/I .
+\]
+For $\mathcal R>1$, discarding nonpositive contributions gives
+\[
+ \boxed{\displaystyle\sum_{0<\lambda_n<4M^2/3}
+ \left(1-\frac{3\lambda_n}{4M^2}\right)|c_n|^2
+ \ge\mathcal R^2-1 .}
+\]
+When transverse traceless perturbations obey that same internal
+operator, these coefficients are diagonal spin-two vertices relative
+to the zero mode. The statement concerns aggregate couplings.
+A self-consistent background and the scalar assumptions are essential.
+The bound does not apply to general electron wavefunctions.
+
+\textbf{Reading guide.} See the full paper for the neutral resolvent
+estimate, the variable-radius example, exact symbolic checks and
+references to Jacobson, Bachas and Estes, and Bonifacio and Hinterbichler.
+\editionlinks
+\end{document}

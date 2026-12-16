@@ -1,0 +1,100 @@
+\section{Can one geometry fix both force laws?}\label{sec:circle}
+We now change the model. The local balance is applied once in five
+dimensions. We no longer use an independent route term or assume
+probe accessibility. To turn a phase comparison into an internal
+direction we postulate a physical spacelike circle with dimensionless
+angle $y$ of period $2\pi$ and constant radius $L$,
+\[
+ d\widehat s^2=g_{ab}(x)dx^a dx^b-L^2(dy+A_a dx^a)^2 .
+\]
+The coefficients are independent of $y$. A relabeling
+$y\mapsto y-\lambda(x)$ is compensated by $A\mapsto A+d\lambda$.
+A common phase convention alone would not make this a physical
+dimension. Null generators with nonzero vertical velocity must be
+available to the higher-dimensional balance. They project to timelike
+directions in four dimensions. This is a Kaluza--Klein hypothesis
+\cite{kkreview,wgc}.
+
+\subsection{One set of null tests}
+In the frame $e_a=\partial_a-A_a\partial_y$,
+$e_5=L^{-1}\partial_y$, the metric splits as $(g,-1)$.
+Assume the local balance of Section~\ref{sec:gravity} for every
+five-dimensional null vector and a conserved higher-dimensional
+source. The same argument gives
+$\widehat G+\widehat\Lambda\widehat g=\kappa_5\widehat T$,
+$\kappa_5=2\pi/\alpha_5$, with entropy per three-area $\alpha_5$.
+
+In fact a subset of the null comparisons already isolates the two
+candidate laws. Write $\widehat D=\widehat R_{AB}-
+\kappa_5\widehat T_{AB}$ for the Ricci residual as a bilinear form.
+Horizontal nulls determine $\widehat D_{ab}$ up to a base metric
+multiple. For any unit timelike base vector $u$, the two lifts
+$u\pm e_5$ are null. Their residual difference is
+\[
+ \widehat D(u+e_5,u+e_5)-\widehat D(u-e_5,u-e_5)
+                  =4\widehat D(u,e_5).
+\]
+Four independent such $u$ fix the mixed components. One absolute
+lift reading then constrains the vertical component. Thus there are
+$9+4+1=14$ independent scalar constraints, counting a difference as a
+single linear functional. This is the dimension of symmetric
+five-dimensional tensors modulo a metric multiple. The last condition
+is essential in the full theory.
+
+\subsection{Reduction and the extra equation}
+To track signs, the only vertical bracket is $[e_a,e_b]=-L F_{ab}e_5$.
+The Koszul formula gives
+\begin{align*}
+ \widehat\nabla_{e_a}e_b&=(\nabla_a\partial_b)^{\rm hor}
+                         -\tfrac L2 F_{ab}e_5,\\
+ \widehat\nabla_{e_a}e_5&=\widehat\nabla_{e_5}e_a
+                         =\tfrac L2 F^b{}_a e_b,\qquad
+ \widehat\nabla_{e_5}e_5=0.
+\end{align*}
+Contracting the curvature, including the bracket term, gives
+\begin{align}
+ \widehat R_{ab}&=R_{ab}+\tfrac{L^2}{2}F_{ac}F_b{}^c,\qquad
+ \widehat R_{a5}=\tfrac L2\nabla^bF_{ba},\qquad
+ \widehat R_{55}=\tfrac{L^2}{4}F^2,\label{eq:ricci5}\\
+ \widehat R&=R+\tfrac{L^2}{4}F^2,\qquad F^2=F_{ab}F^{ab}.\nonumber
+\end{align}
+Let $V=2\pi L$, $\kappa=\kappa_5/V$, $T^{\rm m}_{ab}=V\widehat T_{ab}$
+and $J_a=VL\widehat T_{a5}$, for invariant sources. Substituting gives
+\begin{align}
+ G_{ab}+\widehat\Lambda g_{ab}
+       &=\kappa(T^{\rm m}_{ab}+t_{ab}/g_Y^2),&
+ \nabla^b F_{ba}&=g_Y^2 J_a,&
+ g_Y^2&=\frac{2\kappa}{L^2},\label{eq:couplings}\\
+ \tfrac12 R+\tfrac{3L^2}{8} F^2-\widehat\Lambda
+       &=\kappa_5\widehat T_{55} .\label{eq:vertical}
+\end{align}
+The last equation follows because $\widehat g_{55}=-1$.
+The horizontal entropy coefficient is $\alpha_5V$. The coupling
+normalization agrees with \cite[Eq.~(4.14)]{wgc} after matching
+gravitational conventions.
+
+In a source-free region with zero cosmological constant the base trace
+gives $R=0$. Equation~\eqref{eq:vertical} then requires $F^2=0$.
+The charged exterior above has $F^2=-2E_r^2\ne0$. Consequently it
+\emph{cannot} lift to a constant-radius five-dimensional vacuum of
+this form. Freezing the radius before variation may lose its equation.
+An internal stress or a dynamical radius changes the system. One may
+not simply discard the absolute lift reading and claim full balance.
+
+\subsection{Charge is also momentum in this model}
+The horizontal derivative on $\psi(x)e^{-iqy}$ is
+$\partial_a+iqA_a$, with $q\in\mathbb Z$. In a product vacuum,
+separating the scalar wave equation gives
+\[
+ M^2=\widehat m^2+q^2/L^2,\qquad
+ \frac{|q|g_Y}{M\sqrt{2\kappa}}\le 1
+ \quad(\widehat m^2\ge0).
+\]
+A free five-dimensional Dirac field with periodic spin structure has
+the same flat product dispersion by squaring its Dirac operator.
+For a geodesic with five-momentum components $(p^a,w)$ in the adapted
+frame, the conserved covariant circle momentum is $q=-Lw$.
+The horizontal geodesic equation is $\nabla_p p^a=q F^a{}_b p^b$,
+and causality gives $p_a p^a\ge q^2/L^2$. These checks explain why
+charge and inertia are tied together even in a classical version.
+The numerical consequence is severe \cite{kkreview,kkmatter}.

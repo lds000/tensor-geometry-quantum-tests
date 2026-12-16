@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the version of the preprint you use. The first paper and its experimental sources are cited separately in the v1.0.0 release."
+message: "Please cite the version of the preprint you use. The reading editions accompany the third research paper. Please use the earlier releases for earlier papers."
 type: software
 title: "Tensor geometry and quantum tests"
 authors:
   - name: "lds000 research repository"
     website: "https://github.com/lds000"
-version: "2.0.0"
+version: "3.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/lds000/tensor-geometry-quantum-tests"
-url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v2.0.0"
-abstract: "Reproducible calculations for two exploratory AI-assisted studies of quantum information, no-signaling, geometry and wave-packet dynamics."
+url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0"
+abstract: "Three AI-assisted studies of quantum information, measurement, wave dynamics, gravity and gauge interactions with numerical and symbolic checks."
 preferred-citation:
   type: report
-  title: "From shared information to a causal cone and Weyl dynamics"
+  title: "When does information balance imply gravity and gauge interactions?"
   authors:
     - name: "lds000 research repository"
   year: 2026
-  version: "2.0.0"
-  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v2.0.0"
+  version: "3.0.0"
+  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0"

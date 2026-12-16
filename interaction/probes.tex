@@ -1,0 +1,203 @@
+\section{Testing the gauge equation by local changes of the field}
+\label{sec:probes}
+
+The null balance in \eqref{eq:null-residual} constrains a symmetric
+tensor. A gauge equation has a different type of source, with one
+spacetime index and one internal index. We first identify what the
+balance misses on a single configuration. We then give a sufficient
+condition on a \emph{family} of nearby configurations. The condition
+requires control of local field derivatives.
+
+\subsection{The compatibility condition before conservation}
+
+Use a real Lie algebra represented by Hermitian matrices with a positive
+invariant inner product \(\langle\, ,\,\rangle\). On adjoint fields,
+\(D_a=\nabla_a+i[\mathcal A_a,\,\cdot\,]\). Write the total stress as
+\(T_{ab}=T^{\rm m}_{ab}+g_Y^{-2}t_{ab}\) with constant \(g_Y>0\), where
+\[
+ t_{ab}=-\langle\mathcal F_{ac},\mathcal F_b{}^c\rangle
+       +\tfrac14 g_{ab}\langle\mathcal F_{cd},\mathcal F^{cd}\rangle .
+\]
+Assume the matter exchange law
+\(\nabla^a T^{\rm m}_{ab}=\langle\mathcal F_{b\rho},J^\rho\rangle\).
+Define the gauge residual \(E\) and the force one-form \(\omega\) by
+\begin{equation}\label{eq:probe-residual}
+ E^\rho=g_Y^{-2}D_\mu\mathcal F^{\mu\rho}-J^\rho,\qquad
+ \omega_b=\langle\mathcal F_{b\rho},E^\rho\rangle .
+\end{equation}
+Invariance of the inner product allows the product rule with \(D\).
+Contracting \(D_{[a}\mathcal F_{bc]}=0\) with \(\mathcal F^{ac}\)
+gives
+\[
+ \langle\mathcal F^{ac},D_a\mathcal F_{bc}\rangle
+ =\tfrac12\langle\mathcal F^{ac},D_b\mathcal F_{ac}\rangle .
+\]
+Consequently the derivative of the trace term cancels the derivative
+of the second field factor and \(\nabla^aT_{ab}=-\omega_b\).
+This calculation uses no equation for \(E\).
+
+Let \(\mathcal B=(G-\kappa T)_{\rm tf}\) denote the trace-free part
+and put \((\operatorname{div}\mathcal B)_b=\nabla^a\mathcal B_{ab}\).
+The contracted Bianchi identity and \(d^2=0\) give the exact identity
+\begin{equation}\label{eq:probe-curl}
+ \mathcal C:=d(\operatorname{div}\mathcal B)=\kappa\,d\omega .
+\end{equation}
+Indeed, subtracting a multiple of the metric changes the divergence
+by a gradient. If the null balance holds throughout a neighborhood,
+then \(\mathcal B=0\), so \(d\phi=\kappa\omega\) and \(d\omega=0\).
+Assuming \(\omega=0\) here would already impose total stress
+conservation.
+
+\paragraph{A field invisible to the force test.}
+Even \(\omega=0\) permits nonzero residuals, as suggested by the kernel
+of a degenerate electromagnetic field in force-free electrodynamics
+\cite[Sec.~3]{grallajacobson}. For an Abelian example with
+\(J=0\) and \(T^{\rm m}=0\), take \(r=\sqrt{x^2+y^2}>0\), \(B\ne0\)
+constant, and
+\[
+ ds^2=2\,du\,dv+H\,du^2-dx^2-dy^2,\qquad
+ H=\frac{\kappa B^2r^2}{2g_Y^2},\qquad
+ \mathcal A=-Br\,du .
+\]
+Then \(\mathcal F=B\,du\wedge dr\) is null and \(t=B^2\,du\otimes du\).
+The only nonzero Christoffel symbols up to lower-index symmetry are
+\(\Gamma^i_{uu}=\Gamma^v_{ui}=\partial_i H/2\) for \(i=x,y\).
+Thus the only nonzero Einstein component is
+\(G_{uu}=(\partial_x^2+\partial_y^2)H/2=\kappa B^2/g_Y^2\).
+Nevertheless, \(|\det g|=1\) and
+\(\mathcal F^{iv}=B\partial_i r\) give
+\[
+ E=\frac{B}{g_Y^2r}\,\partial_v\ne0,\qquad \omega=0 .
+\]
+This solves the full metric equation with \(\Lambda=0\) and violates
+the gauge equation for the specified current. The example is local,
+away from the singular axis.
+
+\subsection{A conditional response theorem}
+
+Fix a point \(p\). Use normal coordinates \(x\) centered at \(p\) and
+an internal frame with \(\mathcal A(p)=0\). All fields below are smooth.
+Choose an internal unit generator \(Z\), a null covector \(k=(1,n)\),
+and a transverse covector \(e=(0,m)\), with \(n,m\) orthogonal Euclidean
+unit three-vectors. In these coordinates let \(u=(1,0)\) and \(w=(0,m)\)
+be vectors, so \((k\wedge e)(u,w)=1\).
+
+\paragraph{Probe assumption.}
+Compare the original configuration with one in a common frame, indicated
+by a prime. For a known nonzero strength \(h\) require the Taylor data
+\begin{equation}\label{eq:probe-jets}
+\begin{aligned}
+ \mathcal A'_b-\mathcal A_b
+    &=\tfrac h2(k_a x^a)^2 e_b Z+O(|x|^4),\\
+ g'_{ab}-g_{ab}&=O(|x|^3),\qquad
+ J'^\rho-J^\rho=O(|x|^2).
+\end{aligned}
+\end{equation}
+The remainders specify vanishing Taylor coefficients at the origin.
+The metric can respond from third order onward. Both configurations
+must satisfy the same constitutive and matter exchange assumptions.
+The quadratic potential change alone can be made smooth and compactly
+supported by a cutoff equal to one near \(p\). Realizing the remaining
+data while preserving local balance is a separate physical assumption.
+
+\begin{prop}[Recovering the gauge residual]\label{prop:probe-response}
+For each pair obeying \eqref{eq:probe-jets}, the signed response
+\begin{equation}\label{eq:probe-readout}
+ R_Z(n)=-\frac{(\mathcal C'-\mathcal C)_p(u,w)}{\kappa h}
+        =\langle Z,k_\rho E^\rho(p)\rangle
+\end{equation}
+is independent of the chosen transverse polarization. If the null
+balance holds locally for the original configuration and for such
+probes along four linearly independent \(k\)'s per internal basis
+element, then \(E(p)=0\).
+\end{prop}
+\begin{proof}
+The potential change starts at second order, and the original potential
+vanishes at \(p\). Thus the change in the commutator term of the
+curvature starts at third order. We have
+\[
+ \mathcal F'_{ab}-\mathcal F_{ab}
+ =h(k_c x^c)(k_a e_b-k_b e_a)Z+O(|x|^3).
+\]
+The divergence of this leading term in the metric at \(p\) vanishes
+because \(k^2=k\cdot e=0\). In normal coordinates the inverse metric
+differs from its value at \(p\) by \(O(|x|^2)\) and each background
+connection is \(O(|x|)\). The changes of both connections are
+\(O(|x|^2)\). Hence the changes of the covariant divergence and of
+\(E\) are \(O(|x|^2)\). In particular the residual and its first
+derivative are unchanged at \(p\), regardless of their original values.
+Differentiating the force difference gives
+\[
+ \partial_a(\omega'_b-\omega_b)(p)
+ =h k_a\big(k_b\langle Z,e_\rho E^\rho\rangle
+             -e_b\langle Z,k_\rho E^\rho\rangle\big).
+\]
+Antisymmetrizing cancels the \(k_a k_b\) term. Equation
+\eqref{eq:probe-curl} proves \eqref{eq:probe-readout}. Local balance
+sets every response to zero. The spanning condition then annihilates
+each spacetime component in every internal direction.
+\end{proof}
+
+If this hypothesis holds at every point, the gauge equation implies
+total conservation by \eqref{eq:probe-residual}. Now \(\phi=-\Lambda\)
+is constant on each connected component and
+\(G_{ab}+\Lambda g_{ab}=\kappa T_{ab}\).
+The same proof works to first order in a family by prescribing the
+displayed Taylor coefficients for its first variation and requiring
+the linearized balance throughout a neighborhood.
+
+\subsection{Four probes and a sharp error bound}
+
+For fixed \(Z\), put \(a=\langle Z,E^0\rangle\) and
+\(b_i=\langle Z,E^i\rangle\), \(1\leq i\leq3\), in the chosen frame.
+One scalar response is \(a+n\cdot b\). Take the four unit vectors
+\(n_j=(\pm1,\pm1,\pm1)/\sqrt3\) with positive sign product.
+They sum to zero and \(\sum_j n_jn_j^{\mathsf T}=4I/3\).
+Consequently, with \(R_j=R_Z(n_j)\),
+\[
+ a=\tfrac14\sum_j R_j,\qquad b=\tfrac34\sum_j n_j R_j,\qquad
+ \tfrac14\sum_j R_j^2=a^2+\tfrac13 |b|^2 .
+\]
+Absolute errors at most \(\epsilon\) per normalized response yield
+Euclidean reconstruction error at most \(\sqrt3\,\epsilon\) in
+\((a,b)\). The norm is frame dependent. An error pattern generated by
+\((0,\sqrt3\,\epsilon,0,0)\) attains the bound.
+
+\begin{prop}[Optimality for four scalar readings]\label{prop:probe-optimal}
+Four readings are necessary for an unrestricted four-vector. Among
+designs with four fixed covectors \(k=(1,n)\), \(|n|=1\), the
+tetrahedral design minimizes the worst-case Euclidean error under
+independent absolute error bounds.
+\end{prop}
+\begin{proof}
+Fewer than four rows, or dependent rows, leave a nonzero kernel.
+Otherwise let \(N\) have rows \(n_j^{\mathsf T}\) and let
+\(P=I-\mathbf1\mathbf1^{\mathsf T}/4\) project off the constant
+column. The spatial inverse is
+\(B_*=(N^{\mathsf T}PN)^{-1}N^{\mathsf T}P\).
+A uniform random permutation \(s\) of \((1,1,-1,-1)\) has
+\(\mathbb E ss^{\mathsf T}=4P/3\). Hence
+\[
+ \mathbb E|B_*s|^2
+ =\tfrac43\operatorname{tr}\big((N^{\mathsf T}PN)^{-1}\big)
+ \geq\frac{12}{\operatorname{tr}(N^{\mathsf T}PN)}
+ \geq3 .
+\]
+The inequalities use the three positive eigenvalues and
+\(\operatorname{tr}(N^{\mathsf T}N)=4\). For some allowed sign pattern
+the inverse image of \(\epsilon s\) therefore has norm at least
+\(\sqrt3\,\epsilon\). That vector and its negative can both produce
+the reported readings zero within the error bounds. No estimator can
+improve the worst-case radius.
+\end{proof}
+
+\paragraph{Scope of the test.}
+These are finitely many choices of probe, each involving derivatives
+of local balance. Small pointwise area errors alone do not control
+\(d\operatorname{div}\mathcal B\). The error bound presumes calibrated
+jets and bounds on the resulting scalar readings. The chosen transverse
+profile preserves the divergence through first order by construction.
+It leaves its background value unrestricted. Whether a given matter
+system admits such interventions while maintaining balance is an
+existence question. Gauge covariance, entropy stationarity on one
+background and the kinematics of coherent transport do not answer it.

@@ -1,0 +1,129 @@
+\section{What local information balance would require of gravity}
+\label{sec:gravity}
+
+A null boundary separates records accessible to different observers.
+What extra law would make its geometry respond to the energy passing
+through it? We use Jacobson's local horizon argument
+\cite[Eqs.~(1)--(6)]{jac95}. We assume a smooth four-dimensional
+Lorentzian metric of signature $(+---)$ with its Levi-Civita connection,
+$[\nabla_a,\nabla_b]u^c=R^c{}_{dab}u^d$ and $R_{ab}=R^c{}_{acb}$.
+Set $c=\hbar=k_B=1$ and measure entropy in nats.
+
+\paragraph{The missing physical input.}
+For a faithful reference state $\sigma$ in a finite regulator, put
+$K=-\log\sigma$. Relative entropy satisfies
+\[
+ D(\rho\Vert\sigma)=\Delta\langle K\rangle-\Delta S\geq 0,
+ \qquad \Delta S=S(\rho)-S(\sigma).
+\]
+At $\rho=\sigma$ it is stationary, giving
+$\delta S=\delta\langle K\rangle$ to first order in the state.
+For a relativistic vacuum on a Minkowski wedge the modular generator
+is a boost with the $2\pi$ normalization \cite{casini08}.
+This motivates an energy cost for losing access to records. Neither
+statement identifies a finite null segment with a wedge, nor does it
+equate a variation of matter entropy with a variation of area.
+In particular, shrinking a segment and varying a state are different
+limits.
+
+At each event choose a local null hypersurface with future affine tangent
+$k^a$, parameter $\lambda=0$ at the event, and vanishing expansion and
+shear there. Consider its past segment $-\ell\leq\lambda\leq0$.
+Use the infinitesimal pencil limit first, with endpoint area $A_0$.
+Assume a universal constant entropy density $\alpha>0$ per unit area,
+local boost field $\xi^a=-\beta\lambda k^a+O(\lambda^2)$ along the
+generator, and temperature $\Theta=\beta/(2\pi)$ for $\beta>0$.
+The substantive postulate is reversible balance to leading order for
+every null direction,
+\begin{equation}\label{eq:local-balance}
+ \alpha\frac{A(0)-A(-\ell)}{A_0}
+ =\frac{\delta Q}{\Theta A_0}+o(\ell^2)
+ =2\pi\int_{-\ell}^0(-\lambda)\,T_{ab}k^ak^b\,d\lambda
+   +o(\ell^2).
+\end{equation}
+Heat is the flux of $T_{ab}\xi^a k^b$ towards the endpoint.
+The arbitrary boost normalization cancels. Both sides have dimensions
+of inverse area.
+
+\paragraph{Backreaction of the whole source.}
+Use the symmetric stress tensor of all nongravitational fields,
+including their interactions. A semiclassical
+reading requires a renormalized expectation value and neglect
+of stress fluctuations. For example, a canonically normalized Maxwell
+field contributes
+\[
+ T^{\rm em}_{ab}=-F_{ac}F_b{}^c+\tfrac14g_{ab}F_{cd}F^{cd},
+ \qquad T^{\rm em}_{ab}k^ak^b=-w_c w^c,\quad w_c=k^aF_{ac}.
+\]
+The flux is nonnegative since $w$ is orthogonal to $k$. The same
+contraction sums over an orthonormal internal basis for a positive
+Yang--Mills kinetic form. Charged matter and gauge fields exchange
+energy and momentum. Keeping only the matter term would generally
+invalidate the conservation step below.
+
+Write $R_{kk}=R_{ab}k^ak^b$ and analogously for $T$. The twist vanishes
+on a null hypersurface. Raychaudhuri's equation for expansion $\theta$
+and shear $\varsigma$ gives
+\[
+ \frac{d\theta}{d\lambda}=-\tfrac12\theta^2-\|\varsigma\|^2-R_{kk},
+ \qquad \frac{A(0)-A(-\ell)}{A_0}
+ =\tfrac12\ell^2 R_{kk}(0)+o(\ell^2).
+\]
+Indeed $\theta=d\log A/d\lambda=-\lambda R_{kk}(0)+O(\lambda^2)$.
+Matching coefficients in \eqref{eq:local-balance} gives
+$D_{kk}=0$ for $D_{ab}=R_{ab}-(2\pi/\alpha)T_{ab}$.
+
+\begin{prop}[How many directions distinguish the source?]
+At a point, nine prescribed null contractions suffice to determine a
+symmetric tensor $D$ modulo a multiple of $g$. Fewer cannot suffice
+without further restrictions.
+\end{prop}
+\begin{proof}
+In an orthonormal frame normalize $k=(1,n)$ with $|n|=1$.
+The six values $d_i^\pm=D_{kk}$ at $n=\pm e_i$ give
+$a_i=D_{00}+D_{ii}=(d_i^++d_i^-)/2$ and
+$b_i=D_{0i}=(d_i^+-d_i^-)/4$, with no sum over $i$.
+They miss all three off-diagonal spatial entries. For each $i<j$,
+the value at $n=(e_i+e_j)/\sqrt2$ is
+\[
+ d_{ij}=\tfrac12(a_i+a_j)+\sqrt2(b_i+b_j)+D_{ij}.
+\]
+This recovers all three. The kernel consists exactly of multiples of
+$g$, and the quotient has dimension $10-1=9$.
+If the nine readings have absolute errors at most $\epsilon$,
+the sharp entrywise bound on the error in $D_{ij}$ is
+$(1+\sqrt2)\epsilon$. Indeed $a_i/2+\sqrt2 b_i$ has coefficients
+$(1\pm\sqrt2)/4$ on $d_i^\pm$, with absolute sum $1/\sqrt2$.
+Choosing each reading error with the sign of its reconstruction
+coefficient attains the bound.
+\end{proof}
+
+Before using any conservation law the result is only
+\begin{equation}\label{eq:null-residual}
+ G_{ab}-\kappa T_{ab}=\phi(x)g_{ab},\qquad
+ G_{ab}=R_{ab}-\tfrac12R g_{ab},\qquad \kappa=2\pi/\alpha .
+\end{equation}
+Here $\phi$ can vary. In spacetime dimension $D\ge4$ the expansion term
+is $-\theta^2/(D-2)$, still subleading, and the same axial and pair tests
+in $D-1$ spatial directions again leave only a metric multiple.
+
+The contracted Bianchi identity gives
+$\nabla_b\phi=-\kappa\nabla^aT_{ab}$.
+Only if the full source is conserved does $\phi=-\Lambda$ become
+constant on each connected component, giving
+\[
+ R_{ab}-\tfrac12R g_{ab}+\Lambda g_{ab}
+    =8\pi G T_{ab},\qquad G=\frac{1}{4\alpha}.
+\]
+This sign defines $\Lambda$. The coupled fields must evolve on the same
+metric that their stress sources. A constant shift $T\mapsto T+\rho_0g$
+and $\Lambda\mapsto\Lambda+8\pi G\rho_0$ is invisible to these tests.
+The local balance fixes neither the absolute vacuum energy nor the free
+gravitational initial data.
+
+The conclusion is conditional. A curvature-dependent entropy density or
+nonzero shear can require entropy production \cite{eling06}.
+The separate small-ball entanglement argument \cite{jac16} concerns
+first-order vacuum variations at fixed volume. Its extension beyond
+conformal fields requires extra input \cite{cgm16}. Information sharing
+alone supplies neither the area law nor the local equilibrium postulate.

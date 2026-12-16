@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.94in,bottom=0.98in,left=1.06in,right=1.06in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{navy}{HTML}{152D41}
+\definecolor{teal}{HTML}{006D66}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={When does information balance imply gravity and gauge interactions?},
+  pdfauthor={lds000 research repository},pdfsubject={Local response, field equations and the charge-to-mass problem}]{hyperref}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{theorem}[prop]{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\emergencystretch=1.6em
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\color{navy}
+\noindent{\sffamily\small\bfseries\color{teal} QUANTUM FOUNDATIONS\hfill RESEARCH PREPRINT \quad 3.0}\\[-2pt]
+{\color{teal}\rule{\linewidth}{0.6pt}}
+\vspace{9pt}
+
+\noindent{\LARGE\bfseries When does information balance imply\\[3pt] gravity and gauge interactions?\par}
+\vspace{5pt}
+\noindent{\large A local response theorem and a charge-to-mass obstruction\par}
+\vspace{11pt}
+\noindent{\small\href{https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0}{\texttt{lds000 / tensor-geometry-quantum-tests}}
+\hfill 16 December 2026}\\
+{\small AI-assisted manuscript \hfill Exploratory work, not peer reviewed}
+
+\begin{abstract}
+Local energy balance can constrain curvature while leaving a gauge
+field off its equation of motion. We exhibit a spacetime in which
+this happens exactly. We then impose a stronger condition on how
+the balance responds to small changes of coherent transport. A
+dark-port probability for two neighboring routes measures the null
+part of a Yang--Mills stress tensor. Counting this response in a
+local horizon balance and allowing four specified changes per gauge
+generator implies the sourced Yang--Mills equation and the Einstein
+equation with a free cosmological constant. For classical minimally
+coupled Dirac matter we prove the converse at finite Taylor order.
+This equivalence identifies the extra physical input. Independently,
+treating phase as a compact geometric direction gives a common
+higher-dimensional balance but fails a charge-to-mass benchmark by
+about $10^{21}$. We bound how strongly a charged scalar would have to
+localize to evade it. No assumption here fixes the gauge group or
+derives a quantum theory of gravity.
+\end{abstract}
+
+\section{The question left by the wave equation}
+Our previous study \cite{second} used restrictions on shared
+information to obtain a qubit description and, under additional relay
+and propagation assumptions, a causal cone and free Weyl dynamics.
+A conserved local current still allowed different phase connections.
+Even perfect knowledge of which events can exchange signals left the
+evolution of geometry open.
+
+Imagine two routes from a source to a detector. In the absence of a
+relative phase, one detector port is dark. A path-dependent rotation
+makes it click. Can the same rule that assigns an energy cost to
+losing access to records also govern the field responsible for that
+click? We study what such a rule would require, and how to make it fail.
+\clearpage
+
+\noindent{\large\bfseries What each assumption buys}\par
+\medskip
+\noindent\begin{tabular}{@{}L{.265\linewidth}L{.317\linewidth}L{.35\linewidth}@{}}
+\toprule
+Input & Consequence & Remaining freedom\\
+\midrule
+Reversible, smooth comparison of coherent records
+& A connection and measurable loop rotations
+& A flat connection works too. The dimension of the internal space is an input.\\[6pt]
+Local equilibrium, entropy proportional to area and an additive route cost
+& A curvature equation in every null direction
+& A metric multiple and gauge residuals can escape detection.\\[6pt]
+The same balance survives a family of transverse variations
+& Sourced gauge dynamics, conservation of total stress and Einstein gravity
+& The existence of these local responses is extra physical content.\\[6pt]
+A geometric circle identified with the phase
+& A coupling tied to Newton's constant and the radius
+& The simplest momentum spectrum fails for light, electrically charged matter.\\
+\bottomrule
+\end{tabular}
+
+\paragraph{Guide to the two constructions.}
+Sections~\ref{sec:gauge}--\ref{sec:lift} give a four-dimensional local
+criterion. The main equivalence is Theorem~\ref{thm:equiv}. It concerns
+Taylor coefficients at a point, called jets, and does not assume the
+existence of an entire family of global solutions.
+Section~\ref{sec:example} works through a charged source.
+Sections~\ref{sec:circle}--\ref{sec:benchmark} ask a different question.
+Can the coupling itself be derived geometrically? These sections use a
+higher-dimensional model with its own hypotheses. Its numerical failure
+does not invalidate the four-dimensional criterion.
+
+\paragraph{Relation to prior work.}
+The local horizon argument is due to Jacobson \cite{jac95}.
+Hasegawa and Tanii \cite{hasegawa} derived linearized bulk gauge
+equations using a charged entanglement first law in a holographic
+setting. Here we work with local classical response data and impose
+no holographic dual. The relation between charge and compact momentum,
+and the mass problem of its simplest implementation, are classical
+Kaluza--Klein results \cite{kkreview,kkmatter,wgc}. Our focus is the
+specific response criterion, its exact obstruction, and quantitative
+bounds on attempts to evade the spectral problem. We make no claim of
+priority.
+
+Throughout, use signature $(+---)$ in four dimensions and
+$c=\hbar=k_B=1$. The symbol $G$ alone denotes Newton's constant,
+$G_{ab}$ the Einstein tensor, $\kappa=8\pi G$, and $g_Y$ the gauge
+coupling in the specified generator normalization.
+\clearpage
+\input{gauge}
+\input{gravity}
+\input{ledger}
+\input{probes}
+\input{lift}
+\input{example}
+\input{circle}
+\input{localization}
+\input{spectrum}
+\input{benchmark}
+\clearpage
+\input{conclusion}
+\clearpage
+\input{references}
+\end{document}

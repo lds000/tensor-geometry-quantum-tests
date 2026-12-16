@@ -1,0 +1,150 @@
+\section{Can localization evade the circle bound?}\label{sec:localization}
+
+On a circle of constant radius the same length sets the gauge coupling
+and the energy of internal momentum. If the orbit length varies, a charged
+mode might concentrate on long orbits and pay less for that momentum.
+Concentration itself costs gradient energy. We quantify both effects
+for a minimally coupled scalar.
+
+\paragraph{Normalization.}
+Let $(Y,h)$ be a smooth, compact, connected Riemannian manifold without
+boundary. Let $K$ generate a nontrivial isometric circle action of period
+$2\pi$, with $K\omega=0$ for a smooth warp factor $\omega$.
+Write $y^a$ for internal coordinates, with $y$ the angle in an adapted
+chart on a free orbit. Consider the metric
+\[
+ ds^2=e^{2\omega(y)}g_{\mu\nu}(x)\,dx^\mu dx^\nu
+ -h_{ab}(y)(dy^a+K^a A)(dy^b+K^b A).
+\]
+The internal profiles are held fixed. Define
+\[
+ V=\int_Y e^{2\omega}\,d{\rm vol}_h,\qquad
+ d\mu=V^{-1}e^{2\omega}d{\rm vol}_h,\qquad
+ L=e^{-\omega}|K|_h,\qquad I=\int_Y L^2\,d\mu>0 .
+\]
+For the higher-dimensional Einstein action with prefactor
+$-1/(2\kappa_D)$ the volume density contributes $e^{4\omega}$.
+The scalar curvature contains $e^{-2\omega}R(g)$ and
+$e^{-4\omega}|K|_h^2 F_{\mu\nu}F^{\mu\nu}/4$, with $F=dA$ and
+indices raised by $g$. The latter is the same local circle calculation
+as before, since the vertical part of the commutator of horizontal
+lifts is $-F_{\mu\nu}K$. Thus the coefficients of $-R(g)/2$ and
+$-F_{\mu\nu}F^{\mu\nu}/4$ give
+\[
+ \kappa=\kappa_D/V,\qquad g_Y^{-2}=I/(2\kappa).
+\]
+This assumes no other gauge kinetic terms or mixing. Reading these
+coefficients off the action does not prove a consistent truncation of
+the higher-dimensional field equations.
+
+Take a scalar mode $V^{-1/2}\psi(y)$ with $K\psi=-iq\psi$,
+$q\in\mathbb Z\setminus\{0\}$ and $\int_Y|\psi|^2d\mu=1$.
+The horizontal derivative acts as $\partial_\mu+iq A_\mu$, so the
+canonically normalized coupling has magnitude $|q|g_Y$. With vanishing
+background gauge field and nonnegative bare mass squared $m_0^2$, the
+internal eigenvalue equation integrated against $\overline\psi$ gives
+\begin{equation}\label{eq:mode-energy}
+ M^2=\int_Y e^{2\omega}
+       \bigl(|\nabla_h\psi|_h^2+m_0^2|\psi|^2\bigr)\,d\mu .
+\end{equation}
+The extra $e^{2\omega}$ relative to the external kinetic term comes
+from the inverse metric. For a trial profile the right side is a
+Rayleigh quotient. A charged eigenmode has $M>0$ since zero gradient
+would force a constant profile.
+
+\paragraph{A localization bound with a gradient penalty.}
+Put $p=|\psi|^2$, $u=\sqrt p$, $a=\int_Y u\,d\mu$, $w=L^2/I$ and
+\[
+ \mathcal R=\frac{|q|g_Y}{M\sqrt{2\kappa}}
+           =\frac{|q|}{M\sqrt I},\qquad
+ D_{1/2}(p\,d\mu\Vert d\mu)=-2\log a .
+\]
+The last expression is the R\'enyi divergence of order $1/2$ in nats.
+Let $\lambda_{\rm inv}$ be the first positive eigenvalue for the
+massless scalar restricted to circle-invariant functions, equivalently
+the infimum of
+\[
+ \frac{\int_Y e^{2\omega}|\nabla_h f|_h^2\,d\mu}
+      {\int_Y |f|^2\,d\mu}
+ \quad\text{over}\quad
+ 0\ne f\in H^1(Y),\quad Kf=0,\quad \int_Y f\,d\mu=0 .
+\]
+Compactness and connectedness give a positive gap if this space is
+nonempty. Otherwise $u$ and $L$ are constant and the circle bound
+already applies.
+
+\begin{prop}[Cost of concentrating a charged scalar]\label{prop:localization}
+For $\eta=I\lambda_{\rm inv}/q^2$ one has
+\begin{equation}\label{eq:localization}
+ \mathcal R^{-2}\ \ge\
+ a^2+\int_Y\frac{(u-aw)^2}{w}\,d\mu+\eta(1-a^2)
+ +\frac{I}{q^2}\int_Y e^{2\omega}m_0^2p\,d\mu .
+\end{equation}
+Consequently $\mathcal R\leq e^{D_{1/2}/2}$. If $\mathcal R>1$,
+then $\lambda_{\rm inv}<M^2$.
+\end{prop}
+\begin{proof}
+Off the nodes write $\psi=u e^{i\vartheta}$ locally. Then $Ku=0$,
+$K\vartheta=-q$, and
+\[
+ e^{2\omega}|\nabla_h\psi|_h^2
+ \ge e^{2\omega}|\nabla_h u|_h^2+q^2p/L^2 .
+\]
+Only the phase gradient along $K$ has been retained. The modulus is
+in $H^1$ and the estimate holds almost everywhere. At fixed points
+$K=0$ the charge equation forces $\psi=0$. We set the quotients with
+zero numerator and denominator there to zero. The energy bound ensures
+integrability even near shrinking orbits.
+
+Apply the invariant gap to $u-a$, whose squared norm is $1-a^2$.
+Multiply \eqref{eq:mode-energy} by $I/q^2$ and use
+$\int p/w\,d\mu=a^2+\int (u-aw)^2/w\,d\mu$. This gives
+\eqref{eq:localization}. In particular,
+$M^2\ge a^2 q^2/I+(1-a^2)\lambda_{\rm inv}$.
+If $\mathcal R>1$, then $M^2<q^2/I$, so $a<1$ and
+$\lambda_{\rm inv}<M^2$.
+\end{proof}
+
+The neutral eigenvalue is a statement about the massless scalar
+operator. Interpreting it as the mass squared of a lighter particle
+requires that operator in the physical spectrum. Equality in the
+R\'enyi bound requires constant modulus and orbit scale, zero bare
+mass, and purely vertical phase gradient. A product circle realizes it.
+
+\paragraph{Where the mode must live.}
+Since $\int p/w\,d\mu\le\mathcal R^{-2}$,
+$\mathcal R\le L_{\max}/\sqrt I$. More precisely, for $0<\varepsilon<1$
+the region $E=\{w\ge\varepsilon\mathcal R^2\}$ satisfies
+\[
+ \int_E p\,d\mu\ge1-\varepsilon,\qquad
+ \mu(E)\le\frac{1}{\varepsilon\mathcal R^2}.
+\]
+The first estimate integrates $p=w(p/w)$ on the complement. The second
+uses $\int w\,d\mu=1$. These are bounds on concentration, not on literal
+support. Setting $b=I/L_{\max}^2$, one also obtains
+$\mathcal R^{-2}\ge b+(1-b)\min\{1,\eta\}$ by minimizing
+$\max\{a^2,b\}+\eta(1-a^2)$ over $0\le a^2\le1$.
+
+\paragraph{A vacuum consistency check.}
+For a smooth source-free solution of pure Einstein gravity with zero
+bulk cosmological constant and $A=0$, the mixed connection coefficients
+are $\Gamma^\mu_{\nu a}=\delta^\mu_\nu\partial_a\omega$ and
+$\Gamma^a_{\mu\nu}=e^{2\omega}g_{\mu\nu}\nabla_h^a\omega$.
+Substitution gives the external Ricci equation
+\[
+ R_{\mu\nu}(g)+\tfrac14 e^{-2\omega}
+             \Delta_h(e^{4\omega})g_{\mu\nu}=0,\qquad
+ \Delta_h=\operatorname{div}_h\nabla_h .
+\]
+Multiply by $e^{2\omega}$ and integrate over $Y$ to obtain
+$R_{\mu\nu}(g)=0$. Thus $e^{4\omega}$ is harmonic and constant.
+The internal equation reduces to $\operatorname{Ric}_h=0$.
+The integrated Killing identity
+$\int_Y|\nabla_h K|_h^2\,d{\rm vol}_h
+=\int_Y\operatorname{Ric}_h(K,K)\,d{\rm vol}_h$
+then forces $K$ to be parallel. Hence $L$ is constant and
+$\mathcal R\le1$ for a probe scalar. Exploiting a varying orbit scale
+requires changing these background assumptions and checking the resulting
+field equations. The numerical comparison that follows is a benchmark
+for this mechanism. Spin, additional potentials and other sources of
+charge require separate spectral calculations.
