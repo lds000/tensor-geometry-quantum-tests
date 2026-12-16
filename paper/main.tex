@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.94in,bottom=0.98in,left=1.06in,right=1.06in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype}
+\definecolor{navy}{HTML}{152D41}
+\definecolor{teal}{HTML}{006D66}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Binary agreement and the price of stronger Bell correlations},
+  pdfauthor={lds000 research repository},pdfsubject={Phenomenological model and no-signaling test}]{hyperref}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\emergencystretch=1.6em
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\color{navy}
+\noindent{\sffamily\small\bfseries\color{teal} QUANTUM FOUNDATIONS\hfill RESEARCH PREPRINT \quad 1.0}\\[-2pt]
+{\color{teal}\rule{\linewidth}{0.6pt}}
+\vspace{9pt}
+
+\noindent{\LARGE\bfseries Binary agreement and the price of stronger\\[3pt] Bell correlations\par}
+\vspace{5pt}
+\noindent{\large A test of a measurement rule inspired by arithmetic tensor geometry\par}
+\vspace{11pt}
+\noindent{\small\href{https://github.com/lds000/tensor-geometry-quantum-tests}{\texttt{lds000 / tensor-geometry-quantum-tests}}
+\hfill 16 December 2026\par}
+\noindent{\small AI-assisted research note. No peer review or new laboratory experiment is claimed.\par}
+\vspace{10pt}
+\noindent{\bfseries\color{teal} Abstract.}
+A geometric construction with logistic projections reproduces the Born probabilities of every isolated two-outcome measurement using unit edges and log weights. Does the same construction extend to joint measurements? We study the extra hypothesis that the maximizing column in a rank-one tensor formula selects a detector outcome. With four equally spaced labels we obtain an explicit integral for the correlation and a CHSH value of $3.156852$ at the usual quantum-optimal settings. Reanalysis of 24,602,439 published photon coincidences yields $2.822780$.
+More decisively, the proposed universal rule allows signaling even on product states. The excess over $2\sqrt{2}$ is exactly eight times a particular change in one observer's probability. Under explicit assumptions we bound the probability error by four times the largest remote effect, without binary calibration. We give two angular null tests. The detector assumption fails. The underlying tensor theorem makes no such physical identification.
+
+\section{One question, two ways to count}
+A photon sent through an ideal polarizing beam splitter can produce one of two outcomes. Suppose we find an alternative mechanism that exactly reproduces every such binary experiment. What should it predict for two laboratories, each observing one photon? Counting the four joint outcomes in one step and resolving them in two successive steps need not give the same answer.
+
+The starting point is Theorem B.1 of \emph{Arithmetic tensor geometry} \cite{atg}. On a whole Euclidean spectral flat, in rank one with nonzero columns it gives the limiting scored value
+\begin{equation}
+ G(t)=\E\max_i(t_i+x_i\cdot Z),\qquad
+ \Pr(v\cdot Z>z)=(1+e^z)^{-1}\quad(\|v\|=1).
+ \label{eq:G}
+\end{equation}
+Here $x_i$ are sites, $t_i$ are scores and the common random vector $Z$ is rotationally invariant. For distinct sites, ties occur with probability zero. The derivative $\partial_i G$ equals the probability that $i$ wins, by dominated convergence applied to the bounded difference quotient. This statement is about a mathematical optimization. All links to detectors below are our hypotheses. Only this Euclidean component of the arithmetic construction is used. No physical temperature or particle dynamics is assigned to prime numbers.
+
+\section{Calibration on isolated two-outcome measurements}
+Let $q_i$ be the squared moduli of amplitudes for mutually exclusive outcomes, or equivalently the ordinary reference weights for the measurement under study. Keep the conventional amplitudes and their unitary evolution fixed. We change only the final conversion of weights to probabilities.
+
+\begin{enumerate}
+\item Assign the $d$ possible outcomes the vertices of a regular $(d-1)$-simplex of \emph{unit edge length}. An outcome of zero weight is excluded.
+\item Give outcome $i$ score $t_i=\log q_i$ and use a fresh common $Z$ in each trial. Natural logarithms fix the units. Declare the single winner of \eqref{eq:G} to be the observed outcome.
+\item Apply the rule directly to the full list of joint outcomes. Assume that its dependence on the list is unchanged under relabeling, even across different physical preparations with identical weight lists.
+\end{enumerate}
+
+The second assumption has a calibration rationale. For positive unnormalized binary weights $a,b$, a common score function $h$ gives
+\[
+ \Pr(1)=\frac{1}{1+\exp[h(b)-h(a)]}.
+\]
+Requiring agreement with $a/(a+b)$ for \emph{all} $a,b>0$ gives $h(a)-h(b)=\log(a/b)$. Thus the logarithm is fixed up to a translation under the stated hypothesis. Calibration on pairs whose weights always sum to one would be weaker. The simplex scale also matters. The unit distance makes the difference of two projections standard logistic. An overall rescaling of both scores and lengths leaves the winner unchanged.
+
+\paragraph{Why this is a real test.}
+Pairwise difference laws do not determine the behavior of a maximum over many alternatives. This issue is familiar in random utility theory \cite{yellott}. Independent Gumbel shifts and these dependent geometric shifts both pass the binary test. Our calculation compares their observable consequences. We use no fitted scale in the primary model.
+
+\section{The four-outcome prediction}
+Write $a,b\in\{-1,+1\}$ for the outcomes of two binary measurements and let $c$ be their reference correlation. When both marginals are uniform, the weights are $q_{ab}=(1+ab\,c)/4$. For four alternatives the simplex is a tetrahedron. Symmetry makes the resulting marginals uniform too. Appendix~\ref{app:tetrahedron} gives the derivation of the new correlation,
+\begin{equation}
+ F(c)=\frac4\pi\int_0^1
+ \tanh\!\left(\frac{2\,\atanh c}{\sqrt{3-s^2}}\right)
+ \frac{\dd s}{1+s^2}.
+ \label{eq:response}
+\end{equation}
+In particular, $F$ is odd, $F(\pm1)=\pm1$, and $F(c)>c$ for every $0<c<1$. The last inequality holds pointwise inside the normalized integral.
+
+For the Clauser--Horne--Shimony--Holt (CHSH) experiment \cite{chsh}, take the four customary settings with absolute quantum correlation $c_*=1/\sqrt2$ and signs that add constructively in the CHSH combination. Then
+\begin{equation}
+ S_{\rm geom}=4F(c_*)=3.1568516970\ldots,\qquad
+ S_{\rm QM}=2\sqrt2=2.8284271247\ldots .
+ \label{eq:bell}
+\end{equation}
+The latter is the quantum upper bound \cite{tsirelson}. The former is a calculation at specified settings, without any claim of global optimality. Selecting a joint outcome uses both measurement settings. This construction is not a local hidden-variable model. On the restricted uniform-marginal family alone the rule is non-signaling, illustrating the distinction between a quantum bound and a no-signaling bound \cite{pr}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{response.pdf}
+\caption{The same probability distortion seen in two experiments. Left, the tetrahedral rule assigns a larger positive correlation than the Born rule. Right, applying it to independent particles changes Alice's local probability when Bob splits his outcome. Dots mark $c_*=1/\sqrt2$. The plots are theoretical curves.}
+\label{fig:response}
+\end{figure}
+
+\section{The same four weights on independent particles}
+A difficulty appears before any experimental imperfections enter. Let Alice and Bob receive a product of two pure qubits. Alice measures in a fixed basis with reference weights $p,1-p$, where $p=(1+c)/2$. Bob can measure his particle in its eigenbasis or in an unbiased basis. In the first case only two joint outcomes have nonzero weight. In the second case there are four.
+
+\begin{prop}[Bell excess and a remote probability shift]\label{prop:identity}
+Suppose a rule is calibrated on binary weights, ignores padded zeros, and maps weight lists equivariantly under permutations, independently of how those weights arose. For uniform-marginal weights $(1+ab\,c)/4$, write $F(c)$ for the resulting correlation. On the product experiment the change in Alice's probability of $+$ is
+\begin{equation}
+ \Delta_A(c)=\frac{F(c)-c}{2}.
+ \label{eq:split}
+\end{equation}
+At the CHSH settings above, with the signed combination oriented to be positive for the reference state, $S_{\rm signed}-2\sqrt2=8\Delta_A(c_*)$.
+\end{prop}
+\begin{proof}
+In Bob's eigenbasis, Alice obtains $+$ with probability $p$. In the unbiased basis, the four weights are $p/2,p/2,(1-p)/2,(1-p)/2$. They are a permutation of the four Bell weights. The larger pair for $c>0$ now represents Alice's $+$ outcome instead of equal outcomes. Its total probability is $(1+F(c))/2$. The same labeling argument works for $c<0$. Subtracting $p$ proves \eqref{eq:split}. Reversing one local sign negates $F$, hence the signed Bell expression is $4F(c_*)$.
+\end{proof}
+
+For the tetrahedron, $p=3/4$ gives a jump from $0.75$ to $0.79161605$. At $c_*$ the jump is $0.04105307$. These are absolute changes in a probability. The observer can in principle infer the other setting by repeating measurements, without receiving the other observer's results. Taking the deterministic setting as the limit of almost aligned bases gives the same change. Thus a convention about zero weights cannot repair this continuous model.
+
+\paragraph{Largest shift for this split.}
+Let $a=2/\sqrt{3-s^2}>1$ and $g_a(c)=\tanh(a\,\atanh c)$. For $0<c<1$,
+\[
+ g_a'(c)=\frac{a(1-g_a^2)}{1-c^2},\qquad
+ g_a''(c)=\frac{2g_a'(c)}{1-c^2}(c-a g_a(c))<0 .
+\]
+Averaging preserves strict concavity. Also $F'(0)=4\arctan(\sqrt2)/\pi>1$, by substituting $s/\sqrt{3-s^2}$ in the integral for the slope. Hence $F(c)-c$ has a unique interior maximum. Solving $F'(c)=1$ gives $c\simeq0.59977215$ and $\Delta_A\simeq0.04333428$. The result rules out this universal rule if remote choices cannot signal. It does not exclude all alternatives to quantum mechanics. Related restrictions on modified probability rules have been studied in \cite{han,joshi}.
+
+\section{What remains consistent across experiments}
+
+\begin{prop}[Refining the remote alternatives]\label{prop:refine}
+Assume the same list-based hypotheses as in Proposition~\ref{prop:identity} at every finite dimension. Keep standard composition of amplitudes and allow arbitrary local unitaries. If Alice's probabilities are independent of Bob's choice of basis, the probability rule on every normalized list is the identity.
+\end{prop}
+\begin{proof}
+Choose a component $q_i=p$ of any finite distribution. The cases $p=0,1$ follow from zero exclusion and normalization. For the other cases prepare
+\[
+ \sqrt{p}\,|0\rangle_A|0\rangle_B+\sqrt{1-p}\,|1\rangle_A|1\rangle_B .
+\]
+Use a sufficiently large register for Bob. Initially Alice's probability of $0$ is $p$ by the binary rule. Bob may fix $|0\rangle_B$ and rotate $|1\rangle_B$ to the unit vector with components $\sqrt{q_j/(1-p)}$ on distinct orthogonal labels for $j\ne i$. The nonzero joint weights are now the original list, up to permutation. Alice's $0$ still corresponds to a single label. Its probability must remain $p$. Repeat for each $i$.
+\end{proof}
+
+The proof has a quantitative version. If binary calibration is accurate to $\delta$ in absolute probability and any such remote change is bounded by $\epsilon$, each output probability is within $\delta+\epsilon$ of its normalized weight. The proof uses one remote transformation for each component. A rule depending on which laboratory owns each label need not satisfy the list-based hypothesis. In particular, the argument does not derive quantum theory from no-signaling alone.
+
+\input{refinement}
+
+\subsection{A consistent construction from binary competition}
+There is a way to keep the geometric two-site comparison. Represent a group of alternatives with positive weights $w_i$ by its total score
+\[
+ T(I)=\log\!\sum_{i\in I}w_i .
+\]
+At each branch compare two disjoint groups with the binary logistic rule, then repeat inside the selected group using fresh randomness. The product of conditional probabilities along a path telescopes to $w_i/\sum_jw_j$. The result is independent of the branching order. This explains the difference between grouping alternatives and reusing one common geometric vector for all of them.
+
+For a single simultaneous comparison with additive shifts, the required difference law can also be identified. For arbitrary real scores $t_i$, let $w_i=e^{t_i}$. If the shifts $U_i$ are independent of the scores and ties have probability zero, winning by label 1 for all possible scores fixes their joint differences:
+\begin{equation}
+ \Pr(U_j-U_1\le z_j\ \text{for all }j>1)
+   =\frac{1}{1+\sum_{j>1} e^{-z_j}} .
+ \label{eq:difference}
+\end{equation}
+Indeed, choose $t_1-t_j=z_j$. Independent unit exponential clocks $L_i$ realize this law with $U_i=-\log L_i$, since the first clock among $L_i/w_i$ wins with probability proportional to $w_i$. This is the familiar Gumbel construction \cite{yellott}. Equation~\eqref{eq:difference} fixes the joint differences, leaving a common shift unidentifiable.
+
+\paragraph{A symmetry obstruction with only three labels.}
+For three alternatives the right side of \eqref{eq:difference} at $z_2=z_3=\log 2$ equals $1/2$. Both marginal distribution functions there equal $2/3$. Central symmetry of the difference vector would therefore require its distribution function at $(-\log2,-\log2)$ to be $1-2(2/3)+1/2=1/6$. The required value is $1/5$. Any centrally symmetric additive noise with logistic pair differences faces this obstruction, even without rotational symmetry. Independent Gumbel shifts evade it because their joint differences lack central symmetry.
+
+\subsection{A common language for several quantum calculations}
+The grouping law applies once the physical alternatives have been identified. It distinguishes three different inputs:
+\begin{itemize}
+\item In a grand canonical ensemble use $w_n=\exp[-n(E-\mu)/(kT)]$ for an independent mode. Summing over $n=0,1$ gives the Fermi mean $1/(e^x+1)$. Summing over all $n\ge0$ gives the Bose mean $1/(e^x-1)$ for $x=(E-\mu)/(kT)>0$. The allowed occupations are physical inputs.
+\item For indistinguishable paths leading to a single recorded outcome $i$, form $w_i=|\sum_r A_{ir}|^2$ before grouping mutually exclusive records. The cross terms require complex amplitude addition, which the score rule alone cannot provide.
+\item For a bipartite pure state use $w_{ab}=|\langle a,b|\psi\rangle|^2$. The same grouping operation now preserves local probabilities under remote changes of basis and yields the usual Bell correlations. Entanglement resides in the joint amplitudes.
+\end{itemize}
+This unifies the last probability calculation, given the inputs. It leaves state spaces, unitary evolution, interactions, statistics, masses and the measurement basis to physics. It is a consistency result, not a derivation of those inputs.
+
+\section{Comparison with published photon counts}
+Meraner et al.\ \cite{meraner} measured polarization-entangled photon pairs. Their Appendix C gives 16 sequential coincidence totals. For each pair of settings, let $N$ be the sum of the four projections and compute
+\[
+ E=(N_{++}-N_{+-}-N_{-+}+N_{--})/N.
+\]
+At nominal optical angles $0^\circ,45^\circ$ for Alice and $22.5^\circ,67.5^\circ$ for Bob, the singlet reference is $-\cos 2(\alpha-\beta)$. Table~\ref{tab:data} uses this sign convention. Relabeling outcomes converts it to the convention in Appendix~\ref{app:tetrahedron}.
+\begin{table}[htbp]
+\centering
+\caption{Reconstruction from Meraner et al., Table A2. Model columns describe ideal settings and a perfect singlet.}
+\label{tab:data}
+\begin{tabular}{crrrr}
+\toprule
+Settings & Coincidences & Observed $E$ & Born & Four scores\\
+\midrule
+00 & 6,145,454 & $-0.709792$ & $-0.707107$ & $-0.789213$\\
+01 & 6,128,730 & $+0.714408$ & $+0.707107$ & $+0.789213$\\
+10 & 6,175,964 & $-0.695131$ & $-0.707107$ & $-0.789213$\\
+11 & 6,152,291 & $-0.703449$ & $-0.707107$ & $-0.789213$\\
+\midrule
+$|S|$ & 24,602,439 & $2.822780$ & $2.828427$ & $3.156852$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The combination $|E_{00}-E_{01}+E_{10}+E_{11}|$ gives $2.82278003$. Under independent Poisson counting the propagated standard error is $\sqrt{\sum_{ij}(1-E_{ij}^2)/N_{ij}}=0.00057133$. We reproduce the published gap from the quantum limit. No data were collected for this note.
+
+The counts are much closer to the ideal quantum value. Nevertheless, these measurements used sequential projections. Identifying the reconstructed rates with simultaneous four-outcome probabilities requires stable preparation, fair sampling and equivalence of measurement contexts. The proposed rule is precisely sensitive to how outcomes are grouped. The comparison is a benchmark, not a direct exclusion at a number of standard deviations. Even the ideal Born column does not fit all the counts within shot noise. A free multiplicative contrast after computing each correlation could match the single aggregate $S$ with factors $0.9980$ for the Born curve and $0.8942$ for the geometric curve. Neither factor is an independent visibility measurement. The signaling objection does not rely on a detector model or these counts.
+
+\section{Two prospective angular null tests}
+The restricted family of unbiased correlations can be tested without treating the universal rule as viable. Set Alice's analyzer to zero and use a singlet. Define $C$ as the probability of opposite results minus the probability of equal results. Rotate Bob's linear polarization analyzer to the six physical angles $\theta_j=j\pi/6$ for $j=0,\ldots,5$. Define
+\begin{equation}
+ W_6=\frac16\sum_{j=0}^5(-1)^j C(\theta_j).
+ \label{eq:null}
+\end{equation}
+An ideal rotating polarization observable is a linear combination of two fixed Pauli observables with coefficients $\cos 2\theta$ and $\sin 2\theta$. Linearity of the trace then gives $C(\theta)=b+u\cos 2\theta+v\sin 2\theta$ with a possible constant background, for any fixed input state and linear readout. The six-point sum kills all three terms, even with a fixed angular offset. This holds for a correlation per trial. A setting-dependent denominator applied after discarding trials can spoil it.
+
+For the ideal singlet the proposed curve is instead $C(\theta)=F(\cos 2\theta)$. In particular
+\[
+ W_6=\frac{1-2F(1/2)}{3}=-0.0554880676\ldots .
+\]
+Thus the shape can be tested separately from an overall contrast. For an exploratory interpolation confined to these unbiased pairs let $C=b+V[(1-\lambda)c+\lambda F(c)]$, $c=\cos 2\theta$, $0\le\lambda\le1$. The offset describes readout. A bounded response requires $|b|+V\le1$ for $V\ge0$. The contribution to $W_6$ scales as $V\lambda$. With calibrated axes $[C(0)-C(\pi/2)]/2=V$. No tensor theorem predicts $\lambda$. The interpolation alone specifies neither other preparations nor dynamics.
+
+\input{harmonics}
+
+\paragraph{Experimental protocol.}
+Randomize settings independently of the herald. Fix the time windows before data collection. Both detector channels on each side must be active in each trial. Count every herald once, recording $-ab$ for two valid outcomes and zero for a missing or ambiguous outcome. Publish these rates. Treat erasure as thinning after the modeled measurement, with no extra outcome in the competition. For the ideal comparison assume unit detection. Independent, angle-invariant local erasure multiplies the correlation by a constant. Verify that approximation using reference states and efficiency measurements. Check retardance, angular encoder errors, setting-dependent loss, source drift, background subtraction, multiple pairs and detector recovery. Repeat with the two laboratories interchanged and with different fluxes. A six-point filter aliases some higher harmonics. A denser scan is needed to diagnose a nonzero result.
+
+With $n$ independent trials per angle and recorded product bounded by one, $\mathrm{SE}(W_6)\le 1/\sqrt{6n}$. At unit contrast a nominal five-standard-error separation of the two means requires about $1{,}354$ trials per angle by this conservative variance estimate. This is a scale estimate, not a discovery criterion or a power analysis. Calibration errors do not disappear with more counts. For the ten-angle contrast the analogous estimate is 317,921 per angle. Both estimates scale as the inverse square of the retained contrast. The published four settings measure neither witness.
+
+\section{Conclusion}
+The unmodified tensor theorem describes a capacity optimization. The proposed universal detector interpretation succeeds in isolation on every two-outcome measurement yet fails on product states. This failure can be quantified with the same function that controls the Bell excess. Resolving alternatives consistently restores the standard probability rule under explicit assumptions. A physical theory departing from it must explain which assumption fails and how causal consistency is retained. No new particle, force or unifying dynamics follows from this calculation.
+
+\paragraph{Disclosure and reproducibility.}
+This AI-assisted exploratory manuscript was generated with OpenAI Codex at the repository owner's request. It reports no original laboratory measurements. The mathematical deductions have not undergone independent peer review or formal verification. The input theorem is used as stated, without rebuilding the surrounding formalization. The probability calculations can also be checked directly from the specified random vector, independently of the tensor theorem. Code, source-row mapping, numerical results and manuscript source accompany this version. No claim of literature priority is made.
+\clearpage
+\appendix
+\input{derivation}
+
+
+\section{Numerical checks}
+The primary code puts $s=\tan u$ in \eqref{eq:response}, then uses adaptive quadrature on $[0,\pi/4]$. An independent implementation integrates over directions in three dimensions. If $R=\|Z\|$ and $f(r)=e^{-r}/(1+e^{-r})^2$, the conditional density of a coordinate given $R$ is uniform on $[-R,R]$. Differentiating the resulting marginal gives the radial density $-2rf'(r)$. Thus
+\[
+ \Pr(R\le r)=\tanh(r/2)-2rf(r).
+\]
+For a direction $n$ on the unit sphere, the negative group's noise advantage per unit radius is $w=-n_1/\sqrt2+(|n_3|-|n_2|)/2$. For $c>0$ a negative winner at $c=0$ changes to positive when $w>0$ and $R<t/w$, where $t=\log[(1+c)/(1-c)]$. Integrating twice that flip probability gives $F(c)$. Gaussian quadrature over the two angles with 128 nodes per angle gives $0.789212924273$ at $c_*$, consistent with the one-dimensional calculation. Accuracy here is numerical, not experimental precision.
+
+\begin{thebibliography}{10}\small
+\bibitem{atg}
+OpenAI. \emph{Arithmetic tensor geometry}. December 11, 2026 edition, Theorem B.1 and Appendix B.4.
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7462-L7480}{Theorem source} and
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7766-L7807}{logistic construction}.
+\bibitem{yellott}
+J. I. Yellott, Jr. The relationship between Luce's Choice Axiom, Thurstone's Theory of Comparative Judgment, and the double exponential distribution. \emph{J. Math. Psychol.} \textbf{15}, 109--144 (1977). \doi{10.1016/0022-2496(77)90026-8}.
+\bibitem{chsh}
+J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt. Proposed experiment to test local hidden-variable theories. \emph{Phys. Rev. Lett.} \textbf{23}, 880--884 (1969). \doi{10.1103/PhysRevLett.23.880}.
+\bibitem{tsirelson}
+B. S. Cirel'son. Quantum generalizations of Bell's inequality. \emph{Lett. Math. Phys.} \textbf{4}, 93--100 (1980). \doi{10.1007/BF00417500}.
+\bibitem{pr}
+S. Popescu and D. Rohrlich. Quantum nonlocality as an axiom. \emph{Found. Phys.} \textbf{24}, 379--385 (1994). \doi{10.1007/BF02058098}.
+\bibitem{han}
+Y. D. Han and T. Choi. Limits on quantum probability rule by no-signaling principle (2012). \href{https://arxiv.org/abs/1208.2814}{arXiv:1208.2814}.
+\bibitem{joshi}
+K. S. Joshi, R. Srikanth and U. Sinha. Violation of no signaling in higher order quantum measure theories. \emph{Int. J. Quantum Inf.} (2016). \doi{10.1142/S0219749916500246}.
+\bibitem{hyers}
+D. H. Hyers. On the stability of the linear functional equation. \emph{Proc. Natl. Acad. Sci. USA} \textbf{27}, 222--224 (1941). \doi{10.1073/pnas.27.4.222}.
+\bibitem{gleason}
+A. M. Gleason. Measures on the closed subspaces of a Hilbert space. \emph{J. Math. Mech.} \textbf{6}, 885--893 (1957). \doi{10.1512/iumj.1957.6.56050}.
+\bibitem{meraner}
+S. Meraner, R. J. Chapman, S. Frick, R. Keil, M. PrilmÃ¼ller and G. Weihs. Approaching the Tsirelson bound with a Sagnac source of polarization-entangled photons. \emph{SciPost Phys.} \textbf{10}, 017 (2021). \doi{10.21468/SciPostPhys.10.1.017}. Counts from \href{https://arxiv.org/pdf/2008.01575v2\#page=9}{Table A2, Appendix C}.
+\bibitem{vv}
+A. Valentini and M. Varma. Toward a test of the Born rule in high-energy collisions. \emph{Phys. Rev. D} \textbf{112}, 112024 (2025). \doi{10.1103/4llk-pt1j}.
+\end{thebibliography}
+\end{document}

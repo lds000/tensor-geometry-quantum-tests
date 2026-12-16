@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.ruff_cache/
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.synctex*
+*.toc
+*.xdv
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db

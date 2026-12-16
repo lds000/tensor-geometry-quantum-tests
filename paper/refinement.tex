@@ -1,0 +1,18 @@
+\subsection{Removing the binary calibration assumption}
+The preceding argument admits a stronger form. The inputs in this section are complex Hilbert-space amplitudes. Use $x=|a|^2$ as a coordinate on a normalized ray, without assuming it is a probability. Keep the usual tensor product and remote rotations, and require a normalized, permutation-equivariant probability map of these coordinates alone. Adding or removing zero coordinates has no effect and they never win. Drop the assumption that an isolated binary response is calibrated.
+
+\begin{prop}[Stability under remote refinement]\label{prop:stability}
+Suppose changing the remote basis in any experiment of Proposition~\ref{prop:refine} changes Alice's local probability by at most $\epsilon$. Then each component of the probability map differs from its squared amplitude by at most $4\epsilon$, in every finite dimension. In particular, exact no-signaling implies the Born rule within this class without any binary calibration.
+\end{prop}
+\begin{proof}
+Let $g(x)$ be the first probability on the list $(x,1-x)$. By the assumptions $g(0)=0$, $g(1)=1$ and $g(1-x)=1-g(x)$. The same remote rotation shows that the output on any component $x$ differs from $g(x)$ by at most $\epsilon$. Apply this separately to all three coordinates of $(x,y,1-x-y)$. Normalization gives
+\[
+  |g(x)+g(y)-g(x+y)|\le3\epsilon,\qquad x,y\ge0,\quad x+y\le1 .
+\]
+Write $d(x)=g(x)-x$. Then $d(0)=d(1)=0$ and $d(1-x)=-d(x)$. For $x+y>1$ apply the inequality to $1-x$ and $1-y$. Thus on the circle $\R/\mathbb{Z}$, the periodic extension satisfies
+\[
+ |d(x)+d(y)-d((x+y)\bmod 1)|\le3\epsilon.
+\]
+Iterating yields $|n d(x)-d(nx\bmod1)|\le3(n-1)\epsilon$. Since $|d|\le1$, division by $n$ and passage to the limit give $|d(x)|\le3\epsilon$. The componentwise result follows by adding the first $\epsilon$.
+\end{proof}
+This elementary stability argument is related to the approximate additive equation \cite{hyers}. It addresses a narrower class than general probability assignments to subspaces \cite{gleason}. In particular it assumes that the same amplitude list gives the same probabilities across experimental contexts and that the allowed remote rotations already have Hilbert-space geometry. The bound concerns all such rotations and preparations. A finite experimental sample alone cannot certify that uniform premise.
