@@ -6,6 +6,10 @@ Research preprint · Version 3.0 · 16 December 2026 · AI-assisted · Not peer 
 
 [Full paper, 23 pages](interaction/main.pdf) · [Choose your reading level](reading-levels/) · [Download all six PDFs](https://github.com/lds000/tensor-geometry-quantum-tests/releases/download/v3.0.0/gravity-reading-editions.zip) · [Release notes](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0)
 
+**[Research companion 3.1 · Absolute shtukas and a test of gauge spectra](shtukas/)** · [Seven-page PDF](shtukas/main.pdf)
+
+Can all local comparisons agree while a round trip changes what we observe? We review the public material on absolute shtukas and test that question in a separate gauge model. A twist changes the mass spectrum at zero local background energy. Four measurements can rule out a common generator. The companion explains what would be needed to test the proposed link to primes.
+
 ## One question, six ways to read it
 
 Can comparing what arrives along different paths help us explain how gravity and electric forces work?

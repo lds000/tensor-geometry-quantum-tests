@@ -1,0 +1,443 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.88in,bottom=0.96in,left=1.03in,right=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype}
+\definecolor{navy}{HTML}{152D41}
+\definecolor{teal}{HTML}{006D66}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+  pdftitle={What can a closed comparison reveal? Absolute shtukas and a test of gauge spectra},
+  pdfauthor={lds000 research repository}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\topline}[1]{\noindent{\sffamily\small\bfseries\color{teal} QUANTUM FOUNDATIONS\hfill #1 \quad 3.1}\\[-2pt]{\color{teal}\rule{\linewidth}{0.6pt}}\par}
+\newtheorem{prop}{Proposition}
+\newtheorem{theorem}[prop]{Theorem}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\emergencystretch=1.6em
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\color{navy}
+\topline{RESEARCH COMPANION}
+\vspace{8pt}
+\noindent{\LARGE\bfseries What can a closed comparison reveal?\par}
+\vspace{3pt}
+\noindent{\large Absolute shtukas and a test of gauge spectra\par}
+\vspace{8pt}
+\noindent{\small\href{https://github.com/lds000/tensor-geometry-quantum-tests/tree/v3.1.0/shtukas}{\texttt{lds000 / tensor-geometry-quantum-tests}}
+\hfill 16 December 2026}\\
+{\small AI-assisted research note \hfill Exploratory work, not peer reviewed}
+
+\section*{The question in plain language}
+Three laboratories can each agree with their immediate neighbor about how to
+translate a signal. Send the signal all the way around the triangle. Does it
+come back unchanged? If the answer is no, can a measurement of particle
+masses reveal the difference?
+
+In one model, yes. A twist around the triangle can change the number of
+massless types of vibration from four to two while leaving all local
+background energy densities zero. We derive a formula for the probability
+of failing to recover an entangled state using the masses of the twelve vector
+modes. We then use four such probabilities to check whether two transformations
+commute. The calculations use ordinary quantum theory and a specific model of
+interactions. No laboratory particle has been identified with a mode in this model.
+
+\section*{What is public about absolute shtukas?}
+On 7 December 2026, Levent Alp\"oge announced work with an anonymous
+collaborator and Claude. Item 6 in
+\href{https://x.com/__alpoge__/status/2130080183470411888}{his announcement}
+describes “a plausible candidate notion of absolute shtuki.”
+In his \href{https://mathoverflow.net/a/519575}{14 December update},
+Peter Scholze reported that Alp\"oge had told him the definition was absent
+from the released Lean material. Scholze understood the intended object as
+a proposed shtuka over $\operatorname{Spec}\mathbb Z$.
+We could not locate a public technical definition by Alp\"oge as of 16 December.
+This review covers the announcement, existing definitions and Scholze's proposal.
+
+Alp\"oge's \href{https://alpo.ge/statements_only.tar.gz}{statement archive}
+contains 41 targets. Andrew Sutherland reports
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{independent checks}
+for all 41 in a readable edition of the Lean proofs. Those checks concern
+the specified statements. We have not rerun them. They supply no verification
+of an omitted definition or of the physics below.
+
+\paragraph{Where the word “shadow” came from.}
+In \href{https://www.scientificamerican.com/article/anthropic-employee-claims-to-have-toppled-several-of-maths-most-famous-problems/}{an interview with Joseph Howlett},
+H\'ector Pasten explicitly offered a guess that whole numbers might be a shadow
+of a richer object. Alp\"oge's separate
+\href{https://alpo.ge/remark.pdf}{Riemann note} also speaks of shadows of a
+problem. We use a precise question inspired by the metaphor. Which distinctions
+disappear when we retain only local measurements?
+
+The separate \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L4977-L4982}{arithmetic tensor geometry manuscript}
+defines a shadow of a circuit output as a value matching its reductions in
+every finite quotient at a specified precision. The useful parallel is the
+demand for \emph{one} object consistent with all observations. This definition
+does not identify that object with a shtuka or a quantum state.
+
+\newpage
+\topline{NUMBER THEORY}
+\section{What actually returns in a shtuka?}
+Start with a smooth projective curve $X$ over the finite field $\mathbb F_q$.
+A rank $d$ shtuka in the simplest global setting uses a vector bundle $E$
+on $X\times S$ and specified maps $x_i:S\to X$. Their graphs are called
+\emph{legs}. On the complement of the legs, one has a comparison
+\[
+ \tau:\sigma^* E\xrightarrow{\;\sim\;}E,\qquad
+ \sigma=\mathrm{id}_X\times\mathrm{Frob}_{q,S}.
+\]
+Frobenius raises coefficients on the base $S$ to their $q$th powers. The
+curve coordinate stays fixed. At the legs the comparison may have zeros
+or poles. See \href{https://arxiv.org/abs/2411.10248}{Yun, \S2.3.2}
+with the inverse arrow, and
+\href{https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf}{Scholze and Weinstein, Def.~1.1.1}.
+
+For $S=\operatorname{Spec}\mathbb F_{q^e}$ we have $\sigma^e=1$.
+Working rationally, or away from all shifted legs, form the return
+\[
+ \Pi=\tau\circ \sigma^*\tau\circ\cdots\circ(\sigma^*)^{e-1}\tau.
+\]
+This is the Frobenius quasi-endomorphism of
+\href{https://arxiv.org/abs/1810.11941}{Arasteh Rad and Hartl, Def.~3.1}.
+In a chosen frame its matrix is $A\sigma(A)\cdots\sigma^{e-1}(A)$.
+A change $A\mapsto B^{-1}A\sigma(B)$ cancels the intermediate factors of $B$,
+leaving $\Pi\mapsto B^{-1}\Pi B$. Its characteristic polynomial survives
+every frame change.
+
+\paragraph{A small example.}
+Take the trivial line bundle over the projective line and use the rational
+function $A(z)=(z-a)/(z-b)$ for distinct $a,b\in\mathbb F_{q^e}$.
+The return is
+\[
+ \Pi(z)=\prod_{j=0}^{e-1}\frac{z-a^{q^j}}{z-b^{q^j}}.
+\]
+If $b=a^q$ the factors cancel cyclically and $\Pi=1$ despite the zero
+and pole in each step. Thus even the whole return can forget the locations
+of individual modifications. Keeping those locations is extra information.
+
+\subsection*{What changes over the integers?}
+There is a developed \href{https://arxiv.org/abs/1712.03708}{local $p$-adic
+theory} at a chosen prime. In
+\href{https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf}{Lecture IX, pp.~85--86},
+Scholze sketches a global geometry with bundles compatible with a scaling
+action. In a related construction, rescaling a norm by its $p$th power is
+identified with the identity via Frobenius on a particular subspace for $p$.
+The period in the additive scaling parameter is $\log p$ on that subspace.
+
+These periods live on different subspaces. A continuous scalar on the real
+line having both $\log 2$ and $\log 3$ as periods would be constant, since
+their integer combinations are dense. No physical time unit, complex inner
+product or particle Hamiltonian follows. Even a finite orbit on the base need
+not give a finite-order return on a fiber. We carry only the idea of a
+frame-independent return into the next calculation.
+
+\newpage
+\topline{GAUGE INTERACTIONS}
+\section{How a comparison cost can generate masses}
+The following is a separate physical construction. There is no assumed map
+from finite-field coefficients to complex amplitudes. In particular, we
+\emph{postulate} a positive inner product, unitary transport and a choice of
+dynamics. The useful structural analogy is that intermediate frame choices
+cancel in a closed product.
+
+Consider $n\ge3$ sites in a ring. Each has a $d$-dimensional complex record
+space and a local $U(d)$ gauge field $A_j$. Write $U_j$ for a unitary link
+from $j$ to $j+1$, with indices taken modulo $n$. Changing local frames by
+$g_j$ gives
+\[
+ U_j\mapsto g_{j+1}U_jg_j^{-1},\qquad
+ W=U_{n-1}\cdots U_0\mapsto g_0Wg_0^{-1}.
+\]
+$W$ is the holonomy, the transformation seen by a signal that travels once
+around the ring.
+
+\paragraph{One link and one short step.}
+Use the comparison rule of our
+\href{https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v3.0.0}{third study}.
+Let $L_j=I-i\epsilon A_j(v)+O(\epsilon^2)$ compare records along a short
+spacetime step from $x$ to $x+\epsilon v$ at site $j$. Cross the link before
+or after the step. With a calibrated two-path interferometer and an
+unpolarized input, the probability at the nominally dark output is
+\[
+ p_j=\frac{\norm{L_{j+1}U_j(x)-U_j(x+\epsilon v)L_j}^2}{4d},
+ \qquad \norm{B}^2=\tr(B^\dagger B).
+\]
+Expanding both paths gives
+\[
+ \lim_{\epsilon\to0}\frac{4p_j}{\epsilon^2}
+   =\frac{\norm{D_v U_j}^2}{d},\qquad
+ D_v U_j=\partial_v U_j+iA_{j+1}(v)U_j-iU_j A_j(v).
+\]
+The small-error cost $-\log(1-p_j)$ gives the same limit.
+
+\paragraph{The dynamical assumption.}
+Take equal canonical gauge kinetic terms. Give each link a positive stiffness
+multiplying its covariant kinetic term, with Lorentz contraction in the action.
+Assume no link potential or other mass mixing. For constant links and $A_j=0$,
+all local field strengths, covariant link derivatives and classical background
+energies vanish for every $W$. Perturb a vector component at site $j$ by a
+Hermitian $X_j$. The quadratic mass form, absorbing common normalizations
+and couplings into $w_j>0$, is
+\begin{equation}
+ \avg{X,M^2 X}=\sum_{j=0}^{n-1}w_j\norm{X_{j+1}-U_j X_j U_j^\dagger}^2 .
+ \label{eq:form}
+\end{equation}
+Indeed, multiply the linearized link derivative on the right by $U_j^\dagger$.
+The comparison rule motivates this term. It cannot fix its coefficient or
+exclude other allowed terms. All results here concern the tree-level spectrum.
+
+\paragraph{Precedent.}
+This is dimensional deconstruction. Arkani-Hamed, Cohen and Georgi derived
+the \href{https://arxiv.org/abs/hep-th/0104005}{circular spectrum} and
+\href{https://arxiv.org/abs/hep-ph/0105239}{its Wilson-line shifts, Eqs.~2.9--2.11},
+including cancellations in low moments. A related
+\href{https://arxiv.org/abs/2212.07049}{heat trace of a twisted circle}
+appears in Kan and Shiraishi, Eq.~2.11. We make no priority claim.
+
+\newpage
+\topline{SPECTRAL TEST}
+\section{When does a mass measurement see the loop?}
+Let $\Tr$ count the $nd^2$ real generator slots, including zero masses, once
+each. Spacetime polarizations are excluded. Write $\tr$ for the fundamental
+$d$-dimensional trace. Use the real trace inner product on Hermitian matrices.
+
+\begin{theorem}[First moment sensitive to the return]
+For equal $w_j=\mu^2$, $\mu>0$, and eigenvalues $e^{i\theta_a}$ of $W$, the squared masses are
+\[
+ m^2_{\ell ab}=4\mu^2\sin^2\!\left(\frac{2\pi\ell+\theta_a-\theta_b}{2n}\right),
+ \qquad 0\le\ell<n,\quad 1\le a,b\le d .
+\]
+For $1\le k\le n$ the associated moments are
+\begin{equation}
+ \Tr (M^2)^k=n\mu^{2k}
+ \left[d^2\binom{2k}{k}+\mathbf{1}_{k=n}\,2(-1)^n|\tr W|^2\right].
+ \label{eq:moment}
+\end{equation}
+For arbitrary positive $w_j$, subtract the trace at identity links with the
+same weights. This difference is zero for $k<n$ and at $k=n$ is
+\begin{equation}
+ 2(-1)^n n\left(\prod_j w_j\right)(|\tr W|^2-d^2).
+ \label{eq:weighted}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $(SX)_{j+1}=U_j X_j U_j^\dagger$. This orthogonal shift gives
+$M^2=\mu^2(2I-S-S^{-1})$ at equal weights.
+Change frames so that all links except the last are identity. Then $S^n$
+acts on each site by conjugation by $W$. On complexifying the Hermitian
+space, the matrix units in an eigenbasis of $W$ have conjugation eigenvalues
+$e^{i(\theta_a-\theta_b)}$. Each associated cyclic shift has all $n$th roots
+of that eigenvalue, giving the stated masses.
+
+The constant coefficient of $(2-z-z^{-1})^k=(1-z)^k(1-z^{-1})^k$
+is $\sum_j\binom{k}{j}^2=\binom{2k}{k}$. Its outer coefficients are
+$(-1)^k$. A shift has zero trace unless its exponent is divisible by $n$.
+At $\pm n$ its trace is $n\sum_{a,b}e^{i(\theta_a-\theta_b)}=n|\tr W|^2$.
+This proves \eqref{eq:moment}.
+
+For unequal weights expand the trace as walks starting and ending at the same
+site. A diagonal step is scalar, and opposite traversals cancel their
+transport. A walk of fewer than $n$ steps cannot wind. At length $n$ only
+the two full circuits from each site wind, each with coefficient
+$(-1)^n\prod_j w_j$. Subtracting the identity case gives \eqref{eq:weighted}.
+\end{proof}
+
+\paragraph{What stays hidden?}
+By \eqref{eq:form} a zero mode transports a Hermitian matrix commuting
+with $W$. Thus eigenvalue multiplicities $r_i$ give $\sum_i r_i^2$ zero modes.
+Every mass is blind to the overall phase. For example $W=I$ and $W=-I$
+have identical spectra, yet a coherent path reference distinguishes them.
+
+Let $q_\alpha$ be the dark output probability for relative transport
+$e^{-i\alpha}W$. Then $1-2q_\alpha=\operatorname{Re}(e^{-i\alpha}\tr W/d)$.
+Thus $q_0$ switches from zero to one in the example. Two settings recover
+the invariant in \eqref{eq:moment} via
+$(1-2q_0)^2+(1-2q_{\pi/2})^2=|\tr W|^2/d^2$.
+
+\newpage
+\topline{MEASUREMENT}
+\section{A triangle and an entangled pair}
+Prepare the invariant reference state
+$\Omega=d^{-1/2}\sum_a |a\rangle\otimes|\bar a\rangle$ in the fundamental
+space and its complex conjugate. Carry the first member once around the ring,
+keep the other at the starting site and project back onto $\Omega$. The
+probability of failing this return test is
+\[
+ P=1-|\langle\Omega|(W\otimes I)|\Omega\rangle|^2
+   =1-\frac{|\tr W|^2}{d^2}.
+\]
+It is insensitive to overall phase. This is a different measurement from
+the dark output on page 3, which uses a second path as a phase reference.
+
+For $n=3$, $d=2$, equal weights and $W$ proportional to
+$\operatorname{diag}(1,e^{i\phi})$, we have $P=\sin^2(\phi/2)$.
+Average over all twelve slots. Equation \eqref{eq:moment} gives
+\[
+ \avg{m^2}=2\mu^2,\quad \avg{m^4}=6\mu^4,\quad
+ \avg{m^6}=(18+2P)\mu^6.
+\]
+Eliminating the unknown scale gives two checks on independent measurements.
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\avg{m^4}}{\avg{m^2}^2}=\frac32,\qquad
+ P=4\frac{\avg{m^6}}{\avg{m^2}^3}-9 .}
+ \label{eq:loss}
+\end{equation}
+
+\noindent\includegraphics[width=\textwidth]{spectrum.png}
+\par\noindent{\small\textbf{Figure 1.} Left, dashed branches are unchanged.
+Solid branches move with the twist. Overlapping modes are drawn once.
+Right, the line uses the entangled state and the dots use the full mass
+matrix. These are calculations, with no experimental data.}
+
+\begin{center}\small
+\begin{tabular}{cclcc}
+\toprule
+$\phi$ & $P$ & $m^2/\mu^2$ with multiplicity & Zero modes & $\avg{m^6}/\mu^6$\\
+\midrule
+$0$ & 0 & $0\ (\times4),\ 3\ (\times8)$ & 4 & 18\\
+$\pi$ & 1 & $0\ (\times2),\ 1\ (\times4),\ 3\ (\times4),\ 4\ (\times2)$ & 2 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent A simulator could infer $m^2$ from squared normal frequencies at
+zero spatial momentum after calibrating the kinetic terms. A separate
+two-level probe must implement the same links. Disagreement beyond errors
+challenges the equal-link model or the calibration. Missing a mode, unequal
+weights or further interactions can invalidate \eqref{eq:loss}. A numerical
+diagonalization alone tests our arithmetic, not nature.
+
+\newpage
+\topline{ARITHMETIC HYPOTHESIS}
+\section{Can the prime labels share one clock?}
+Inspired by the separate periods on page 2, impose an additional hypothesis
+on a family of loops with a common reference frame. Assign positive integer
+labels $s$ in advance and assume a fixed Hermitian two-level generator $H$,
+with eigenvalue difference $\Delta$, so that
+\begin{equation}
+ W_s=\exp(iH\log s),\qquad
+ P_s=\sin^2\!\left(\frac{\Delta\log s}{2}\right),\qquad
+ c_s=1-2P_s=\cos(\Delta\log s).
+ \label{eq:clock}
+\end{equation}
+Here $\log s$ is a dimensionless sampling parameter. This physical hypothesis
+is ours. Neither the established shtuka theory nor Scholze's construction
+requires it. A valid test would need an independent way to identify the
+labels, without choosing them to match observed frequencies.
+
+\begin{prop}[Exact recovery and a finite-precision obstruction]
+Within \eqref{eq:clock}, exact losses at any three distinct primes determine
+$|\Delta|$. Two primes can give multiple answers. With no upper bound on
+$|\Delta|$, the prime-only predictions are dense in the unit cube for any
+fixed finite list of distinct primes.
+\end{prop}
+\begin{proof}
+Suppose two rates give the same data. At each prime $p$ we must have
+$(\Delta'-\epsilon_p\Delta)\log p=2\pi k_p$ for a sign $\epsilon_p$
+and an integer $k_p$. Two of the three signs agree. If their common
+difference were nonzero, the ratio of the two prime logs would be rational,
+contrary to unique factorization. Thus $\Delta'=\pm\Delta$.
+
+At two primes the rates $\pi(1/\log 2\pm1/\log 3)$ agree in cosine at
+both labels. For the density claim, a zero integer linear combination of
+distinct prime logs would give a product of prime powers equal to one.
+Only the zero vector does so. By the continuous Kronecker density theorem,
+the real line $\Delta(\log p_1,\ldots,\log p_r)$ modulo $2\pi$ is dense
+in the torus. The continuous coordinate map $x\mapsto(1-\cos x)/2$
+takes the torus onto the full cube.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$|\Delta|$ & $P_2$ & $P_3$ & $P_5$ & $P_6$\\
+\midrule
+7.391961 & 0.300087 & 0.631880 & 0.107924 & 0.110663\\
+1.672759 & 0.300087 & 0.631880 & 0.950356 & 0.994795\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent These rates give dramatically different results at the held-out
+labels. Yet a free, arbitrarily large rate can approximate any finite list
+of noisy \emph{prime} readings. Products such as $6$ are different. Their
+phases add, so even in the closure of the prediction set some restrictions
+remain. Indeed, this closure for a finite list of products is exactly the
+image obtained by giving each underlying prime an arbitrary angle and
+adding angles with multiplicities. The angle map is continuous and its
+domain is a compact torus. A finite-precision test of the specific
+logarithmic rate therefore needs an independent scale bound or other
+information beyond these labels.
+
+\paragraph{A conditional prediction.}
+If an independent calibration establishes $|\Delta|\le\pi/\log 2$,
+then $P_2$ fixes the branch and
+$P_5=\sin^2[(\log 5/\log 2)\arcsin\sqrt{P_2}]$.
+For example, $0.29\le P_2\le0.31$ requires $0.9386\le P_5\le0.9607$
+with bounds rounded outward. The argument stays in $[0,\pi/2]$ on this
+interval. A disjoint measured interval at label 5 would challenge the
+bounded model, even for commuting loops. These numbers are hypothetical.
+
+\newpage
+\topline{FALSIFICATION}
+\section{A four-loop test that survives the ambiguity}
+In a common two-dimensional space take $A=W_2$ and $B=W_3$. Physically
+concatenate the operations to form $W_6=BA$ and $W_{12}=BA^2$. These are
+ordered products, even when the operations fail to commute. Use
+$c_s=1-2P_s$ for each of the four returns. No shared generator is assumed
+in the following identity.
+
+\begin{prop}[A commutator from four return probabilities]
+For any pair $A,B\in U(2)$ with the above compositions,
+\begin{equation}
+ \boxed{\displaystyle D=2c_2c_6-c_{12}-c_3
+      =\tfrac12\norm{AB-BA}^2 .}
+ \label{eq:witness}
+\end{equation}
+In particular, a strictly positive value rules out \eqref{eq:clock}.
+\end{prop}
+\begin{proof}
+Remove overall phases to put $A,B$ in $SU(2)$. Both sides are unchanged.
+Let $x=\tr A$, $y=\tr B$ and $z=\tr(BA)$. The traces are real,
+$\tr(BA^2)=xz-y$ by Cayley--Hamilton, and $c=(\tr W)^2/2-1$ for an
+$SU(2)$ return. Substitution gives
+\[
+ D=4-x^2-y^2-z^2+xyz=2-\tr(ABA^{-1}B^{-1}).
+\]
+The last step is the \href{https://arxiv.org/abs/0901.1404}{Fricke trace
+identity, Goldman, Eq.~2.2.8}. Expanding the squared norm gives the result.
+\end{proof}
+
+\paragraph{Why use four measurements?}
+The cosine addition law alone requires
+$(c_6-c_2c_3)^2=(1-c_2^2)(1-c_3^2)$.
+But take $A=(I+i\sqrt2\,\sigma_x)/\sqrt3$ and
+$B=(I+i\sqrt2\,\sigma_z)/\sqrt3$ with Pauli matrices $\sigma_x,\sigma_z$.
+Then $c_2=c_3=-1/3$ and $c_6=-7/9$ pass this three-label check, yet
+$D=16/9$. A simpler example, $A=i\sigma_x$ and $B=i\sigma_z$, gives
+$P_2=P_3=P_6=P_{12}=1$ and $D=4$.
+
+\paragraph{An experiment with a rejection rule.}
+Fix both operations and their composition order before taking data. Measure
+each loss with a fresh entangled pair on every trial. For independent
+Bernoulli trials, $N$ per setting, Hoeffding's bound and a union bound give
+simultaneous absolute errors at most
+$\eta=\sqrt{\log(8/\alpha)/(2N)}$ in all four losses with confidence
+at least $1-\alpha$. Since $|c_s|\le1$, the error in $D$ is then at most
+$12\eta$. Reject the commuting model if $\widehat D>12\eta$.
+At $N=1000$ and $\alpha=0.05$, the threshold is just under $0.605$.
+Systematic preparation and gate errors require their own bounds.
+
+\paragraph{What a pass means.}
+Exact $D=0$ establishes commutation for these matrices. Commuting matrices
+can still have unrelated phases. A pass cannot identify an arithmetic origin,
+supply gravity, or imply a new elementary particle. The useful lesson is
+that a model of information sharing needs data about closed routes as well
+as local costs. The \href{https://github.com/lds000/tensor-geometry-quantum-tests/tree/v3.1.0/shtukas}{source, numerical checks and reproduction guide}
+accompany this note.
+\end{document}
