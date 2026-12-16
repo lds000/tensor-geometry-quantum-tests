@@ -1,20 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the specific study and version used. The collected volume preserves the original papers. Study 4 and the cumulative reading editions accompany this release."
+message: "Please cite the specific study and version used. The collected volume preserves the original papers. Study 5 and its reading editions accompany this release."
 type: software
 title: "Tensor geometry and quantum tests"
 authors:
   - name: "lds000 research repository"
     website: "https://github.com/lds000"
-version: "4.0.0"
+version: "5.0.0"
 date-released: 2026-12-16
 repository-code: "https://github.com/lds000/tensor-geometry-quantum-tests"
-url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v4.0.0"
-abstract: "Four AI-assisted research studies, an arithmetic companion, cumulative reading editions and numerical checks on information, quantum dynamics, gravity and gauge spectra."
+url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v5.0.0"
+abstract: "Five AI-assisted research studies, an arithmetic companion, reading editions and checks on information, quantum dynamics, gravity, gauge spectra and unification."
 preferred-citation:
   type: report
-  title: "Can particle masses reveal the symmetry of a quantum network?"
+  title: "Can a shared information rule select the forces and their strengths?"
   authors:
     - name: "lds000 research repository"
   year: 2026
-  version: "4.0.0"
-  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v4.0.0"
+  version: "5.0.0"
+  url: "https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v5.0.0"

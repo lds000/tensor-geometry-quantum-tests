@@ -1,5 +1,6 @@
 """Make the archival PDF with an interactive contents page and local destinations."""
 
+import argparse
 from io import BytesIO
 from pathlib import Path
 
@@ -43,7 +44,15 @@ PARTS = [
 ]
 
 
-def cover(starts):
+STUDY_FIVE = (
+    "unification",
+    "05",
+    "Can one rule select the forces and their strengths?",
+    "A memory constraint, an anomaly calculation and a test of Newton's constant",
+)
+
+
+def cover(starts, parts, version):
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792), invariant=True)
     ink = HexColor("#152D41")
@@ -61,14 +70,16 @@ def cover(starts):
 
     bold = "Helvetica-Bold"
     label(54, 738, "QUANTUM FOUNDATIONS", 10, bold, teal)
-    label(410, 738, "COLLECTED PAPERS    4.0", 10, bold, teal)
+    label(410, 738, f"COLLECTED PAPERS    {version}", 10, bold, teal)
     line(722)
     label(54, 671, "What can shared", 35, bold)
     label(54, 630, "information explain?", 35, bold)
     label(
         55,
         594,
-        "From the probabilities of a photon detector to the symmetry of two loops",
+        "From photon detection to the strengths of the forces"
+        if version == "5.0"
+        else "From the probabilities of a photon detector to the symmetry of two loops",
         14,
         "Times-Italic",
         teal,
@@ -81,14 +92,15 @@ def cover(starts):
     )
     label(55, 532, "The numbers at right refer to pages in this volume.", 11)
     regions = []
-    for index, (_, code, title, subtitle) in enumerate(PARTS):
-        y = 477 - index * 71
+    for index, (_, code, title, subtitle) in enumerate(parts):
+        spacing = 59 if version == "5.0" else 71
+        y = 477 - index * spacing
         line(y + 26)
         label(55, y, code, 12, bold, teal)
         label(105, y, title, 15, bold)
         label(105, y - 19, subtitle, 10.8)
         label(531, y, str(starts[index] + 1), 13, bold, teal)
-        regions.append(pdf.Rect(54, 792 - y - 24, 558, 792 - y + 42))
+        regions.append(pdf.Rect(54, 792 - y - 24, 558, 792 - y + spacing - 29))
     line(151)
     label(
         55,
@@ -108,17 +120,19 @@ def cover(starts):
     return buf.getvalue(), regions
 
 
-def build():
-    docs = [pdf.open(ROOT / folder / "main.pdf") for folder, *_ in PARTS]
+def build(study_five=False):
+    version = "5.0" if study_five else "4.0"
+    parts = PARTS + [STUDY_FIVE] if study_five else PARTS
+    docs = [pdf.open(ROOT / folder / "main.pdf") for folder, *_ in parts]
     starts = []
     page = 1
     for doc in docs:
         starts.append(page)
         page += len(doc)
-    content, regions = cover(starts)
+    content, regions = cover(starts, parts, version)
     out = pdf.open(stream=content, filetype="pdf")
     toc = [[1, "Contents", 1]]
-    for start, (_, num, title, _), doc in zip(starts, PARTS, docs):
+    for start, (_, num, title, _), doc in zip(starts, parts, docs):
         out.insert_pdf(doc, links=False)
         toc.append([1, f"{num}   {title}", start + 1])
         toc.extend([level + 1, name, start + p] for level, name, p in doc.get_toc())
@@ -126,7 +140,7 @@ def build():
         out[0].insert_link(
             {"kind": pdf.LINK_GOTO, "page": first, "to": pdf.Point(0, 0), "from": box}
         )
-    expected = len(PARTS)
+    expected = len(parts)
     for start, doc in zip(starts, docs):
         for p in doc:
             for link in p.get_links():
@@ -150,11 +164,13 @@ def build():
     out.set_metadata(
         {
             "title": TITLE,
-            "subject": "Collected studies, version 4.0",
+            "subject": f"Collected studies, version {version}",
             "author": "lds000 research repository",
         }
     )
-    output = ROOT / "whole-story" / "collected-papers.pdf"
+    output = (
+        ROOT / ("unification" if study_five else "whole-story") / "collected-papers.pdf"
+    )
     out.save(output, garbage=3, deflate=True)
     with pdf.open(output) as check:
         assert len(check) == page
@@ -175,4 +191,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--study-five",
+        action="store_true",
+        help="Include the unification study and write to unification/.",
+    )
+    build(parser.parse_args().study_five)

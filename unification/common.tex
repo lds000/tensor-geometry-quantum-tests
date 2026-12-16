@@ -1,0 +1,52 @@
+% Shared typesetting for the five reading editions. Compile each named edition.
+\ifdefined\youngreader
+\documentclass[12pt,letterpaper]{article}
+\else
+\documentclass[11pt,letterpaper]{article}
+\fi
+\usepackage[letterpaper,top=0.85in,bottom=0.95in,left=1.02in,right=1.02in,headheight=16pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx,microtype,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{152D41}
+\definecolor{accent}{HTML}{006D66}
+\definecolor{copper}{HTML}{9B4318}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdfauthor={lds000 research repository}]{hyperref}
+\newcommand{\hub}{https://github.com/lds000/tensor-geometry-quantum-tests}
+\newcommand{\levelname}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent} PHYSICS\quad / \quad FORCES AND GRAVITY}
+\fancyhead[R]{\sffamily\small\bfseries\color{accent}\levelname}
+\fancyfoot[L]{\sffamily\footnotesize\href{\hub/releases/tag/v5.0.0}{lds000 \enspace / \enspace Study 5}
+\enspace $\cdot$\enspace AI-assisted preprint \enspace $\cdot$\enspace Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\ifdefined\youngreader
+\renewcommand{\familydefault}{\sfdefault}
+\linespread{1.07}
+\fi
+\newcommand{\reader}[3]{%
+ \gdef\levelname{#1}%
+ \hypersetup{pdftitle={#2},pdfsubject={Information and quantum physics, #1 edition}}%
+ \color{ink}%
+ \ifdefined\youngreader\raggedright\fi
+ \ifdefined\firstreader\fontsize{13.5}{16.4}\selectfont\fi
+ {\sffamily\bfseries\LARGE #2\par}%
+ {\sffamily\large\color{accent}#3\par}\smallskip}
+\newcommand{\routespicture}{\par\noindent\includegraphics[width=\linewidth]{../reading-levels/routes.pdf}\par}
+\newcommand{\phasepicture}{\par\noindent\includegraphics[width=\linewidth]{../reading-levels/phase.pdf}\par}
+\newcommand{\poolpicture}{\par\noindent\includegraphics[width=\linewidth]{pools.pdf}\par}
+\newcommand{\editionlinks}{\par\smallskip{\sffamily\small
+\href{\hub/tree/v5.0.0/unification}{All reading levels}\hfill
+\href{\hub/blob/v5.0.0/unification/main.pdf}{New research paper}}\par}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+ {-1.7ex \@plus -.2ex \@minus -.2ex}{.35ex \@plus .1ex}%
+ {\sffamily\large\bfseries\color{accent}}}
+\makeatother

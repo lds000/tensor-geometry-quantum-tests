@@ -1,0 +1,222 @@
+\input{common}
+\begin{document}
+\reader{High school}{How many ways can two lights be on?}{A memory puzzle picks out five slots. Gravity tests the price of that choice.}
+
+\section*{A message with a strict limit}
+You and a friend have a row of switches. You turn on exactly two.
+Your friend knows that number and has to name the switches.
+You can send one letter, chosen from the labels on the row.
+You can agree on a code beforehand. You get one try.
+
+With three switches labeled A, B and C, send the letter of the
+switch that is \emph{off}. If you send B, your friend knows A and C
+are on. What happens if you add a fourth switch?
+
+\poolpicture
+
+Four letters have to describe six possible pairs. At least two pairs
+must get the same letter. Your friend can guess, but perfect recall
+is gone. Even a quantum message with only four perfectly distinguishable
+states cannot beat this limit without extra help.
+
+\section*{From one row to several blocks}
+Our model divides the switches, which we call \emph{slots}, into at
+least two blocks of at least two slots each. Choose one or more whole
+blocks, leaving at least one out. Call the chosen blocks a pool.
+Your friend knows the total number of occupied slots and exactly
+which slots outside the pool are occupied.
+
+Now comes the main assumption. Whatever pool you choose, a single
+message with as many distinguishable states as slots in that pool
+must let your friend recover every possible arrangement inside it.
+No second message or shared quantum resource is allowed.
+
+\textbf{Try it.} Can a pool have five slots? With two occupied,
+there are five choices for the first and four for the second.
+Divide by two since order doesn't matter. That's ten pairs for five
+messages. The general count with $k$ slots is $k(k-1)/2$, which
+beats $k$ whenever $k\ge4$.
+
+Two or three slots always work. For one light, send its label.
+For one dark slot, send that label. If every slot looks the same,
+the count alone already gives away the answer.
+
+So every block has two or three slots. And there can be only two
+blocks. If we had three, we could pool the first two and leave the
+third outside. That would give us at least four slots again.
+
+\clearpage
+\section*{Why keep the two and the three?}
+There are three layouts left. To choose among them, the model adds
+two assumptions from particle physics.
+
+First, keep each pattern with an even number of occupied slots once.
+Use it as a label for a particle field with a particular handedness.
+This is a choice about what the labels represent. A real electron
+has no known row of switches inside it.
+
+Second, require exactly one label that all the allowed force
+transformations leave untouched. Physicists call such a state a
+\emph{singlet}. The empty pattern always works. Under this model's
+symmetries the only other possibility is the completely filled
+pattern. That pattern is on our list only if the total is even.
+
+To see why, imagine adding a small phase angle at one slot and
+subtracting the same angle at another. The model allows every such
+balanced change. If one of those slots is filled and the other empty,
+the pattern picks up a phase. Only the empty and full patterns
+escape every change. Having no electric charge by itself is a weaker
+condition. An ordinary neutrino has no electric charge but still feels
+the weak force.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Blocks & Total slots & Untouched labels & Passes both rules?\\
+\midrule
+$2+2$ & 4 & Empty and full & No\\
+$2+3$ & 5 & Empty & Yes\\
+$3+3$ & 6 & Empty and full & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Turning patterns into particle labels}
+Five slots give one empty pattern, ten pairs and five ways to fill
+four slots. That makes sixteen labels. The three-slot block carries
+the kind of charge called \emph{color}, used by the strong force.
+The two-slot block goes with the weak force.
+
+A third charge, \emph{hypercharge}, comes from keeping a balance
+between the blocks. A quantum consistency check requires the five
+slot charges to add to zero. In convenient units, give each color
+slot $-2$ points and each weak slot $+3$. The total is
+$3(-2)+2(3)=0$. Divide a pattern's score by six to get its hypercharge.
+
+\textbf{Find a quark.} Pick one color slot and one weak slot.
+There are $3\times2=6$ choices. Each scores $-2+3=1$, for a
+hypercharge of $1/6$. This matches the six combinations of three
+colors with the two quarks in a left-handed weak pair.
+
+\textbf{Check the electric charge.} For such a pair, add $1/2$
+to the hypercharge for one member and subtract $1/2$ for the other.
+In units of the proton's charge, that gives
+\[
+ \underbrace{1/6+1/2}_{\text{up quark}}=2/3,\qquad
+ \underbrace{1/6-1/2}_{\text{down quark}}=-1/3.
+\]
+
+Each allowed transformation of the slots can be written six ways
+using separate color, weak and hypercharge controls. Those six
+settings act identically on all sixteen labels. Counting them once
+gives the symmetries of one family of quarks and leptons plus a
+singlet. The extra singlet's existence is still open.
+
+\clearpage
+\section*{The force strengths get a vote}
+So far we have sorted labels. Can the same model say how strongly
+particles interact? A \emph{coupling} measures the strength of an
+interaction. Its value depends on the energy scale at which we
+probe it. Calculations for the Standard Model tell us how to
+estimate that change.
+
+We start with measured quantities near the mass of the Z particle.
+Using a standard first approximation, called one-loop running,
+we extend the calculations to much higher energies. The vertical
+axis on the left shows the reciprocal of each strength. A larger
+number means a weaker coupling.
+
+\includegraphics[width=\linewidth]{comparison.png}
+{\small\textbf{Reading the plots.} A step of one along either
+horizontal axis means ten times the energy. GeV is a unit of energy.
+Left, each circle marks a meeting of two curves. Right, the green
+dot is the gravity target we will test on the next page.}
+
+\section*{Look for a three-way tie}
+If every pattern counts equally, the model requires all three lines
+to meet at a single energy. Three pairs meet, each at a different
+place. Apparently the forces couldn't agree on a calendar.
+
+The closest approach gives inverse strengths of about $40.34$,
+$44.00$ and $40.34$. The best common value is halfway between the
+extremes, about $42.17$. At least one inverse strength would need
+to move by about $1.83$ for a three-way tie, even after we choose
+the most favorable energy.
+
+\section*{Give the two blocks different weights}
+Let each occupied color slot multiply a pattern's weight by one
+positive number. Let each occupied weak slot multiply it by another.
+For example, a mixed pair gets one factor of each. These weights
+control how strongly a pattern counts in the calculation.
+
+For instance, the study found a fit using factors of about $2.81$
+and $0.633$, plus one overall multiplier. A mixed pair counts about
+$2.81\times0.633\approx1.78$ times as much as the empty pattern.
+
+Now we can fit all three couplings. Many energy scales work.
+That flexibility makes a fourth check especially useful.
+
+\clearpage
+\section*{Gravity gets the last word}
+Newton's gravitational constant can be expressed as an energy
+scale called the \emph{reduced Planck scale}. The weaker gravity
+is, the higher this scale is. Measurements give
+$2.435\times10^{18}$ GeV.
+
+Our proposal uses the same weights and the same energy scale for
+both the force calculation and gravity. It uses a particular rule
+for counting uncertainty, called entropy. A slot that is almost
+certainly empty or almost certainly full has little uncertainty.
+A slot with a fifty-fifty chance has the most. Applying the rule
+over a range of energies supplies a fixed number, about $7.804$.
+
+Let $W$ be the sum of the pattern weights, including the overall
+multiplier. Here is how that number enters the model.
+\[
+ \text{Gravity scale}\ \approx\
+ \text{matching energy}\times\sqrt{\frac{7.804\,W}{16\pi}} .
+\]
+Getting the couplings right forces $W$ below $404.44$ and puts
+a ceiling on the matching energy. Both limits hold for every
+positive choice of weights allowed by our rule.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+What we compare & Energy in GeV\\
+\midrule
+Upper bound on the matching scale & $5.054\times10^{13}$\\
+Upper bound on the model's gravity scale & $4.005\times10^{14}$\\
+Gravity scale from measurements & $2.435\times10^{18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Check the size of the miss.} Divide the target by the
+model's upper bound. The powers of ten give $10^4$. The first
+numbers give roughly $2.435/4.005\approx0.608$. Multiply to get
+about $6{,}080$. Using the full figures, the gap exceeds a factor
+of $6{,}081$. A gravity scale this low means gravity would be much
+too strong.
+
+\section*{Could rounding or uncertainty explain it?}
+We let all four starting measurements move by three times their
+quoted uncertainties and allowed each inverse coupling an additional
+shift of up to $0.30$. Even with that freedom, the gap still exceeds
+a factor of $3{,}600$. This is a test of a specific range of changes.
+
+\section*{What would it take to change the answer?}
+Imagine adding extra neutral states that contribute only to gravity.
+In this recipe the gravity scale grows with the square root of
+the total weight. To gain a factor of $6{,}081$ at fixed settings
+would take more than $6{,}081^2$, about $37$ million, times the
+original weight. That's a weight requirement. It says nothing about
+how many unseen particles nature contains.
+
+The memory rule and the particle assumptions explain why this model
+chooses two blocks of sizes two and three. Its particular recipe for
+combining their strengths with gravity fails. Changing the recipe
+could change the answer. No new particle has been detected, and
+the origin of gravity remains an open question.
+\editionlinks
+\end{document}

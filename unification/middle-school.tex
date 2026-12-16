@@ -1,0 +1,102 @@
+\def\youngreader{1}
+\input{common}
+\begin{document}
+\reader{Middle school}{A code for a family of particles}{Our memory rule gets the labels right. Can it also explain gravity?}
+
+The strong force holds quarks together inside a proton. The weak force
+helps turn one kind of particle into another. Electromagnetism keeps
+electrons bound to atoms. Could there be a common reason why these
+forces act on some particles and skip others?
+
+We tested a model built around a memory limit. You can try the key
+part with just a pencil.
+
+\section*{Design a code that never loses a pair}
+
+Pick any two different letters on the left. The order doesn't matter.
+You must save the pair using a single letter from that same list.
+Write your code. Now try the four letters on the right.
+
+\poolpicture
+
+With three letters, store the one you left out. With four letters,
+six pairs compete for four messages. If every pair is equally likely,
+even the best code can get at most four out of six right. A quantum
+memory with four perfectly distinguishable settings has the same
+limit in this game, without extra help.
+
+\section*{How a memory limit picks team sizes}
+
+Imagine at least two groups of letters with at least two letters in
+each. The code must work perfectly for any group and for any mix of
+whole groups that leaves at least one group out.
+
+A pool of $k$ letters has $k(k-1)/2$ pairs. Why divide by two?
+Counting AB and BA separately would count every pair twice.
+For $k=4$ or more, the number of pairs beats $k$.
+
+So every group has two or three letters. Three groups would let us
+combine the first two and leave the third out, giving a pool of at
+least four. That leaves just three choices for our two groups,
+$2+2$, $2+3$ or $3+3$.
+
+The memory limit is an extra rule we chose. If you could save two
+letters, you'd just write down the pair. The puzzle would tell us
+nothing about the size of a group.
+
+\clearpage
+\section*{The tie goes to five}
+
+Give each letter a slot that can be empty or full. We keep patterns
+with an even number of full slots. We also require exactly one pattern
+that stays unchanged under every allowed internal transformation.
+In this model only the completely empty and completely full patterns
+could qualify. An even total would let both in. Five slots give us
+just the empty one.
+
+Three slots go with the strong force and two with the weak force.
+There's also a shared charge called \textbf{hypercharge}. It helps
+determine electric charge. Our extra rules for consistent quantum
+behavior make the two groups balance.
+
+\section*{Read the code}
+
+Write $-2$ on each of the three strong slots and $+3$ on each of
+the two weak slots. All five numbers sum to zero. Add the numbers
+on the full slots in each pattern. Your score is six times its
+hypercharge, in the convention we use.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Full slots & Patterns & Score per pattern\\
+\midrule
+None & 1 & 0\\
+Two strong & 3 & $-4$\\
+One of each & 6 & $+1$\\
+Two weak & 1 & $+6$\\
+All except one strong & 3 & $+2$\\
+All except one weak & 2 & $-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Those 16 patterns match the labels of one family of quarks and
+leptons, including a possible neutral partner that feels none of
+these three forces. The rules leave the particle masses open.
+
+\section*{Where the idea breaks}
+
+We tried a formula based on \textbf{entropy}, which measures uncertainty
+about the pattern. At a single energy scale, giving the two groups
+different positive weights lets us fit all three force strengths in
+our calculation. What happens if we use the same formula for gravity?
+
+With the central values of the measurements, the mass scale that
+sets gravity's strength, called the reduced Planck mass, comes out
+more than 6,000 times too small.
+Gravity grows as the inverse square of that scale. That makes it
+more than $6{,}000^2=36{,}000{,}000$ times too strong.
+This rules out our particular recipe under its assumptions.
+\editionlinks
+\end{document}

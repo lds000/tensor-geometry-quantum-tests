@@ -1,0 +1,654 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.86in,bottom=0.95in,left=1.02in,right=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype}
+\definecolor{navy}{HTML}{152D41}
+\definecolor{teal}{HTML}{006D66}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Can a shared information rule select the forces and their strengths?},
+ pdfauthor={lds000 research repository}]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hub}{https://github.com/lds000/tensor-geometry-quantum-tests}
+\newcommand{\topline}[1]{\noindent{\sffamily\small\bfseries\color{teal} QUANTUM FOUNDATIONS\hfill #1 \quad 5.0}\\[-2pt]{\color{teal}\rule{\linewidth}{0.6pt}}\par}
+\newtheorem{prop}{Proposition}
+\newtheorem{theorem}[prop]{Theorem}
+\newtheorem{cor}[prop]{Corollary}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\ve}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\overline M}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\emergencystretch=1.6em
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\color{navy}
+\topline{RESEARCH PREPRINT}
+\vspace{8pt}
+\noindent{\LARGE\bfseries Can a shared information rule select\\[2pt] the forces and their strengths?\par}
+\vspace{4pt}
+\noindent{\large A conditional gauge group and a sharp obstruction to one common scale\par}
+\vspace{9pt}
+\noindent{\small\href{\hub/releases/tag/v5.0.0}{\texttt{lds000 / tensor-geometry-quantum-tests}}
+\hfill 16 December 2026}\\
+{\small AI-assisted research series \hfill Exploratory work, not peer reviewed}
+
+\paragraph{Abstract.}
+We test whether the same records can determine a gauge symmetry, its
+couplings and the strength of gravity. Starting with several distinguishable
+sectors of fermionic slots, we impose a one-carrier memory rule on every
+proper pool of sectors. We assume that the even exterior states form a
+left-handed matter family with one neutral singlet. The largest connected
+block symmetry free of local chiral anomalies is then
+$S(U(3)\times U(2))$. Its faithful action gives the Standard Model Lie
+algebra and the familiar hypercharges, with one sterile state.
+
+To turn comparisons into dynamics we add a hypothesis. One spectral trace
+of the Dirac operator, with the profile of fermionic mode entropy, supplies
+the leading gauge and gravitational terms. Uniform weights give the
+usual unified coupling ratio, which misses the three measured couplings
+in the one-loop Standard Model. We therefore allow arbitrary positive,
+independent weights per occupied color and weak slot. We solve the
+three-coupling matching problem analytically over the entire positive
+domain.
+
+\paragraph{Main numerical result.}
+With the central inputs and matching prescription specified below,
+the sharp supremum of the predicted reduced Planck mass is
+$4.00409\times10^{14}\GeV$ to the quoted precision. The benchmark from
+Newton's constant is $2.435\times10^{18}\GeV$. The factor exceeds 6,000.
+An independently adjustable resolution or gravitational term can change
+the conclusion. An independent resolution alone would have to exceed the
+gauge matching scale by this same factor.
+
+\paragraph{Interpretation.}
+The group selection and the action use different assumptions. The first
+is a conditional classification. The second gives a quantitative failure
+of a particular unification proposal. The model uses conventional quantum
+fields on a smooth four-dimensional background. No experimental discovery,
+unique derivation from no-signaling, or theory of quantum gravity is claimed.
+
+\noindent\href{\hub/tree/v5.0.0/unification}{Reading editions and reproduction guide}
+\hfill\href{\hub/tree/v4.0.0/whole-story}{Earlier studies and collected papers}
+
+\newpage
+\topline{RECORDS}
+\section{The constraint on sharing a record}
+Our \href{\hub/releases/tag/v4.0.0}{previous study} exhibited two
+networks with the same twenty masses and different rotation groups.
+Mass data alone could not identify the allowed comparisons. We now ask
+what extra operational information could select the size of the internal
+spaces in the first place.
+
+Let $K=\bigoplus_{i=1}^{b}K_i$, where $b\ge2$ and $k_i=\dim_{\mathbb C}K_i
+\ge2$. The labels are distinguishable, and each label conceals at least
+two coherent alternatives. The allowed frame changes before imposing
+quantum consistency are $P=\prod_i U(k_i)$. Put $N=\sum_i k_i$. A slot
+can be occupied at most once. Take the internal states of one left-handed
+Weyl family to be
+\[
+ \ve=\Lambda^{\rm even}K=\bigoplus_{r\ {\rm even}}\Lambda^r K .
+\]
+We use the ordinary exterior lift, including the empty state, with no
+additional determinant charge. Chirality and this state construction are
+physical inputs. Fermionic statistics alone do not require this family.
+
+\paragraph{Recall postulate.}
+Take any nonempty proper union of labels with $k$ slots. Fix a compatible
+outside configuration and disclose the \emph{total} occupation $r$ inside
+the pool. A sender must communicate any occupied subset of size $r$ exactly
+using one $k$-dimensional quantum carrier. The frames are calibrated.
+There is no shared entanglement, extra message, postselection or free
+disclosure of the separate occupations of the blocks in the pool.
+The task concerns access to the underlying register, beyond merely reading
+its visible label.
+
+\begin{center}\includegraphics[width=.93\linewidth]{pools.pdf}\end{center}
+
+\begin{prop}[Exact size bound]
+The recall postulate holds if and only if there are two blocks and each
+has size two or three.
+\end{prop}
+\begin{proof}
+For $m=\binom{k}{r}$ equiprobable patterns, density matrices $\rho_j$
+and decoding effects $E_j$ give success
+$m^{-1}\sum_j\tr(\rho_j E_j)\le k/m$ since $\rho_j\le I$ and
+$\sum_jE_j=I$. The bound capped at one is attained by distinguishing
+$\min(k,m)$ patterns perfectly. For $r=2$ and empty outside, exact recall
+forces $k\le3$. Three or more blocks admit a proper pool of two blocks
+of combined size at least four. For two blocks of size two or three,
+all the required binomial coefficients fit.
+\end{proof}
+\noindent In fact a success rate strictly above $2/3$ on each uniform
+test suffices. At equality a four-slot block passes. This rule is testable
+as a memory requirement. Nature has not been shown to impose it on
+particle multiplets.
+
+\newpage
+\topline{CHIRAL CONSISTENCY}
+\section{A determinant condition from anomaly cancellation}
+Gauge the largest connected subgroup of $P$ for which the stated matter
+can be consistently coupled locally. There are no further anomalous
+species, compensating fields or inflow. We work on ordinary spin
+backgrounds. For a Hermitian infinitesimal generator $H$ on $K$, let
+$\widehat H$ act on $\ve$ by adding the eigenvalues in each occupied
+subset. In four dimensions the local anomaly polynomial of left-handed
+fermions contains terms proportional to
+$\Tr_{\ve}X^3/6-p_1(TM)\Tr_{\ve}X/24$, with $X$ the normalized gauge
+curvature \cite{bilal}. The two traces govern pure gauge and mixed
+gauge--gravitational anomalies.
+
+\begin{prop}[Largest connected subgroup]
+For $N\ge4$ the largest connected locally anomaly-free subgroup of the
+given block product is
+\[
+ G=\ker\left(P\xrightarrow{\ \prod_i\det\ }U(1)\right).
+\]
+\end{prop}
+\begin{proof}
+Choose a uniformly random even subset. Any fewer than $N$ occupation
+bits are independent fair bits, since parity fixes the last undetermined
+bit. The first three moments of $\sum_j H_j n_j$ in an eigenbasis,
+multiplied by $2^{N-1}$, give
+\begin{align}
+ \Tr_{\ve}\widehat H&=2^{N-2}\tr H,\label{linear}\\
+ \Tr_{\ve}\widehat H^3
+ &=2^{N-4}\tr H\left[(\tr H)^2+3\tr(H^2)\right].\label{cubic}
+\end{align}
+The mixed anomaly forces tracelessness. For Hermitian generators the
+cubic test alone forces it too. Polarization of \eqref{cubic} gives
+all symmetrized mixed cubic tests on this kernel. The product determinant
+has zero differential on every allowed algebra, so every connected
+allowed subgroup lies in its kernel. The kernel is connected, since
+the map has a continuous section placing the varying phase in a single
+slot and the total product is connected.
+\end{proof}
+
+\paragraph{The single neutral record.}
+Require precisely one invariant vector up to scale in $\ve$.
+Invariance under each $SU(k_i)$ permits only the empty or top wedge
+in that block. Under the remaining determinant phases, a product of top
+wedges is invariant only if all or none of the blocks are filled.
+Thus the invariant subspace has dimension one exactly when $N$ is odd.
+With the size bound this leaves $3+2$, up to interchange.
+
+This argument presupposes the block product, the parity choice and
+gauging the entire allowed connected symmetry. It does not classify
+all gauge theories. At the selected ranks the ordinary spin-bordism
+calculation for the faithful quotient gives no additional global
+fermion anomaly \cite{davighi}. Four weak doublets per family also
+pass the familiar weak mod-two test.
+
+\newpage
+\topline{THE PARTICLE REPRESENTATIONS}
+\section{What the selected group acts on}
+The map
+\[
+ (g,h,z)\ \longmapsto\ \operatorname{diag}(z^{-2}g,z^3h),
+ \qquad (g,h,z)\in SU(3)\times SU(2)\times U(1)
+\]
+is onto $S(U(3)\times U(2))$. Choose a sixth root of the weak block
+determinant to see surjectivity. Its kernel is generated by
+$(e^{2\pi i/3}I_3,-I_2,e^{i\pi/3})$. The faithful frame group is therefore
+\[
+ \boxed{G\simeq[SU(3)\times SU(2)\times U(1)]/\mathbb Z_6 .}
+\]
+Indeed $\Lambda^4 K\simeq K^*$ on the determinant-one subgroup.
+The covering product acts with a six-element kernel. This distinction
+affects possible global probes and line operators \cite{tong}. We have
+selected the faithful action on these records, without establishing
+the global gauge group of nature.
+
+Use $Q_{\rm em}=T_3+Y$ and $Y=\operatorname{diag}(-1/3,-1/3,-1/3,1/2,1/2)$.
+For $i$ color slots and $j$ weak slots the hypercharge is $-i/3+j/2$.
+The relative sign is conventional. The table uses only left-handed
+fields, with charge conjugates denoted by a superscript $c$.
+
+\begin{center}
+\begin{tabular}{ccclrrr}
+\toprule
+$(i,j)$ & $SU(3)\times SU(2)$ & $Y$ & Field & $I_1$ & $I_2$ & $I_3$\\
+\midrule
+$(0,0)$ & $(1,1)$ & $0$ & $\nu^c$ & 0 & 0 & 0\\
+$(2,0)$ & $(\bar3,1)$ & $-2/3$ & $u^c$ & $4/5$ & 0 & $1/2$\\
+$(1,1)$ & $(3,2)$ & $1/6$ & $Q$ & $1/10$ & $3/2$ & 1\\
+$(0,2)$ & $(1,1)$ & $1$ & $e^c$ & $3/5$ & 0 & 0\\
+$(3,1)$ & $(1,2)$ & $-1/2$ & $L$ & $3/10$ & $1/2$ & 0\\
+$(2,2)$ & $(\bar3,1)$ & $1/3$ & $d^c$ & $1/5$ & 0 & $1/2$\\
+\midrule
+& & & Total & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent These are the standard exterior-algebra assignments
+\cite{baez,shrock}, including a sterile singlet whose physical existence
+is not assumed established. The indices are traces of one squared
+generator per factor, normalized by $\tr_{\rm fund}T_aT_b=\delta_{ab}/2$
+for the simple factors and $T_1=\sqrt{3/5}\,Y$. Thus
+$g_1=\sqrt{5/3}\,g_Y$ when $g_Y$ multiplies $Y$.
+
+\paragraph{Why the group does not fix the strengths.}
+Independent positive multiples of the invariant norms on the three
+ideals preserve every block label and anomaly calculation. Even after
+the group is fixed there are three free gauge kinetic coefficients.
+For a uniform trace the three indices coincide. To get any absolute
+number or a gravitational coefficient we must specify an action.
+
+\newpage
+\topline{DYNAMICS}
+\section{A common entropy trace for fields and geometry}
+Work on a closed Riemannian spin four-manifold. Let
+$\mathcal D=i\gamma^\mu(\nabla^S_\mu+iA_\mu)$ be the massless minimally
+twisted Dirac operator on spinors valued in $\ve$. Use Hermitian gamma
+matrices and a Hermitian connection potential. The curvature of the
+internal covariant derivative is $iF$. We postulate the dimensionless
+Euclidean functional
+\begin{equation}
+ \mathcal S=\eta\Tr\big[W f(\mathcal D^2/\Lambda^2)\big],\qquad
+ f(u)=h(\sqrt u),\qquad
+ h(x)=\log(1+e^{-x})+\frac{x}{1+e^x}.
+ \label{entropy}
+\end{equation}
+Here $\eta>0$ absorbs normalization and identical copies. The resolution
+$\Lambda>0$ is an energy. $W$ is a fixed positive parallel endomorphism,
+initially $I$.
+
+For an energy cost $x$ in dimensionless units, the Fermi occupation
+$p=(1+e^x)^{-1}$ has binary entropy $-p\log p-(1-p)\log(1-p)=h(x)$.
+For independent fermionic modes this entropy adds. The resulting spectral
+entropy formula is established mathematics \cite{entropyref}. We make
+the extra choice to vary it as a gravitational and gauge action
+\cite{spectral,ccm}. Unequal real weights in $W$ give a weighted sum of
+entropies. They describe no new propagating species. They need not give
+the entropy of the original unweighted ensemble.
+
+\paragraph{Expansion.}
+Define $f_0=f(0)=\log2$, $f_1=\int_0^\infty f(u)\,\dd u=9\zeta(3)/2$ and
+$f_2=\int_0^\infty u f(u)\,\dd u=225\zeta(5)/4$. Put $r=\tr_\ve W$.
+With $R>0$ on round spheres, the parity-even expansion begins
+\begin{align}
+ \mathcal S\sim \frac{\eta}{16\pi^2}\int\sqrt g\,\dd^4x\,
+ \bigg[&4r f_2\Lambda^4-\frac{r}{3} f_1\Lambda^2 R
+ +\frac23 f_0\tr_\ve(W F_{\mu\nu}F^{\mu\nu})\notag\\
+ &+\frac{r f_0}{360}(11E_4-18\mathcal C_{\mu\nu\rho\sigma}
+ \mathcal C^{\mu\nu\rho\sigma})+\cdots\bigg].
+ \label{heat}
+\end{align}
+$E_4$ is the Euler density and $\mathcal C$ the Weyl tensor. The omitted
+terms are higher order in inverse resolution. This is a low-curvature
+expansion with no boundary.
+
+For the Laplace convention $\mathcal D^2=-(\nabla^2+E)$,
+$E=-R/4+(i/2)\gamma^{\mu\nu}F_{\mu\nu}$ with
+$\gamma^{\mu\nu}=[\gamma^\mu,\gamma^\nu]/2$. The four-spin trace of
+$E+R/6$ gives $-R/3$. In the fourth heat coefficient \cite{vass}, the
+gauge terms in $E^2/2$ and $\Omega_{\mu\nu}\Omega^{\mu\nu}/12$ give
+$1-1/3=2/3$ times the internal curvature square. The full-spin trace
+is a parity-even convention. A single Weyl projection halves these
+coefficients up to an index term and can be absorbed in $\eta$.
+
+\newpage
+\topline{GRAVITY}
+\section{What fixes Newton's constant in this model?}
+Match the coefficients of $-R/(16\pi G)$ and
+$\sum_i F^a_{i,\mu\nu}F_i^{a,\mu\nu}/(4g_i^2)$ with the coupling excluded
+from the curvature convention. Write $I_i=\tr_\ve(W T_i^2)$ for one
+normalized generator, $a_i=\alpha_i^{-1}=4\pi/g_i^2$,
+$C=2\eta f_0/(3\pi)$ and $L_f=f_1/f_0$. Equation \eqref{heat} gives
+\begin{equation}
+ \boxed{\quad a_i=C I_i,\qquad
+ \M^2=\frac{1}{8\pi G}=\frac{C r L_f\Lambda^2}{16\pi}.\quad}
+ \label{match}
+\end{equation}
+Here $L_f=7.8039069\ldots$ for \eqref{entropy}. With uniform weights
+$r=16$ and $I_i=2$, so $g_3=g_2=g_1=\sqrt{5/3}\,g_Y$ and
+$\sin^2\theta_W=3/8$ at the proposed matching scale. The common coupling
+satisfies $g^2=16\pi G\Lambda^2 L_f$. Choosing $\eta$ freely changes
+the absolute strength. Equating indices is a boundary condition, not a
+low-energy measurement.
+
+\paragraph{An exact obstruction before truncation.}
+The raw functional has no unconstrained stationary metric in this setup.
+Under $g\mapsto e^{2s}g$ the Dirac eigenvalues rescale by $e^{-s}$
+at fixed connection and fixed resolution. With $x_n=|\lambda_n|/\Lambda$
+and positive weights $W_n$ in a simultaneous eigenbasis,
+\[
+ \left.\frac{\dd\mathcal S}{\dd s}\right|_0
+ =\eta\sum_n W_n\frac{x_n^2}{4\cosh^2(x_n/2)}>0 .
+\]
+The sum converges by exponential decay. Zero modes contribute zero.
+The obstruction is independent of any extrapolation of \eqref{heat}.
+
+\paragraph{What extra constraint gives Einstein dynamics?}
+We impose a fixed total four-volume, or equivalently allow a volume
+multiplier. The leading constant term then drops out of admissible
+variations. With the usual Lorentzian continuation and a conserved
+total stress tensor, neglecting higher curvature terms, the traceless
+metric equation and the gauge equation take the forms
+\[
+ R_{\mu\nu}-\tfrac14 Rg_{\mu\nu}
+   =\M^{-2}(T_{\mu\nu}-\tfrac14 T g_{\mu\nu}),\qquad
+ D_\mu(g_i^{-2}F_i^{\mu\nu})=J_i^\nu .
+\]
+The latter uses an added minimally coupled matter action for nonzero
+currents. The Bianchi identity restores Einstein's equation with a free
+cosmological constant. This does not explain its observed value.
+
+The \href{\hub/releases/tag/v3.0.0}{earlier horizon argument} would
+require entropy density $1/(4G)=2\pi\M^2$ per area at this order.
+Equating that density to the coefficient above is a consistency condition.
+We have not shown that a wedge entropy and the mode entropy in
+\eqref{entropy} are the same microscopic observable.
+
+\newpage
+\topline{MEASURED COUPLINGS}
+\section{The equal-weight test}
+Use a one-loop Standard Model benchmark in the $\overline{\rm MS}$
+scheme, three physical families and one Higgs doublet. We take the
+central inputs from the Particle Data Group \cite{pdg,ew}.
+\[
+ A=\alpha_{\rm em}^{-1}(M_Z)=127.930,\quad
+ s_W^2=0.23122,\quad \alpha_3(M_Z)=0.1180,\quad
+ M_Z=91.1879\GeV .
+\]
+Set $t=\log(\Lambda/M_Z)/(2\pi)$ and
+\begin{align}
+ a^0&=\left(\tfrac35 A(1-s_W^2),\ A s_W^2,\ 1/\alpha_3(M_Z)\right)
+       \simeq(59.010015,\ 29.579975,\ 8.474576),\notag\\
+ a(t)&=a^0-bt,\qquad b=(41/10,-19/6,-7).
+ \label{running}
+\end{align}
+No intermediate thresholds are included. The ordinary low-energy
+matter content used to extrapolate the data is a separate input.
+In particular the trace in \eqref{entropy} supplies no derivation
+of the Higgs potential, flavor generations or their masses.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Pair & Crossing scale (GeV) & Common inverse coupling\\
+\midrule
+Hypercharge and weak & $1.027\times10^{13}$ & $42.405$\\
+Hypercharge and strong & $2.417\times10^{14}$ & $40.344$\\
+Weak and strong & $9.633\times10^{16}$ & $47.015$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}[Smallest required net correction]
+For central inputs, any exact fit $a^0=u\mathbf 1+bt+\delta$ requires
+$\|\delta\|_\infty\ge 1.82660985\ldots$ in inverse-coupling units.
+This bound is attained.
+\end{prop}
+\begin{proof}
+The vector $n=(115,-333,218)$ is orthogonal to both $\mathbf 1$ and $b$.
+Consequently $|n\cdot a^0|\le666\|\delta\|_\infty$. At the hypercharge
+and strong crossing the middle inverse coupling is $43.996992$ and
+the common outer value is $40.343772$. Their midpoint $u=42.170382$
+attains the bound by equal errors of alternating sign.
+\end{proof}
+
+At the crossing of the first two couplings, imposing exact equality
+would instead predict $\alpha_3(M_Z)\simeq0.07115$. The benchmark
+is $0.1180$. This failure of the simplest non-supersymmetric running
+is well known. The bound quantifies the required nonuniversal changes
+for this data set. Finite thresholds, extra particles, different running
+or contributions to the kinetic action are possible sources. We do not
+use the quoted experimental precision as a bound on theoretical errors.
+
+\newpage
+\topline{TWO SECTOR WEIGHTS}
+\section{Allow the records to carry different weights}
+The invisible frames permit us to distinguish color and weak slots
+without distinguishing alternatives inside either block. Test the
+multiplicative rule that a sector with occupations $(i,j)$ carries
+weight $c^i w^j$ for arbitrary $c,w>0$. This is the even exterior lift
+of $\operatorname{diag}(c,c,c,w,w)$. Commutation with the chosen
+connection makes $W$ parallel. The empty state has weight one, with
+common rescaling absorbed into $C$. The table on page 4 gives
+\begin{align}
+ I_1&=(8c^2+6w^2+cw+3c^3w+2c^2w^2)/10,\notag\\
+ I_2&=(3cw+c^3w)/2,\qquad
+ I_3=(c^2+2cw+c^2w^2)/2,\notag\\
+ r&=1+3c^2+w^2+6cw+2c^3w+3c^2w^2 .
+ \label{indices}
+\end{align}
+This is a specific relaxation of equal sampling. The weights are auxiliary
+coefficients in a geometric functional. Changing the number of physical
+fermions would also affect anomalies and the running in \eqref{running}.
+Indeed, with physical chiral multiplicities the color cubic and
+color--hypercharge anomaly tests require
+$2n_Q=n_u+n_d$ and $n_Q-2n_u+n_d=0$. Substituting $cw,c^2,c^2w^2$
+forces $c=w=1$ for positive weights.
+
+\begin{theorem}[One-scale obstruction]
+Adopt \eqref{match}--\eqref{indices}, the central data, the entropy
+profile in \eqref{entropy}, and a single resolution equal to the gauge
+matching scale. Assume no independent bare Einstein or gauge terms, no
+other weighted sectors and negligible change of the gravitational
+coefficient between matching and the Newton benchmark. Every positive
+solution to the three gauge equations obeys
+\[
+ \Lambda<5.054\times10^{13}\GeV,\qquad Cr<404.435,\qquad
+ \M<4.005\times10^{14}\GeV .
+\]
+The last bound rounded here has exact supremum given by \eqref{sup}.
+\end{theorem}
+
+\begin{proof}
+Define $v=(5,-3,-2)$ and $h=(55,-141,96)$. Direct expansion gives
+\begin{align}
+ v\cdot I&=3(c-w)^2,\qquad v\cdot b=44,\notag\\
+ h\cdot I&=\frac{11(5c-3w)^2+c^2}{3}
+       +c^2w(59w-54c),\qquad h\cdot b=0 .
+ \label{separator}
+\end{align}
+Since $h\cdot a^0=-111.666258\ldots<0$ and $C>0$, the last term must
+be negative. Thus $c>59w/54>w$. It follows that
+$t<T=(v\cdot a^0)/44=4.30365909\ldots$, giving the claimed scale ceiling.
+On that entire interval $a_2-a_3>4.608$. But
+$2(I_2-I_3)=c(w-c)(1-cw)$, so $cw>1$.
+
+
+\newpage
+\topline{EXACT MATCHING}
+Both $1$ and $w^2$ are therefore strictly below $cw$. Equation
+\eqref{indices} yields the crucial bound
+\[
+ r-4I_2-6I_3=1+w^2-6cw<0 .
+\]
+Thus $Cr<4a_2(t)+6a_3(t)<4a_2(T)+6a_3(T)=404.43405282\ldots$.
+Using \eqref{match} proves the stated inequality for $\M$.
+\end{proof}
+
+\section{Every positive gauge fit and the sharp limit}
+The inequality is useful only if the three gauge data can actually be
+matched in the relaxed model. We solve for every such match. Define
+\[
+ X=\frac{v\cdot a(t)}3,\qquad Y=2(a_2(t)-a_3(t)),\qquad
+ z=\frac{c}{c-w}>1,\qquad p=cw .
+\]
+The identities give $X=C(c-w)^2$ and $Y=Xz(p-1)$. Substituting
+$2a_2=Cp(3+c^2)$ gives the following reconstruction.
+\begin{align}
+ 4Xz^2+(Y-3X)z-2a_2&=0,\qquad p=1+\frac{Y}{Xz},\notag\\
+ c^2=\frac{pz}{z-1},\qquad w^2&=\frac{p(z-1)}{z},\qquad
+ C=\frac{Xz(z-1)}p .
+ \label{solve}
+\end{align}
+For $0\le t<T$, $X,Y,a_2$ are positive. The quadratic has one positive
+root. Its value as a polynomial at $z=1$ is $X-2a_3$, so that root is
+above one exactly when $X<2a_3$. Conversely, using that root and positive
+square roots gives the required $X,Y,a_2$, hence all three couplings.
+There is exactly one positive triple per scale in the open interval
+\[
+ \frac{v\cdot a^0-6a^0_3}{86}<t<T,\qquad
+ 1.61062258\ldots<t<4.30365909\ldots .
+\]
+For instance $t=3$ gives $c=2.810295$, $w=0.632844$, $C=4.032724$.
+It fits all three gauge inputs by construction. No value of Newton's
+constant was used to obtain this fit.
+
+As $t\uparrow T$, $X\to0$, $z\to2a_2(T)/Y(T)>1$ and $p\to\infty$.
+Both $C$ and $C( w^2-6cw)$ tend to zero by \eqref{solve}. Thus the
+exact supremum, approached but never attained, is
+\begin{equation}
+ \boxed{\displaystyle
+ \sup \M=M_Z e^{2\pi T}
+  \sqrt{\frac{L_f[4a_2(T)+6a_3(T)]}{16\pi}}
+ \simeq4.00409\times10^{14}\GeV .}
+ \label{sup}
+\end{equation}
+The measured-gravity benchmark is $\M_{\rm obs}=2.435\times10^{18}\GeV$
+\cite{nist}. Since $G\propto\M^{-2}$, even the limiting model predicts
+gravity about $3.70\times10^7$ times too strong under these assumptions.
+
+\newpage
+\topline{UNCERTAINTY}
+\section{How much of this conclusion survives changes?}
+\noindent\includegraphics[width=\linewidth]{comparison.png}
+\noindent{\small\textbf{Figure 1.} Left, the one-loop inverses with
+pairwise crossings circled. Right, upper bounds on the reduced Planck
+mass and the low-energy reference, on a logarithmic axis. The upper
+bounds allow both sector weights to vary.}
+
+\paragraph{Input and matching stress test.}
+Vary the four inputs $(A,s_W^2,\alpha_3,M_Z)$ independently within
+three times the respective widths $(0.008,0.00006,0.0009,0.0020\GeV)$. The weak-angle width
+uses the wider electroweak fit uncertainty \cite{ew}. Also allow an
+arbitrary net additive shift of magnitude at most $0.30$ in each
+$a_i(t)$. These are sensitivity intervals, not a joint confidence
+region or an estimate of all higher-loop effects.
+
+Since $h\cdot a^0=(33-174s_W^2)A+96/\alpha_3$, its maximum on
+this box occurs at all three lower inputs. Even after adding
+$0.30\|h\|_1=87.6$ it stays below $-0.835$. In particular the sign
+test in \eqref{separator} survives. Maximize $v\cdot a^0$ over the
+intervals allowing the shifts, divide by 44 and round upward to bound
+$t$ by $4.38524$. Independent endpoints then give $a_2-a_3>3.46$,
+$Cr<413.20$ and $\Lambda<8.44\times10^{13}\GeV$. Using unrounded
+endpoints gives $\M<6.758\times10^{14}\GeV$. Even this relaxed
+bound misses the benchmark by more than a factor 3,600.
+
+\paragraph{What a successful extension must change.}
+For the central benchmark, changing only the common profile requires
+$f_1/f_0>2.8860\times10^8$ in place of $7.80391$. A dilation of the
+profile effectively introduces a second scale. If each sector retains
+the entropy shape but has its own resolution $\Lambda_j$, the gauge
+coefficients still see $f(0)$ and the gravitational coefficient sees
+the weighted mean of $\Lambda_j^2$ with positive weights $r_j W_j$,
+where $r_j$ is the sector dimension. Its square root must exceed
+$3.0729\times10^{17}\GeV$ when the same gauge matching prescription is
+kept. Alternatively, extra purely neutral trace weight at the common
+resolution must exceed $3.698\times10^7$ times the original total rank
+weight. These are conditional requirements, not particle counts.
+
+\newpage
+\topline{WHAT IS DERIVED}
+\section{What remains of the unification proposal?}
+\paragraph{Which premises do the selecting?}
+The comparison rule alone from Study 4 allows any number and size of
+internal blocks. The memory condition restricts the proper pools to size
+at most three. Without the unique neutral state, both $2+2$ and $3+3$
+also pass. With a weaker success requirement of at least $2/3$, the
+$3+4$ split passes all the other selection tests too. With pre-shared
+entanglement the original channel bound need not hold. The choice of
+even occupations, neutral vacuum and a calibrated carrier is essential.
+There is as yet no evidence that elementary particles obey this specific
+memory protocol.
+
+\paragraph{Two meanings of gravity.}
+The mixed anomaly asks whether a chiral measure can be made consistent
+in a prescribed curved background. It has no information about the
+value of $G$. The entropy trace is a further dynamical hypothesis that
+does link $G$ to the same gauge representations. It requires a volume
+constraint or a compensating term to admit stationarity. Its leading
+terms recover a classical field theory. The quantum state of geometry,
+the cosmological constant and the origin of spacetime remain open.
+
+\paragraph{Why no-signaling cannot fix all the coefficients.}
+Hold the record algebra, representation, channel and success test fixed.
+In an effective action, adding independent gauge kinetic terms and an
+Einstein term changes $g_i$ and $G$ without changing the combinatorial
+argument or the anomaly traces. Positive kinetic coefficients give a
+continuous family of counterexamples to any claim of uniqueness based
+on those constraints alone. This is why \eqref{match} is an additional
+testable postulate. It is also why freely adjusting a bare gravitational
+term would remove the numerical prediction.
+
+\paragraph{A route to a stronger test.}
+A model that fixes a second resolution independently could replace the
+inequality with a definite prediction. To compare it with nature one
+would need a specified particle spectrum between the weak and high
+scales, renormalized matching conditions for the gravitational term,
+and predictions for thresholds. The 6,081-fold tension quoted above
+belongs to the stated benchmark. It cannot be transferred to every
+spectral action, grand unified model or theory of gravity.
+
+\paragraph{Checks.}
+The \href{\hub/blob/v5.0.0/src/unification.py}{calculation} and
+\href{\hub/blob/v5.0.0/tests/test_unification.py}{tests} enumerate
+the exterior basis, check anomaly polynomials, count the central kernel,
+integrate the entropy density, test the coupling bound by linear
+programming and verify the separator identities symbolically.
+An independent numerical fit checks the analytic solution at $t=3$.
+The tests also cover 128 combinations of input and matching endpoints.
+They are reproducibility checks, not formal verification of the paper.
+The \href{\hub/blob/v5.0.0/data/unification.json}{saved results} list
+the numerical inputs and outputs.
+
+\newpage
+\topline{PROVENANCE}
+\section{Sources and relation to earlier work}
+The exterior description of one family, the unified trace normalization
+and spectral gravity have substantial precedents. In particular Shrock
+\cite{shrock} used growing exterior multiplets and asymptotic freedom
+to constrain color number in a different setting. Our route uses a
+bounded communication task on all proper pools. We combine this with
+an inverse calculation for the two-weight matching model. No claim of
+priority over the wider literature is made.
+
+\begin{thebibliography}{12}
+\small\raggedright
+\bibitem{bilal} A. Bilal. Lectures on anomalies.
+\href{https://arxiv.org/abs/0802.0634}{arXiv:0802.0634},
+Sec.~11.3.2, especially Eqs.~11.28--11.31.
+\bibitem{davighi} J. Davighi, B. Gripaios and N. Lohitsiri.
+Global anomalies in the Standard Model(s) and beyond.
+\href{https://arxiv.org/abs/1910.11277}{arXiv:1910.11277},
+Table 1 and Sec.~4.6.
+\bibitem{tong} D. Tong. Line operators in the Standard Model.
+\href{https://arxiv.org/abs/1705.01853}{arXiv:1705.01853}.
+\bibitem{baez} J. C. Baez and J. Huerta. The algebra of grand unified theories.
+\href{https://arxiv.org/abs/0904.1556}{arXiv:0904.1556}, Secs.~3.1--3.2.
+\bibitem{shrock} R. Shrock. Constraints on $N_c$ in extensions of the
+Standard Model. \href{https://arxiv.org/abs/0704.3464}{arXiv:0704.3464},
+Eqs.~13--15.
+\bibitem{entropyref} A. H. Chamseddine, A. Connes and W. D. van Suijlekom.
+Entropy and the spectral action.
+\href{https://doi.org/10.1007/s00220-019-03297-8}{Commun. Math. Phys.}
+\href{https://arxiv.org/abs/1809.02944}{arXiv:1809.02944},
+Theorem 3.4 and Eq.~11.
+\bibitem{spectral} A. H. Chamseddine and A. Connes.
+The spectral action principle.
+\href{https://doi.org/10.1007/s002200050126}{Commun. Math. Phys. 186 (1997)}.
+\bibitem{ccm} A. H. Chamseddine, A. Connes and M. Marcolli.
+Gravity and the Standard Model with neutrino mixing.
+\href{https://arxiv.org/abs/hep-th/0610241}{hep-th/0610241},
+Theorem 3.13, Eq.~4.10 and Secs.~5.5--5.6.
+\bibitem{vass} D. V. Vassilevich. Heat kernel expansion, user's manual.
+\href{https://arxiv.org/abs/hep-th/0306138}{hep-th/0306138},
+Eqs.~4.26--4.28.
+\bibitem{pdg} Particle Data Group. \href{https://pdg.lbl.gov/2026/reviews/rpp2026-rev-guts.pdf}{Grand Unified Theories} (2026), pp.~9--10,
+Eqs.~92.4 and 92.8. We use the SM slopes and measured inputs.
+\bibitem{ew} Particle Data Group.
+\href{https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf}{Electroweak Model and Constraints on New Physics}
+(2026), Eq.~10.29 and electroweak fit table.
+\bibitem{nist} NIST. \href{https://physics.nist.gov/cuu/Constants/Table/allascii.txt}{2022 CODATA fundamental physical constants}.
+The Planck mass in energy units divided by $\sqrt{8\pi}$ gives our
+reduced mass benchmark, rounded to four significant figures.
+\end{thebibliography}
+\end{document}

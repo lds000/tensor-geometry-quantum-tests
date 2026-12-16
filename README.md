@@ -1,5 +1,23 @@
 # What can shared information explain?
 
+**Study 5 · Can a shared information rule select the forces and their strengths?**
+
+16 December 2026 · AI-assisted preprints · Not peer reviewed
+
+[Research paper](unification/main.pdf) · [Choose a reading level](unification/) · [All 93 research pages](unification/collected-papers.pdf) · [Study 5 and collected volume ZIP](https://github.com/lds000/tensor-geometry-quantum-tests/releases/download/v5.0.0/study-5-all-editions.zip) · [Release](https://github.com/lds000/tensor-geometry-quantum-tests/releases/tag/v5.0.0)
+
+Can one memory rule account for the strong, weak and hypercharge symmetries? In a specified family of fermionic records, a perfect-recall constraint and one neutral singlet select blocks of three and two. Requiring quantum consistency gives a faithful action of **[SU(3) × SU(2) × U(1)] / ℤ₆** and the familiar charge assignments. These conclusions depend on extra assumptions about the particles and how information is stored.
+
+The same symmetries allow different coupling strengths. We tested an additional hypothesis that one entropy formula sets the three gauge couplings and gravity. Two positive weights can fit the gauge data. The resulting reduced Planck mass falls short of the measured-gravity benchmark by a factor exceeding **6,000**, even in the limiting fit. The paper proves the bound under a one-loop matching prescription. A successful theory still needs to explain the strength of gravity.
+
+![Running gauge couplings and gravity bounds](unification/comparison.png)
+
+[Grade school](unification/grade-school.pdf) · [Middle school](unification/middle-school.pdf) · [High school](unification/high-school.pdf) · [College](unification/college.pdf) · [Graduate](unification/graduate.pdf) · [Research and proofs](unification/main.pdf)
+
+[Calculations](src/unification.py) · [Saved data](data/unification.json) · [Checks](tests/test_unification.py) · [Sources and reproduction](unification/)
+
+---
+
 **Study 4 · Can particle masses reveal the symmetry of a quantum network?**
 
 16 December 2026 · AI-assisted research preprints · Not peer reviewed
@@ -18,9 +36,9 @@ The model assumes two-level unitary signals and a particular link action. No ele
 
 [Derivations and reproduction guide](two-loops/) · [Code](src/two_loops.py) · [Results](data/two_loops.json) · [Numerical and symbolic checks](tests/test_two_loops.py)
 
-## The whole project at six reading levels
+## Studies 1–4 at six reading levels
 
-The [new collection](whole-story/) starts with early quantum physics and covers all four studies and the absolute-shtukas companion.
+The [Study 4 collection](whole-story/) starts with early quantum physics and covers all four studies and the absolute-shtukas companion.
 
 | Level | Read the paper | Pages |
 | --- | --- | ---: |

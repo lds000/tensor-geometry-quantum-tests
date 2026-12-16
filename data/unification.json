@@ -1,0 +1,135 @@
+{
+  "inputs": {
+    "inverse_em": 127.93,
+    "sin2": 0.23122,
+    "alpha3": 0.118,
+    "MZ_GeV": 91.1879
+  },
+  "inverse_MZ": [
+    59.01001524,
+    29.5799746,
+    8.4745762712
+  ],
+  "SM_slopes": [
+    4.1,
+    -3.1666666667,
+    -7.0
+  ],
+  "selected_blocks_up_to_8": [
+    [
+      2,
+      3
+    ]
+  ],
+  "six_Y_counts": {
+    "-4": 3,
+    "-3": 2,
+    "0": 1,
+    "1": 6,
+    "2": 3,
+    "6": 1
+  },
+  "sum_six_Y": 0,
+  "sum_six_Y_cubed": 0,
+  "pair_crossings": {
+    "12": {
+      "t": 4.0500055927,
+      "GeV": 10265992471000.0,
+      "inverse": [
+        42.40499231,
+        42.40499231,
+        36.82461542
+      ]
+    },
+    "13": {
+      "t": 4.5527422494,
+      "GeV": 241682360960000.0,
+      "inverse": [
+        40.343772017,
+        43.996991723,
+        40.343772017
+      ]
+    },
+    "23": {
+      "t": 5.5057560858,
+      "GeV": 9.6334986577e+16,
+      "inverse": [
+        36.436415288,
+        47.014868872,
+        47.014868872
+      ]
+    }
+  },
+  "best_uniform": {
+    "t": 4.5527422494,
+    "GeV": 241682360960000.0,
+    "common_inverse": 42.17038187,
+    "minimum_max_shift": 1.826609853
+  },
+  "entropy_moment_ratio": 7.8039068987,
+  "reduced_Planck_GeV": 2.435e+18,
+  "central": {
+    "widths": 0.0,
+    "max_net_shift": 0.0,
+    "h_max": -111.66625837,
+    "t_upper": 4.3036590877,
+    "scale_upper_GeV": 50531082586000.0,
+    "a2_minus_a3_lower": 4.6080384927,
+    "C_rank_upper": 404.43405282,
+    "heat_gravity_upper_GeV": 143333442890000.0,
+    "entropy_gravity_upper_GeV": 400408762160000.0,
+    "observed_to_upper_bound": 6081.2855015,
+    "required_moment_ratio_lower": 288604345.2,
+    "required_rms_GeV_lower": 3.0729393991e+17,
+    "extra_neutral_to_rank_lower": 36982032.351,
+    "uniform_needed_shift_lower": 1.826609853
+  },
+  "stress_test": {
+    "widths": 3,
+    "max_net_shift": 0.3,
+    "h_max": -0.8354086672,
+    "t_upper": 4.3852342844,
+    "scale_upper_GeV": 84369546871000.0,
+    "a2_minus_a3_lower": 3.4683105966,
+    "C_rank_upper": 413.1985246,
+    "heat_gravity_upper_GeV": 241896826060000.0,
+    "entropy_gravity_upper_GeV": 675750241850000.0,
+    "observed_to_upper_bound": 3603.402336,
+    "required_moment_ratio_lower": 101329894.64,
+    "required_rms_GeV_lower": 3.0401742228e+17,
+    "extra_neutral_to_rank_lower": 12984507.395,
+    "uniform_needed_shift_lower": 1.7468916505
+  },
+  "gauge_only": {
+    "t": 3.0,
+    "GeV": 14002169718.0,
+    "c": 2.8102953098,
+    "w": 0.6328438722,
+    "C": 4.032724022,
+    "target": [
+      46.71001524,
+      39.0799746,
+      29.474576271
+    ],
+    "matched": [
+      46.71001524,
+      39.0799746,
+      29.474576271
+    ],
+    "C_rank": 295.78248147,
+    "Mbar_GeV": 94886116794.0
+  },
+  "allowed_t_open": [
+    1.6106225841,
+    4.3036590877
+  ],
+  "allowed_GeV_open": [
+    2264268.64,
+    50531082586000.0
+  ],
+  "analytic_weights_t_3": [
+    2.8102953098,
+    0.6328438722,
+    4.032724022
+  ]
+}

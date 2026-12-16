@@ -1,0 +1,221 @@
+\input{common}
+\begin{document}
+\reader{College}{Five slots, three forces and a gravity test}{How far can a limit on perfect recall take us toward particle physics?}
+
+\section*{The communication problem}
+Partition $N$ slots into at least two blocks of size at least two.
+Each slot is empty or occupied. A sender has to describe the occupied
+slots in a pool made from any nonempty, proper selection of whole
+blocks. The receiver already knows the total occupation and the exact
+pattern outside the pool. For a pool of $k$ slots with $r$ occupied,
+that leaves $m=\binom{k}{r}$ possibilities.
+
+Here is the key assumption. A single $k$-dimensional quantum system
+must suffice for perfect recall in every such case. No prior shared
+entanglement or additional channel is available. This is a restriction
+we impose on the model. Quantum mechanics allows much larger memories.
+
+\poolpicture
+
+\textbf{Proof of the limit.} Suppose each of the $m$ patterns is equally
+likely. For message $j$ let $\rho_j$ be its density matrix and $E_j$
+the measurement operator for guessing $j$. Positivity and unit trace
+give $0\le\rho_j\le I$. Using $E_j\ge0$ and $\sum_jE_j=I$ gives
+\[
+ p_{\rm correct}=\frac1m\sum_j\operatorname{tr}(\rho_j E_j)
+ \le\frac1m\sum_j\operatorname{tr} E_j=\frac{k}{m}.
+\]
+If $m\le k$, use $m$ orthogonal states. Exact recall is possible
+precisely when $\binom{k}{r}\le k$.
+
+\section*{Which blocks survive?}
+The sector $r=2$ alone excludes $k\ge4$ because $k(k-1)/2>k$.
+This sector remains available even if the full record must have
+even occupation. Leave the outside empty. For $k=2,3$, every
+binomial coefficient passes.
+
+Each individual block is an allowed pool. With three or more blocks
+we could pool two and still leave one out, giving $k\ge4$.
+Up to order the only possibilities are $(2,2)$, $(2,3)$ and $(3,3)$.
+We need additional physics to choose among them.
+
+\textbf{Test a weaker rule.} If the receiver need only succeed
+two-thirds of the time on each uniform test, a four-slot pool
+becomes possible. Give four of its six pairs separate codes and
+accept errors on the other two. All other occupations fit exactly.
+The distinction between $2/3$ and any strictly higher target matters.
+
+\clearpage
+\section*{How the particle assumptions select five slots}
+Use one left-handed fermion field component per even subset. This
+is the even exterior algebra of $\mathbb C^N$. An exterior product
+changes sign when two factors are exchanged, and a repeated slot
+gives zero. We assume this representation and handedness.
+
+Allow unitary transformations within each block. A diagonal generator
+with slot charges $y_i$ gives subset $J$ charge $\sum_{i\in J}y_i$.
+Every slot appears in $2^{N-2}$ even subsets. Cancellation of the
+mixed gauge--gravity anomaly, a quantum consistency check in curved
+spacetime, requires the sum of all field charges to vanish in the
+absence of other contributions. Thus $\sum_i y_i=0$.
+
+For $N\ge4$, any three occupation bits of a uniformly random even
+subset are independent fair bits. Parity can always be fixed using
+a remaining bit. Hence a traceless generator also passes the cubic
+test. Its subset charge is a sum of centered bits times $y_i$, and
+every term in the cube contains an odd power of a centered bit.
+Allowing the largest connected block group with these properties
+makes the product of block determinants one.
+
+\textbf{Count invariant components.} The allowed diagonal generators
+include $+1$ at any one slot and $-1$ at any other. A proper nonempty
+subset can never be neutral under all of these. The empty subset is
+invariant. The full one transforms by the total determinant and is
+present only for even $N$. Requiring exactly one invariant component,
+called a singlet, selects $N=5$.
+
+\section*{The resulting charge table}
+Label the blocks color and weak. In the usual hypercharge convention
+each color slot contributes $-1/3$ and each weak slot $+1/2$.
+With $i,j$ occupied, $Y=-i/3+j/2$. Superscript $c$ denotes a
+charge-conjugate field.
+
+\begin{center}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$i$ & $j$ & Count & $Y$ & Field & Interpretation\\
+\midrule
+0&0&1&$0$&$\nu^c$&Neutral singlet\\
+2&0&3&$-2/3$&$u^c$&Up antiquark\\
+1&1&6&$1/6$&$Q$&Quark doublet in three colors\\
+0&2&1&$1$&$e^c$&Positron\\
+2&2&3&$1/3$&$d^c$&Down antiquark\\
+3&1&2&$-1/2$&$L$&Lepton doublet\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Check.} Multiply the hypercharges by six. The sum of their
+cubes with multiplicities is $3(-4)^3+6+6^3+3(2)^3+2(-3)^3=0$,
+as required for the cubic hypercharge anomaly.
+
+The transformation $(U,V,z)\mapsto(z^{-2}U,z^3V)$ from
+$SU(3)\times SU(2)\times U(1)$ onto $S(U(3)\times U(2))$ has
+kernel $(z^2 I_3,z^{-3}I_2,z)$ with $z^6=1$. The four-slot
+patterns transform as the dual of the original five slots because
+the determinant is one. Thus the action distinguishes every element
+of the quotient
+\[
+ [SU(3)\times SU(2)\times U(1)]/\mathbb Z_6 .
+\]
+This recovers one family's charges plus a singlet. The family count
+and masses remain open.
+
+\clearpage
+\section*{Can this model fit all three couplings?}
+Write $a_i=\alpha_i^{-1}$ in the order hypercharge, weak, strong.
+Use $SU(5)$ normalization, $\alpha_1=5\alpha_Y/3$. With
+\href{https://pdg.lbl.gov/2026/reviews/rpp2026-rev-guts.pdf}{Particle Data Group}
+inputs in the modified minimal subtraction scheme, $A=\alpha_{\rm em}^{-1}
+=127.930$, $s=\sin^2\theta_W=0.23122$, $\alpha_s=0.1180$,
+at $M_Z=91.1879$ GeV we obtain
+\[
+ a=\left(\tfrac35(1-s)A,sA,\alpha_s^{-1}\right)
+ \simeq(59.0100,29.5800,8.4746).
+\]
+Extrapolate to a matching energy $\Lambda$ using the one-loop
+Standard Model. The running inverse couplings are
+\[
+ y=a-bt,\qquad b=(41/10,-19/6,-7),\qquad
+ t=\frac{\log(\Lambda/M_Z)}{2\pi}.
+\]
+
+\includegraphics[width=\linewidth]{comparison.png}
+{\small\textbf{Calculated comparisons.} The three pairwise crossings
+on the left occur at different energies. The right panel compares
+the gravity bounds derived on the next page to the measured target.}
+
+\section*{The extra assumption about strength}
+The symmetries leave the three strengths free. We add a rule.
+Give each pattern weight $c^i w^j$, where $c,w>0$.
+Assume the inverse couplings are proportional to weighted sums of
+squared charges. In each column use a diagonal generator. For
+hypercharge use $\sqrt{3/5}\,Y$. For each other block assign $+1/2$
+and $-1/2$ to two slots and zero to the rest. Sum over the table to get
+\[
+ \begin{aligned}
+ I_1&=(8c^2+6w^2+cw+3c^3w+2c^2w^2)/10,\\
+ I_2&=(3cw+c^3w)/2,\qquad I_3=(c^2+2cw+c^2w^2)/2 .
+ \end{aligned}
+\]
+Matching means $y=C I$ with $C>0$. Equal biases $c=w$ require a
+three-way crossing. Different biases work. At $t=3$, taking
+$(c,w,C)\simeq(2.8103,0.63284,4.0327)$ fits all three. Can any
+such choice also match gravity?
+
+\textbf{Check the equal case.} An exact common value $u$ after
+corrections requires $a=u(1,1,1)+bt+\delta$. Dot with
+$n=(115,-333,218)$, perpendicular to both adjustable directions.
+Then $\max_i|\delta_i|\ge|n\cdot a|/666\simeq1.827$. Equality
+occurs at the crossing of the first and third lines with
+$u\simeq42.1704$.
+
+\clearpage
+\section*{A bound that covers every pair of positive weights}
+Let $R$ be the total weight of the sixteen components, so
+\[
+ R=1+3c^2+w^2+6cw+2c^3w+3c^2w^2 .
+\]
+In natural units Newton's constant $G$ defines the reduced Planck
+mass $\bar M=1/\sqrt{8\pi G}$. The model uses the same matching
+scale and weights to set $\bar M$. Its extra assumption is that
+the action counts modes by their fermionic entropy at dimensionless
+energy $x$,
+\[
+ F(x)=\log(1+e^{-x})+\frac{x}{1+e^x},\qquad
+ \frac{f_1}{f_0}=\frac{2\int_0^\infty x F(x)\,dx}{F(0)}
+ =\frac{9\zeta(3)}{2\log 2}\simeq7.804.
+\]
+Here $\zeta(3)=\sum_{n\ge1}n^{-3}$. To verify the ratio, expand
+both terms in $F(x)$ in powers of $e^{-x}$. Integrating term by
+term gives $2\int_0^\infty xF(x)\,dx=6\sum_{n\ge1}(-1)^{n+1}/n^3$.
+Separating the even terms gives the stated value.
+
+The model requires
+$\bar M^2=C R\Lambda^2(f_1/f_0)/(16\pi)$. Two linear combinations
+of couplings bound both free factors.
+
+\textbf{1. Bound the energy.} With $v=(5,-3,-2)$, direct substitution
+gives $v\cdot I=3(c-w)^2$ and $v\cdot b=44$. Hence
+\[
+ 0\le v\cdot y=v\cdot a-44t,\qquad
+ t\le4.30366,\qquad \Lambda<5.054\times10^{13}\ \mathrm{GeV}.
+\]
+
+\textbf{2. Bound the total weight.} Choose $h=(55,-141,96)$.
+Since $h\cdot b=0$, $h\cdot y=h\cdot a\simeq-111.67$ at every scale.
+Yet the indices satisfy
+\[
+ h\cdot I=\frac{11(5c-3w)^2+c^2}{3}+c^2w(59w-54c).
+\]
+The sign forces $c>59w/54>w$. Throughout the allowed range,
+$y_2>y_3$. As $2(I_2-I_3)=c(w-c)(1-cw)$, we need $cw>1$.
+Therefore $R=4I_2+6I_3+1+w^2-6cw<4I_2+6I_3$. It follows that
+$CR<4y_2+6y_3<404.44$.
+
+\section*{What fails}
+Using the unrounded bounds gives $\bar M<4.005\times10^{14}$ GeV.
+The observed $2.435\times10^{18}$ GeV exceeds the precise ceiling by
+a factor greater than $6{,}081$. Allowing three uncertainty widths on
+each input and extra shifts up to $0.30$ in each inverse coupling
+still leaves a factor above $3{,}600$. We used widths of $0.008$,
+$0.00006$, $0.0009$ and $0.0020$ GeV for $A,s,\alpha_s,M_Z$,
+respectively, with units only on the mass. This is a sensitivity
+test over a box of inputs.
+
+The result tests this entropy action, factorized weights and one-loop
+extrapolation together. Other choices of action, thresholds or matter
+content can change the conclusion. The information rule alone supplies
+no gravitational law.
+\editionlinks
+\end{document}
